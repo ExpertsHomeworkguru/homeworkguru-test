@@ -1,0 +1,40 @@
+# CakePHP core temp/cache
+tmp/*
+!tmp/empty
+Config/database.php
+.env
+
+# Logs
+*.log
+error_log
+
+# Backups and archives
+*.zip
+*.bkup
+css_bkup/
+js_bkup/
+project_backup/
+
+# User-generated / uploaded content
+webroot/uploads/
+webroot/files/
+webroot/img/
+webroot/resume/
+webroot/studentresume/
+webroot/employeeresume/
+webroot/requesttutor/
+
+# Large generated files
+webroot/assets.zip
+webroot/sitemap_tutors.xml
+webroot/sitemap*.php
+webroot/ror.xml
+
+# Vendor (third-party dependencies)
+Vendor/
+
+# Test.zip type stray archives at root
+Test.zip
+Test/
+Controller/AppController.php
+webroot/testing.php

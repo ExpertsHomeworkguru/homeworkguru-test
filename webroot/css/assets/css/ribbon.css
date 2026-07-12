@@ -1,0 +1,80 @@
+.corner-ribbon {
+    margin: 0;
+    text-align: center;
+    white-space: nowrap;
+    position: absolute;
+    overflow: hidden;
+	font-weight: 500;
+	color: #fff;
+    box-sizing: border-box;
+}
+.corner-ribbon-default-right-top {
+    -webkit-transform-origin: 0 100%;
+    transform-origin: 0 100%;
+    -webkit-transform: rotate(45deg);
+    transform: rotate(45deg);
+    right: -30px;
+    top: -30px;
+}
+.corner-ribbon-default-left-bottom,
+.corner-ribbon-default-right-top {
+    height: 30px;
+    width: 100px;
+    padding-right: 31px;
+    padding-left: 30px;
+	line-height: 30px;
+	background-color: #ed0b4c;
+    box-shadow: 0 0 3px rgba(0,0,0,.3);
+}
+
+
+.ribbon {
+	position: absolute;
+	right: -5px;
+	top: -5px;
+	z-index: 1;
+	overflow: hidden;
+	width: 75px;
+	height: 75px;
+	text-align: right
+}
+.ribbon span {
+	font-size: 10px;
+	font-weight: bold;
+	color: #FFF;
+	text-transform: uppercase;
+	text-align: center;
+	line-height: 20px;
+	transform: rotate(45deg);
+	-webkit-transform: rotate(45deg);
+	width: 100px;
+	display: block;
+	position: absolute;
+	top: 19px;
+	right: -21px
+}
+.ribbon span.open {
+	background: #007bff
+}
+.ribbon span.open::before {
+	content: "";
+	position: absolute;
+	left: 0px;
+	top: 100%;
+	z-index: -1;
+	border-left: 3px solid #004dda;
+	border-right: 3px solid transparent;
+	border-bottom: 3px solid transparent;
+	border-top: 3px solid #004dda
+}
+.ribbon span.open::after {
+	content: "";
+	position: absolute;
+	right: 0px;
+	top: 100%;
+	z-index: -1;
+	border-left: 3px solid transparent;
+	border-right: 3px solid #004dda;
+	border-bottom: 3px solid transparent;
+	border-top: 3px solid #004dda
+}

@@ -1,0 +1,17 @@
+/* breadcrumb bg */
+.breadcrumb-backgroundColor {
+    clear: both;
+}
+.breadcrumb-backgroundColor::before {	
+	z-index: -1;
+    content: "";
+    position: absolute;
+    height: 90px;
+    width: 100%;
+    background-color: #004dda;
+    transition: opacity .3s ease-in-out;
+}
+.breadcrumb { padding: 1rem 0; margin: 0px; background-color: transparent;}
+.breadcrumb .breadcrumb-item a,
+.breadcrumb .breadcrumb-item.active,
+.breadcrumb .breadcrumb-item+.breadcrumb-item::before { color: #fff;}

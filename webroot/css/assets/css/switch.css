@@ -1,0 +1,58 @@
+
+.switch-field {
+	overflow: hidden;
+	border: 1px solid rgba(0,0,0,0.08);
+	-webkit-border-radius: 3px;
+	-moz-border-radius: 3px;
+	-ms-border-radius: 3px;
+	border-radius: 3px
+}
+.switch-field input {
+	position: absolute !important;
+	clip: rect(0, 0, 0, 0);
+	height: 1px;
+	width: 1px;
+	border: 0;
+	overflow: hidden
+}
+.switch-field input:checked+label {
+	-webkit-box-shadow: none;
+	-moz-box-shadow: none;
+	box-shadow: none;
+	color: #004dda
+}
+.switch-field label {
+	float: left;
+	display: inline-block;
+	min-width: 65px;
+	color: rgba(0,0,0,0.5);
+	font-weight: 600;
+	font-size: 12px;
+	font-size: 0.75rem;
+	text-align: center;
+	text-shadow: none;
+	padding: 10px 8px 8px 8px;
+	line-height: 1;
+	border-right: 1px solid rgba(0,0,0,0.08);
+	-moz-transition: all 0.2s ease-in-out;
+	-o-transition: all 0.2s ease-in-out;
+	-webkit-transition: all 0.2s ease-in-out;
+	-ms-transition: all 0.2s ease-in-out;
+	transition: all 0.2s ease-in-out;
+	margin: 0
+}
+@media (max-width: 575px) {
+.switch-field label {
+	min-width: inherit
+}
+}
+.switch-field label:first-of-type {
+	border-left: 0
+}
+.switch-field label:last-of-type {
+	border-right: 0
+}
+.switch-field label:hover {
+	cursor: pointer;
+	color: #004dda
+}

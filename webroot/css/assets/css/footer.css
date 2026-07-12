@@ -1,0 +1,26 @@
+/*-- footer css start here --*/
+footer{clear:both;width:100%;margin: auto;background-color:#113072;padding:60px 0 15px; position: relative; overflow: hidden}
+footer .footerLinks{clear:both;font-size:14px;color:#aab0ca;font-weight:500;display:block;padding-bottom:30px;}
+footer .footerLinks ul{list-style:none;padding:0;margin:0;}
+footer .footerLinks h6{clear:both;font-size:15px;color:#fff;font-weight:600;padding-bottom:20px;margin:0;letter-spacing:1px;text-transform:uppercase;}
+footer .footerLinks ul li{display: block;clear:both;padding-bottom:15px;}
+footer .footerLinks ul li a{color:#aab0ca;opacity:1;transform:scaleY(1);visibility:visible;}
+footer .footerLinks ul li .faicon{width:24px;height:24px;line-height:24px;font-size:18px;margin-right:10px;text-align:center;float:left;}
+footer .footerLinks ul li span{display:table-cell;}
+footer .footerLinks ul li a:hover, footer .footerLinks ul li a:active{color:#fff;transition:all 0.35s ease-out;padding-left:5px;}
+footer .footerLinks ul li strong{color:#fff;padding-left:5px;}
+footer .footerLinks ul li.footerLnks{padding-bottom:9px;}
+footer .footerLinks ul li .align-middle{position:relative;top:1px;}
+footer .footer-siteinfo{ background-color:transparent;position:relative;padding-top:15px;margin:auto;border-top:1px solid #204595;}
+footer .footer-siteinfo .copyright{font-size:14px; color:#aab0ca;padding-top:7px;}
+footer .footer-siteinfo .copyright a, footer .footer-siteinfo .copyright span, .footer-bottom .copyright a:hover{color:#fff;}
+footer .footer-siteinfo .copyright a:hover{color:#1460ff;transition:all 0.35s ease-out;}
+footer .footer-siteinfo .copyright.powered { text-align: right}
+.tkh-social { clear: both; padding-top: 15px}
+.tkh-social ul {position: relative}
+.tkh-social ul li {display: inline-block !important; float: left; clear: none !important; margin: 0 5px;position: relative;}
+.tkh-social ul li a {position: relative;display: block;width: 38px;height: 38px; line-height: 38px;	border-radius: 50%;text-align: center;background-color: transparent;border: 1px solid #204595;
+transition: 0.2s linear; box-shadow: 4px 7px 26px rgba(0, 0, 0, 0.03);}
+.tkh-social ul li i {font-size: 18px; color: #aab0ca; display: block; margin-right: 0px !important; position: relative; top: 9px;}
+.tkh-social ul li a:hover {background: #1460ff;border-color: #1460ff; -ms-transform: scale(1.1); transform: scale(1.1);; padding-left: 0px !important}
+.tkh-social ul li:hover a i {color: #fff}

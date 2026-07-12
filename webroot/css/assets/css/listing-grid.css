@@ -1,0 +1,114 @@
+.gridview {
+	background-color: #fff;
+	display: block;
+	position: relative;
+	margin-bottom: 30px;
+    border: none;
+	box-shadow: 0px 0px 30px 0px rgba(0,0,0,0.2)
+}
+.gridview:hover { box-shadow: 0 1px 30px rgba(0, 0, 0, 0.25); transition: all 0.3s ease-in-out;}
+.gridview span.verified {
+	position: absolute;
+	right: 15px;
+	top: 15px;
+	z-index: 5;
+	background-color: rgba(0,0,0,0.6);
+	padding: 10px;
+    display: inline-block;
+    font-size: 20px;
+	color: #a1f08b;
+    line-height: 1;
+	cursor: pointer;
+	border-radius: .25rem;    
+    font-family: "Font Awesome 5 Pro";
+}
+.gridview span.verified:after {
+	content: "\f058";
+    transition: all 0.5s ease;
+    font-weight: 300;
+}
+.gridview span.verified:hover:after {
+	content: "\f058";
+    color: #38b653;
+    font-weight: 900;
+}
+.gridview span.verified.liked:after {
+	content: "\f058";
+    color: #38b653;
+    font-weight: 900;
+}
+.gridview span.verified:hover.liked:after {
+	color: #38b653
+}
+.gridview figure {
+	margin-bottom: 0;
+	overflow: hidden;
+	position: relative;
+	height: 250px;
+	border-radius: .25rem .25rem 0 0;
+}
+.gridview figure img {
+	position: absolute;
+	left: 50%;
+    top: 60%;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+	-webkit-transform: translate(-50%, -50%) scale(1);
+	-moz-transform: translate(-50%, -50%) scale(1);
+	-ms-transform: translate(-50%, -50%) scale(1);
+	-o-transform: translate(-50%, -50%) scale(1);
+	transform: translate(-50%, -50%) scale(1);
+	-webkit-backface-visibility: hidden;
+	-moz-backface-visibility: hidden;
+	-ms-backface-visibility: hidden;
+	-o-backface-visibility: hidden;
+	backface-visibility: hidden;
+	width: 100%;
+	transition: all 0.3s ease-in-out
+}
+.gridview figure:hover img {
+	-webkit-transform: translate(-50%, -50%) scale(1.1);
+	-moz-transform: translate(-50%, -50%) scale(1.1);
+	-ms-transform: translate(-50%, -50%) scale(1.1);
+	-o-transform: translate(-50%, -50%) scale(1.1);
+	transform: translate(-50%, -50%) scale(1.1)
+}
+.gridview .wrapper {
+	padding: 1rem
+}
+.gridview .wrapper h3 {
+	font-size: 24px !important;
+	margin: 0 0 0.5rem;
+}
+.gridview .wrapper small {
+	display: inline-block;
+    font-size: 14px;
+    color: #9e9e9e;
+}
+.gridview .courses-content small { font-size: 14px; color: #9e9e9e;}
+.gridview .courses-content small span { color: #55585a; padding-right: 2px;}
+.gridview .card-footer { padding: 1rem;}
+.gridview .card-footer .badge { font-size: 14px; font-weight: 400; line-height: 1; padding: 0.6em 1em; border-radius: 33px;}
+.gridview .score { clear: both;}
+.gridview .score span { color: #55585a; display: inline-block; text-align: right; line-height: 1.1;}
+.gridview .score span em { display: block; font-size: 13px; padding-top: 2px;}
+/* -- top categories -- */
+.gridview .topCategories { clear: both;}
+.gridview .topCategories img { overflow: hidden; position: relative; height: 250px;border-radius: .25rem .25rem 0 0;}
+.gridview h4 { font-size: 16px; margin: 0;}
+.gridview .favorite span.heart:after {
+	content: "\f004";
+    transition: all 0.5s ease;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    color: rgba(48,56,64,.5);
+    font-family: "Font Awesome 5 Pro";
+}
+.gridview .favorite span.heart:hover:after {
+    color: #a40835;
+}
+.gridview .favorite span.heart.liked:after,
+.gridview .favorite span.heart:hover.liked:after {
+	color: #ed0b4c
+}

@@ -1,0 +1,12 @@
+.header .nav-brand,
+.header .navbar-brand {
+  width: 250px;
+  padding: 2px 0;
+  float: left;
+}
+.header .nav-brand img,
+.header .navbar-brand img {
+  width: 250px;
+  cursor: pointer;
+}
+.header .header-btn { position: relative; top: 11px;}

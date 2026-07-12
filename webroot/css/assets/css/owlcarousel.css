@@ -1,0 +1,17 @@
+/*-- Owl slide common css start here --*/
+.owl-carousel.page-slider .owl-nav{margin:0;}
+.owl-carousel .owl-nav{text-align:center;}
+.owl-carousel.owl-theme .owl-nav [class*=owl-]{background-color:#fff;color:#303840;position:absolute;bottom:0;right:0;width:40px;height:40px;line-height:40px;font-size:30px;text-align:center; font-weight: 300;border-radius:50%;transition:400ms; transform:translateY(-50%);box-shadow: 0 3px 1px -2px rgba(48,56,64,.2), 0 2px 2px 0 rgba(48,56,64,.14), 0 1px 5px 0 rgba(48,56,64,.12);}
+.owl-carousel.owl-theme .owl-nav [class*=owl-prev]{right:40px;}
+.owl-carousel.owl-theme .owl-nav > div:hover{background-color:#007bff; color: #fff; }
+.owl-theme .owl-dots{text-align:center;margin-top:40px;position:relative;z-index:1;}
+.owl-carousel.owl-theme .owl-nav [class*=owl-] .fa { font-weight: 300;}
+.topCategories-carousel.owl-carousel.owl-theme .owl-nav [class*=owl-]{left:0;top:50%;}
+.topCategories-carousel.owl-carousel.owl-theme .owl-nav [class*=owl-next]{left:auto;right:-18px;}
+.topCategories-carousel.owl-carousel.owl-theme .owl-nav [class*=owl-prev]{right:auto;left:-18px;}
+.topCategories-carousel .owl-nav{position:absolute;width:100%;top:50%;display: block !important;}
+.similarTeachers-carousel.owl-carousel.owl-theme .owl-nav [class*=owl-]{left:0;top:50%;}
+.similarTeachers-carousel.owl-carousel.owl-theme .owl-nav [class*=owl-next]{left:auto;right:-18px;}
+.similarTeachers-carousel.owl-carousel.owl-theme .owl-nav [class*=owl-prev]{right:auto;left:-18px;}
+.similarTeachers-carousel .owl-nav{position:absolute;width:100%;top:50%;display: block !important;}
+.topCategories-carousel.owl-carousel.owl-drag .owl-item { overflow: hidden;}

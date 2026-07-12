@@ -1,0 +1,119 @@
+body,form,img{margin:0; font:14px arial; line-height:18px;}
+img{border:none;}
+a{color:#336699; text-decoration:none; cursor:pointer;}
+a:hover{text-decoration:none; cursor:pointer;}
+textarea, select {font:normal 13px arial; color:#666666;}
+.b{border:2px solid;}
+.bc{border-color:#d5d5d5;}
+.bc1{border-color:#d3b6dd;}
+.bc2{border-color:#ececec;}
+.c{color:#666666;}
+.c1{color:#7d4b8e;}
+.c2{color:#39b202;}
+.c3{color:#ff0000;}
+.c4 a{color:#ffffff;}
+.clr{clear:both;}
+.d{font-weight:bold;}
+.f0{font-size:12px;}
+.f1{font-size:16px;}
+.f2{font-size:11px;}
+.f3{font-size:28px;}
+.fl{float:left;}
+.fr{float:right;}
+/*.g{background-color:#e9d4f0;}*/
+.g1{background-color:#f5f5f5;}
+.g2{background-color:#d9d8d8;}
+.g3{background-color:#ffe6c1;}
+.g4{background-color:#ffb0b0;}
+.h{height:24px;}
+.h1{height:100px;}
+.mt{margin-top:10px;}
+.mt1{margin-top:4px;}
+.mt2{margin-top:15px;}
+.ml{margin-left:10px;}
+.mr{margin-right:10px;}
+.p{padding:10px;}
+.p1{padding:15px;}
+.p2{padding:15px 0px;}
+.pt{padding-top:10px;}
+.pt1{padding-top:5px;}
+.pt2{padding-top:8px;}
+.pl{padding-left:5px;}
+.pl1{padding-left:15px;}
+.l{text-align:left;}
+.r{text-align:right;}
+.cn{text-align:center;}
+.w{width:978px; margin: 0 auto;}
+.w1{width:330px;}
+.w2{width:635px;}
+.w3{width:240px;}
+.w4{width:100%;}
+.w5{width:150px;}
+.w6{width:213px;}
+.w7{width:493px;}
+.wcf{width:600px;}
+.w8{width:120px;}
+.w9{width:490px;}
+.w10{width:100px;}
+.s{background:url('/img/gif/sprite.png') 0px 0px; width:114px; height:29px;}
+.s:hover{background:url('/img/gif/sprite.png') -130px 0px}
+.s1{background:url('/img/gif/sprite.png') 0px -45px; width:115px; height:29px;}
+.s1:hover{background:url('/img/gif/sprite.png') -130px -45px}
+.s2{background:url('/img/gif/sprite.png') 0px -90px; width:91px; height:28px;}
+.s2:hover{background:url('/img/gif/sprite.png') -104px -90px}
+.s3{background:url('/img/gif/sprite.png') 0px -135px; width:213px; height:29px;}
+.s3:hover{background:url('/img/gif/sprite.png') 0px -176px}
+.s4{background:url('/img/gif/sprite.png') 0px -216px; width:129px; height:35px; margin:0px auto;}
+.s4:hover{background:url('/img/gif/sprite.png') -136px -216px}
+.db{display:block;}
+.hd {height: 100px;}
+.button_g { background: #82ad01;border: 2px solid #6d9700; color: #FFFFFF;cursor: pointer; display: block; font: 18px Arial,Helvetica,sans-serif; padding: 2px 5px 3px; text-decoration: none;}
+.button_g:hover { background: #79a001; color: #FFFFFF; text-decoration: none;}
+.button_g:visited {background: #5b7801; color: #FFFFFF;text-decoration: none;}
+.button_g:active {background: #5b7801; color: #FFFFFF;text-decoration: none;}
+.button_r { background: #dd0101;border: 2px solid #bb0202; color: #FFFFFF;cursor: pointer; display: block; font: 18px Arial,Helvetica,sans-serif; padding: 2px 5px 3px; text-decoration: none;}
+.button_r:hover { background: #cf0101; color: #FFFFFF; text-decoration: none;}
+.button_r:visited {background: #000; color: #FFFFFF;text-decoration: none;}
+.button_r:active {background: #930101; color: #FFFFFF;text-decoration: none;}
+.pos_by{height:35px;}
+.dis{display:none}
+.dis1{z-index:5000;}
+.err{color:#ff0000;}
+.err input,textarea{border-color:#ff0000;}
+.err .msg{color:#ff0000;background:url("http://www.cimg.in/gifs/warn2.gif") 5px no-repeat #FFE1E1;padding:3px 3px 3px 25px;margin-top:5px;font-size:12px;}
+.msg{color:#390;background:url(http://www.cimg.in/gifs/spr12.png) -160px 2px no-repeat #DEFFCE;padding:3px 3px 3px 25px;margin-top:5px;font-size:12px;}
+.imageborder{margin:0px 5px;}
+.msgtrue{color:#00FF00}
+ }
+
+.pb3 {padding-bottom: 3px;}
+
+.p {padding: 5px;}
+
+.lh2 {line-height: 20px;}
+.b1 { border: 1px solid; }
+.f10 {
+    font-size: 12px;
+}
+
+.c13 {
+    color: #FF0000;
+}
+.g15 {
+    background-color: #FFE1E1;
+}
+.cr{color:#336699}
+.welcome a{ color:#fff; text-decoration:none;}
+.welcome a:hover{text-decoration:underline;}
+.cursor{cursor:pointer}
+.buttonapprove {
+    background: none repeat scroll 0 0 #82AD01;
+    border: 2px solid #6D9700;
+    color: #FFFFFF;
+    cursor: pointer;
+    display: block;
+    font: 18px Arial,Helvetica,sans-serif;
+    padding: 2px 5px 3px;
+    text-decoration: none;
+}
+.nu{cursor:pointer}

@@ -1,0 +1,11 @@
+<!-- favicon icon -->
+<link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.png">
+<?php echo $this->Html->css('dist/css/bootstrap.min.css');?>
+<!-- css start here --> 
+<?php echo $this->Html->css('assets/css/styles.css');?>
+<?php echo $this->Html->script('assets/js/jquery-1.12.4.min.js');?>
+<?php echo $this->Html->script('jquery-ui.js');?>
+<?php echo $this->Html->script('main.js');?>
+<?php echo $this->Html->css('jquery.ui.all');?>
+</head>
+<body>  

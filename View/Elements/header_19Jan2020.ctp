@@ -1,0 +1,29 @@
+<?php $user_id			=	$this->Session->read('user_id');
+$username				=		$this->Session->read('username');
+?>
+<div id="fb-root"></div>
+ <div class="fr topmenu"><span>
+        <ul>
+				<?php  if(!empty($user_id))
+				{
+				?>
+				<li style="color:#FFFFFF">Welcome <?php echo $username;?>&nbsp;</li>
+				<li class="sep"></li>
+				<li><?php echo $this->Html->link('My Account', array('controller' => 'users', 'action' => 'myAccount'));?>&nbsp;</li>
+		  		<li class="sep"></li>
+				<li><?php echo $this->Html->link('Logout', array('controller' => 'users', 'action' => 'logout'));?></li>
+				
+			<?php 	}else{ ?>
+			<li><?php echo $this->Html->link('Login', array('controller' => 'users', 'action' => 'login'));?>&nbsp;&nbsp;</li>
+			<li class="sep"></li>
+			<li><?php echo $this->Html->link('Register', array('controller' => 'users', 'action' => 'login'));?></li>
+			<?php }?>
+        </ul>
+        </span>
+</div>
+<div class="cb"></div>
+     <div class="abtdesc">
+      <div class="w100p fl"><a href="http://www.homeworkguru.com/" class="logo"><img src="http://homeworkguru.com/img/logo2.png" alt="Homework Guru" title="Homework Guru" /></a></div>
+       <!-- <h1 class="mt10min">Homework Guru</h1>-->
+        <h2 class="fc_56">200,000 questions answered , 10000 registered tutors!</h2>
+      </div>
