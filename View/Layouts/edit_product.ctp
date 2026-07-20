@@ -644,10 +644,10 @@ echo $this->Html->script("ckeditor/ckeditor");
         var wordCount = productDetail ? productDetail.split(/\s+/).length : 0;
 
         // Check if the word count is less than 100
-        if (wordCount < 100) {
-            isValid = false;
-            $('#product_detail_error').text('Please enter at least 100 words.').show();
-        }
+        // if (wordCount < 100) {
+        //     isValid = false;
+        //     $('#product_detail_error').text('Please enter at least 100 words.').show();
+        // }
 
         // Prevent form submission if validation fails
         if (!isValid) {

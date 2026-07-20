@@ -335,16 +335,17 @@
                                                 if($today <= ($subscription_record['expiry_date'])){
                                                     
                                                     ?>
+                              <li><a href="#tutorproducts"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Sell Course and Services <span></span></a></li>
                               <li><a href="#applyJob"><i class="fas fa-eye"></i>Freelance Tutor Jobs <span></span></a></li>
                               <li><a href="#academicJobs"><i class="fas fa-eye"></i>Formal Academic Jobs <span></span></a></li>
                               <li><a href="#demo"><i class="fas fa-hourglass-start"></i> Tutoring Request <span></span></a></li>
                               <li><a href="#question"><i class="fas fa-eye"></i>Active Question <span></span></a></li>
                               <li><a href="<?php echo $this->Html->url('/qna'); ?>"><i class="fa fa-question-circle" aria-hidden="true"></i>Answer Question <span></span></a></li>
                               <li><a href="#editing"><i class="fas fa-eye"></i>Active Editing Requests <span></span></a></li>
-                              <li><a href="#tutorproducts"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Sell Course and Services <span></span></a></li>
                               <li><a href="#tutororders"><i class="fa fa-clipboard-list"  aria-hidden="true"></i>My Orders <span></span></a></li>
                               <!--<li><a href="#leads"><i class="fas fa-eye"></i>Active Leads <span></span></a></li>-->
                               <?php }else{?>
+                              <li><a href="#tutorproducts"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Sell Course and Services <span></span></a></li>
                               <li><a href="#applyJob"><i class="fas fa-eye"></i>Freelance Tutor Jobs <span></span></a></li>
                               <li><a href="#academicJobs"><i class="fas fa-eye"></i>Formal Academic Jobs <span></span></a></li>
                               <li><a href="#subs"><i class="fas fa-hourglass-start"></i> Tutoring Request <span></span></a></li>
@@ -353,6 +354,7 @@
                              <li><a href="#subs1"><i class="fas fa-eye"></i>Active Editing Requests <span></span></a></li>
                               <!--<li><a href="#subs1"><i class="fas fa-eye"></i>Active Leads <span></span></a></li>-->
                               <?php } }else { ?>
+                              <li><a href="#tutorproducts"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Sell Course and Services <span></span></a></li>
                               <li><a href="#applyJob"><i class="fas fa-eye"></i>Freelance Tutor Jobs <span></span></a></li>
                               <li><a href="#academicJobs"><i class="fas fa-eye"></i>Formal Academic Jobs <span></span></a></li>
                               <li><a href="#subs"><i class="fas fa-hourglass-start"></i> Tutoring Request <span></span></a></li>
@@ -361,7 +363,6 @@
                               <li><a href="#subs"><i class="fas fa-eye"></i>Active Editing Requests <span></span></a></li>
                               <!--<li><a href="#subs"><i class="fas fa-eye"></i>Active Leads <span></span></a></li>-->
                               <li><a href="#tutororders"><i class="fa fa-clipboard-list"  aria-hidden="true"></i>My Orders <span></span></a></li>
-                              <li><a href="#tutorproducts"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Sell Course and Services <span></span></a></li>
 
                               <?php
                                  } ?>
