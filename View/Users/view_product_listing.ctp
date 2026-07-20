@@ -31,10 +31,14 @@
 <div class="mentor-widget">
 <div class="user-info-left">
 <div class="mentor-img">
-    <?php if(!empty($row['Product']['product_thumbnail'])){ ?>
-    <img src="https://homeworkguru.com/img/images/productImage/<?php echo $photo; ?>" class="img-fluid" alt="Product Image" style="height:200px;width:200px;">
-    
-    <?php }?>
+    <?php if (!empty($row['Product']['product_thumbnail'])) { ?>
+        <img src="<?php echo $this->webroot . 'img/images/productImage/' . $row['Product']['product_thumbnail']; ?>"
+            class="img-fluid"
+            alt="Course Image"
+            style="height:200px;width:200px;">
+    <?php } else { ?>
+        <span>No Image</span>
+    <?php } ?>
 </div>
 <div class="user-info-cont">
 
@@ -69,7 +73,7 @@ echo $date;
 
                                     <input type="hidden" id="tutor_id" name="tutor_id" value="<?php echo $row['Product']['user_id']; ?>">  
 
-                                    <button id="BuyNowUser" type="submit" class="btn btn-lg btn-block btn-primary btnAction">Buy Now</button>
+                                    <button id="BuyNowUser" type="submit" class="btn btn-lg btn-block btn-primary btnAction">Enroll Now</button>
                                 </form>
 
 

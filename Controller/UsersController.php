@@ -4369,16 +4369,21 @@ $data.="</div>";
     $this->layout ='product';
     $this->loadModel('Product');
     $this->loadModel('Tutor');
+    $this->loadModel('Department');
     
     $searchInput  = $this->data['Product']['type'];
     $user_id=$this->Session->read('user_id');
-    $selectedValue = str_replace('-', ' ', $formattedValue); 
+    $departmentId = $formattedValue;
     $product_data = $this->Product->find('all', array(
+        'conditions'=>array(
+            'Product.product_department' => $departmentId,
+            'Product.post_type' => 'product'
+        )
+    ));
+    $department = $this->Department->find('first', array(
         'conditions' => array(
-                          'Product.product_type' => $selectedValue,
-                          'Product.is_verified' => 1,
-                          'Product.post_type' => 'product'
-                        )
+            'Department.id' => $departmentId
+        )
     ));
     
     // Initialize an array to hold tutor data
@@ -4400,7 +4405,8 @@ $data.="</div>";
     // Set the combined data for the view
     $this->set('product_data', $tutors);
     $this->set('user_id', $user_id);
-    $this->set('category_name', ucfirst($selectedValue));
+    // $this->set('category_name', ucfirst($selectedValue));
+    $this->set('category_name', $department['Department']['name']);
     $this->render('viewProductListing');
    
           
@@ -4635,7 +4641,7 @@ $data.="</div>";
 
       $product_data = $this->Product->find('all', array(
           'conditions' => array(
-                            'Product.is_verified' => 1,
+                            // 'Product.is_verified' => 1,
                             'Product.post_type' => 'service',
                             'Product.category_id' => $category_id
                           )
@@ -4644,7 +4650,7 @@ $data.="</div>";
 
       $product_data = $this->Product->find('all', array(
           'conditions' => array(
-                            'Product.is_verified' => 1,
+                            // 'Product.is_verified' => 1,
                             'Product.post_type' => 'service',
                             'Product.category_id' => $category_id,
                             'Product.sub_category_id' => $sub_category_id
@@ -4655,7 +4661,7 @@ $data.="</div>";
 
       $product_data = $this->Product->find('all', array(
           'conditions' => array(
-                            'Product.is_verified' => 1,
+                            // 'Product.is_verified' => 1,
                             'Product.post_type' => 'service'
                           )
       ));

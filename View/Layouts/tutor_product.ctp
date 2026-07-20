@@ -175,7 +175,7 @@ echo $this->Html->script("ckeditor/ckeditor");
 <div class="col-lg-6 col-md-6 col-sm-12 col-12">
           <div class="form-group">
             <label>
-                <input type="radio" name="sell_type" class="form-control" value="product" id="sellProduct" checked> Sell Product
+                <input type="radio" name="sell_type" class="form-control" value="product" id="sellProduct" checked> Sell Course
             </label>
             <label>
               <input type="radio" name="sell_type"  class="form-control"  value="service" id="sellService"> Sell Services
@@ -189,9 +189,9 @@ echo $this->Html->script("ckeditor/ckeditor");
     <input  type="hidden" name="post_type" value="product">
 
     <fieldset class="mb-4">
-      <legend>Create Product</legend>
+      <legend>Course Information</legend>
       <div class="form-row">
-        <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+        <!-- <div class="col-lg-6 col-md-6 col-sm-12 col-12">
           <div class="form-group">
              <label for="product_type">Select Product Type</label>
           <select  name="product_type" required>
@@ -201,7 +201,32 @@ echo $this->Html->script("ckeditor/ckeditor");
                       <option value="Presentation">presentation</option>
                   </select>
           </div>
+          </div> -->
+
+          <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+            <div class="form-group">
+              <label for="title">Course Title</label>
+              <input id="producttitle" type="text" name="course_title"  required>
+            </div>
           </div>
+          <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+            <div class="form-group">
+              <label for="subtitle">Course Subtitle</label>
+              <input id="productsubtitle" type="text" name="course_subtitle"  required>
+            </div>
+          </div>
+          <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+            <div class="form-group">
+              <label for="course_level">Course Level</label>
+              <select id="course_level" class="form-control" name="course_level" required>
+                <option value="">Course Level</option>                   
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+          </div>
+
           <div class="col-lg-6 col-md-6 col-sm-12 col-12">
               <div class="form-group">
               <label for="department">Select Department</label>
@@ -232,8 +257,8 @@ echo $this->Html->script("ckeditor/ckeditor");
           <div class="col-lg-6 col-md-6 col-sm-12 col-12">
             <div class="form-group">
               <label for="subject">Select Subject</label>                     
-              <select class="js-example-basic-multiple" name="subject[]" multiple="multiple" id="subject<?= $dep_key; ?>">
-                <option value="">Select Subject</option>
+              <select class="form-control js-example-basic-multiple1" name="subject[]" multiple="true" id="subject<?= $dep_key; ?>">
+                <option></option>
                 <?php foreach ($str_department[$dep_key]['subject'] as $key => $css): ?>                        
                     <option  value="<?php echo $css; ?>" <?php echo (in_array($css, $mys)) ? "selected" : ""; ?>><?= $key; ?>
                         <?php// echo $key; ?>
@@ -256,23 +281,12 @@ echo $this->Html->script("ckeditor/ckeditor");
               ); ?>
             </div>
           </div>
-          <div class="col-lg-6 col-md-6 col-sm-12 col-12">
-            <div class="form-group">
-              <label for="title">Product Title</label>
-          <input id="producttitle" type="text"   name="product_title"  required>
-            </div>
-          </div>
-        <div class="col-lg-6 col-md-6 col-sm-12 col-12">
-            <div class="form-group">
-              <label for="subtitle">Product Subtitle</label>
-          <input id="productsubtitle" type="text"   name="product_subtitle"  required>
-            </div>
-          </div>
           
          <div class="col-lg-6 col-md-6 col-sm-12 col-12">
             <div class="form-group">
-            <label for="language">Select Language<small>( You can select multiple languages)</small></label>
-      <select id="language" class="delivery-language form-control js-example-basic-single" name="language[]" multiple="true" required>
+            <label for="language">Language of Instruction<small>( You can select multiple languages)</small></label>
+      <select id="language" class="delivery-language form-control" name="language[]" multiple="true" required>
+                <option></option> 
                 <?php
                   foreach ($langs as $lang) { ?>
                       <option value="<?= $lang; ?>" <?= (in_array($lang, $language))?"selected":"";?>><?= $lang; ?></option>
@@ -280,30 +294,48 @@ echo $this->Html->script("ckeditor/ckeditor");
                   </select>
             </div>
           </div> 
+
+          <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+            <div class="form-group">
+              <label for="course_format">Course Format</label>
+              <?php
+                echo $this->Form->select(
+                    'course_format',
+                    $courseFormats,
+                    array(
+                        'empty' => 'Select Course Format',
+                        'class' => 'form-control',
+                        'required' => true,
+                        'id' => 'course_format'
+                    )
+                );
+              ?>
+            </div>
+          </div>
           <div class="col-lg-12 col-md-12 col-sm-12 col-12">
             <div class="form-group">
-              <label for="product_detail">Product Detail</label>
-              <?php echo $this->form->textarea('product_detail', array('cols' => '60', 'rows' => '6' ,'id' => 'ProductDetail'));?>
+              <label for="product_detail">Course Detail</label>
+              <?php echo $this->form->textarea('course_detail', array('cols' => '60', 'rows' => '6' ,'id' => 'ProductDetail'));?>
             </div>
             <div id="product_detail_error" class="error-message" style="color: red; display: none;"></div>
           </div>             
       </div>
     </fieldset>
     <fieldset class="mb-4">
-      <legend>Product Manuscript / Details</legend>
+      <legend>Detail to Course / Details</legend>
       <div class="form-row">
         <div class="col-lg-6 col-md-6 col-sm-12 col-12">
           <div class="form-group">
-            <label for="Product_thumbnail">Upload Product Thumbnail</label>
+            <label for="Product_thumbnail">Upload Course Thumbnail</label>
             <input id="Product_thumbnail" type="file" name="data[Product][product_tumbnail]"  required>
           </div>
         </div>
-        <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+        <!-- <div class="col-lg-6 col-md-6 col-sm-12 col-12">
           <div class="form-group">
           <label for="file">Upload File(if any)</label>
             <input id="file" type="file"   name="data[Product][product_file]" />
         </div>
-        </div>       
+        </div>        -->
       </div>
     </fieldset>
     <fieldset class="mb-4">
@@ -311,16 +343,47 @@ echo $this->Html->script("ckeditor/ckeditor");
       
       <div class="form-check">
          <input type="radio" id="option1" name="option" value="0" class="form-check-input">
-         <label for="option1" class="form-check-label">I hold the copyright and I hold the necessary publishing rights.</label>
+         <label for="option1" class="form-check-label">I hold the copyright of this course.</label>
       </div>
 
       <div class="form-check">
         <input class="form-check-input" type="radio" id="option2" name="option" value="1">
-        <label class="form-check-label" for="option2">This is a public domain work.</label>
+        <label class="form-check-label" for="option2">This course can be sold in public domain.</label>
       </div>    
       </fieldset>
+
       <fieldset class="mb-4">
-        <legend>Pricing</legend>
+        <legend>Duration and Schedule</legend>
+        <div class="form-row">
+            <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+              <div class="form-group">
+                  <label for="total_hours">Total hours</label>
+                  <input id="total_hours" type="number" name="total_hours" required>
+              </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+              <div class="form-group">
+                <label for="amount">Number of classes</label>
+                <input id="number_of_classes" type="number" name="number_of_classes" required>
+              </div>
+            </div> 
+            <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+              <div class="form-group">
+                <label for="amount">Start Date</label>
+                <input id="start_date" type="date" name="start_date" required>
+              </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+              <div class="form-group">
+                <label for="amount">End Date</label>
+                <input id="end_date" type="date" name="end_date" required>
+              </div>
+            </div>         
+        </div>
+      </fieldset>
+
+      <fieldset class="mb-4">
+        <legend>Pricing Details</legend>
         <div class="form-row">
             <div class="col-lg-6 col-md-6 col-sm-12 col-12">
               <div class="form-group">
@@ -337,7 +400,7 @@ echo $this->Html->script("ckeditor/ckeditor");
             </div>
             <div class="col-lg-6 col-md-6 col-sm-12 col-12">
               <div class="form-group">
-                <label for="amount">Add Pricing</label>
+                <label for="amount">Course fee</label>
                 <input id="amount" type="integer" name="amount" required>
               </div>
             </div>          
@@ -395,8 +458,8 @@ echo $this->Html->script("ckeditor/ckeditor");
           <div class="col-lg-6 col-md-6 col-sm-12 col-12">
             <div class="form-group">
               <label for="s-subject">Select Subject</label>                     
-              <select class="form-control s-js-example-basic-single" name="subject[]" multiple="multiple" id="s-subject<?= $dep_key; ?>">
-                <option value="">Select Subject</option>
+              <select class="form-control s-js-example-basic-single1" name="subject[]" multiple="multiple" id="s-subject<?= $dep_key; ?>">
+                <option></option>
                 <?php foreach ($str_department[$dep_key]['subject'] as $key => $css): ?>                        
                     <option  value="<?php echo $css; ?>" <?php echo (in_array($css, $mys)) ? "selected" : ""; ?>><?= $key; ?>
                         <?php// echo $key; ?>
@@ -432,8 +495,8 @@ echo $this->Html->script("ckeditor/ckeditor");
         <div class="col-lg-6 col-md-6 col-sm-12 col-12">
             <div class="form-group">
                 <label for="s_language">Select Language<small>( You can select multiple languages)</small></label>
-                <select id="s_language" class="delivery-language form-control s-js-example-basic-multiple" name="language[]" multiple="true" required>
-                    <option value="">Select Language</option>
+                <select id="s_language" class="delivery-language form-control" name="language[]" multiple="true" required>
+                    <option></option>
                     <?php
                     foreach ($langs as $lang) { ?>
                         <option value="<?= $lang; ?>" <?= (in_array($lang, $language))?"selected":"";?>><?= $lang; ?></option>
@@ -601,10 +664,45 @@ Guru Terms and Conditions</a> and that I have all rights necessary to make the c
     </div>
   </div>
 
+  <style>
+    /* Multiple Select2 */
+    .select2-container--default .select2-selection--multiple .select2-search__field {
+        margin-top: 0 !important;
+        height: 30px;
+        line-height: 25px;
+        font-size: 1rem;
+    }
+  </style>
   <!-- Bootstrap JS -->
   <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
   
 
+  <script type="text/javascript">
+    jQuery('#language').select2({
+        placeholder: "Select Language",
+        allowClear: true, 
+        width: '100%'
+    });
+
+    jQuery('#s_language').select2({
+        placeholder: "Select Language",
+        allowClear: true, 
+        width: '100%'
+    });
+
+    jQuery('.js-example-basic-multiple1').select2({
+        placeholder: "Select Subject",
+        allowClear: true,
+        width: '100%'
+    });
+
+    jQuery('.s-js-example-basic-single1').select2({
+        placeholder: "Select Subject",
+        allowClear: true,
+        width: '100%'
+    });
+    
+  </script>
 
   <script>
 
@@ -762,9 +860,9 @@ $(document).ready(function() {
         var wordCount = productDetail ? productDetail.split(/\s+/).length : 0;
 
         // Check if the word count is less than 100
-        if (wordCount < 100) {
+        if (wordCount < 250) {
             isValid = false;
-            $('#product_detail_error').text('Please enter at least 100 words.').show();
+            $('#product_detail_error').text('Please enter at least 250 words.').show();
         }
 
         // Prevent form submission if validation fails
@@ -777,7 +875,7 @@ $(document).ready(function() {
 </script>
 
 <!-- jQuery to Show/Hide -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
 <script>
 $(document).ready(function(){
     $("input[name='sell_type']").change(function(){

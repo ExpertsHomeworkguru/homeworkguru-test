@@ -76,7 +76,7 @@ $photo=$products['Product']['product_thumbnail'];
 						             
 						                <!--<button id="BuyNowButton1" type="submit" class="btn btn-lg btn-block btn-primary btnAction">Buy Now</button>-->
 						                
-						                 <button id="BuyNowUser" type="submit" class="btn btn-lg btn-block btn-primary btnAction">Buy Now</button>
+						                 <button id="BuyNowUser" type="submit" class="btn btn-lg btn-block btn-primary btnAction">Enroll Now</button>
 						           
 						        </form>
 						        <!--</div>-->
@@ -91,7 +91,7 @@ $photo=$products['Product']['product_thumbnail'];
 <div class="card-body custom-border-card pb-0">
 
 <div class="widget about-widget custom-about mb-0">
-<h4 class="widget-title">Product Title</h4>
+<h4 class="widget-title">Course Title</h4>
 <hr />
 <p><?php echo $products['Product']['product_title'];?></p>
 </div>
@@ -102,7 +102,7 @@ $photo=$products['Product']['product_thumbnail'];
 <div class="card-body custom-border-card pb-0">
 
 <div class="widget about-widget custom-about mb-0">
-<h4 class="widget-title">Product Description</h4>
+<h4 class="widget-title">Course Description</h4>
 <hr />
 <p><?php echo $products['Product']['product_detail'];?></p>
 </div>
@@ -113,7 +113,7 @@ $photo=$products['Product']['product_thumbnail'];
 <div class="card-body custom-border-card pb-0">
 
 <div class="widget education-widget mb-0">
-<h4 class="widget-title">Product Details</h4>
+<h4 class="widget-title">Course Details</h4>
 <hr />
 <div class="experience-box">
 <ul class="experience-list profile-custom-list">
@@ -127,14 +127,15 @@ echo $date;
 </div>
 </div>
 </li>
-<li>
+<!-- <li>
 <div class="experience-content">
 <div class="timeline-content">
 <span>Product Type</span>
-<div class="row-result"><?php echo $products['Product']['product_type'];?></div>
+<div class="row-result"><?php //echo $products['Product']['product_type'];?></div>
 </div>
 </div>
-</li>
+</li> -->
+
 <li>
 <div class="experience-content">
 <div class="timeline-content">
@@ -175,6 +176,56 @@ echo $date;
 </div>
 </div>
 </li>
+
+<li>
+<div class="experience-content">
+<div class="timeline-content">
+<span>Course Level</span>
+<div class="row-result"><?php echo $products['Product']['course_level'];?></div>
+</div>
+</div>
+</li>
+<li>
+<div class="experience-content">
+<div class="timeline-content">
+<span>Course Format</span>
+<div class="row-result"><?php echo $products['Product']['course_format'];?></div>
+</div>
+</div>
+</li>
+<li>
+<div class="experience-content">
+<div class="timeline-content">
+<span>Total hours</span>
+<div class="row-result"><?php echo $products['Product']['total_hours'];?></div>
+</div>
+</div>
+</li>
+<li>
+<div class="experience-content">
+<div class="timeline-content">
+<span>Number of classes</span>
+<div class="row-result"><?php echo $products['Product']['number_of_classes'];?></div>
+</div>
+</div>
+</li>
+<li>
+<div class="experience-content">
+<div class="timeline-content">
+<span>Start Date</span>
+<div class="row-result"><?php echo $products['Product']['start_date'];?></div>
+</div>
+</div>
+</li>
+<li>
+<div class="experience-content">
+<div class="timeline-content">
+<span>End Date</span>
+<div class="row-result"><?php echo $products['Product']['end_date'];?></div>
+</div>
+</div>
+</li>
+
 </ul>
 </div>
 </div>

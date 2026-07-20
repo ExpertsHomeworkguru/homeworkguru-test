@@ -167,12 +167,27 @@ echo $this->Html->script("ckeditor/ckeditor");
     <fieldset class="mb-4">
         <legend>View Product</legend>
         <div class="form-row">
+            
             <div class="col-lg-6 col-md-6 col-sm-12 col-12">
                 <div class="form-group">
-                    <label for="product_type">Product Type</label>
-                    <input id="producttitle" type="text" name="product_title" value="<?= $tutor_products[0]['Product']['product_type']; ?>" readonly class="form-control">
+                    <label for="product_title">Course Title</label>
+                    <input id="producttitle" type="text" name="course_title" value="<?= $tutor_products[0]['Product']['product_title'];  ?>" readonly class="form-control">
                 </div>
             </div>
+            <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+                <div class="form-group">
+                    <label for="product_subtitle">Course Subtitle</label>
+                    <input id="productsubtitle" type="text" name="course_subtitle" value="<?= $tutor_products[0]['Product']['product_subtitle'];  ?>" readonly class="form-control">
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+                <div class="form-group">
+                    <label for="courselevel">Course Level</label>
+                   <input id="courselevel" type="text" name="course_level" value="<?= $tutor_products[0]['Product']['course_level']; ?>" readonly class="form-control">
+                </div>
+            </div>
+
             <div class="col-lg-6 col-md-6 col-sm-12 col-12">
                 <div class="form-group">
                     <label for="department">Department</label>
@@ -203,28 +218,21 @@ echo $this->Html->script("ckeditor/ckeditor");
 
             <div class="col-lg-6 col-md-6 col-sm-12 col-12">
                 <div class="form-group">
-                    <label for="product_title">Product Title</label>
-                    <input id="producttitle" type="text" name="product_title" value="<?= $tutor_products[0]['Product']['product_title'];  ?>" readonly class="form-control">
-                </div>
-            </div>
-
-            <div class="col-lg-6 col-md-6 col-sm-12 col-12">
-                <div class="form-group">
-                    <label for="product_subtitle">Product Subtitle</label>
-                    <input id="productsubtitle" type="text" name="product_subtitle" value="<?= $tutor_products[0]['Product']['product_subtitle'];  ?>" readonly class="form-control">
-                </div>
-            </div>
-
-            <div class="col-lg-6 col-md-6 col-sm-12 col-12">
-                <div class="form-group">
                     <label for="language">Language<small></small></label>
                     <input id="language" type="text" name="product_language" value="<?= $tutor_products[0]['Product']['product_language'];  ?>" readonly class="form-control">
                 </div>
             </div>
 
+            <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+                <div class="form-group">
+                    <label for="courseformat">Course Format</label>
+                   <input id="courseformat" type="text" name="course_format" value="<?= $tutor_products[0]['Product']['course_format']; ?>" readonly class="form-control">
+                </div>
+            </div>
+
             <div class="col-lg-12 col-md-12 col-sm-12 col-12">
                 <div class="form-group">
-                    <label for="product_detail">Product Detail</label>
+                    <label for="product_detail">Course Detail</label>
                     <textarea name="product_detail" cols="60" rows="6" readonly class="form-control"><?= $tutor_products[0]['Product']['product_detail'];?></textarea>
                 </div>
             </div>
@@ -232,11 +240,11 @@ echo $this->Html->script("ckeditor/ckeditor");
     </fieldset>
 
     <fieldset class="mb-4">
-        <legend>Product Manuscript / Details</legend>
+        <legend>Detail to Course / Details</legend>
         <div class="form-row">
             <div class="col-lg-6 col-md-6 col-sm-12 col-12">
                 <div class="form-group">
-                    <label for="Product_thumbnail">Product Thumbnail</label>
+                    <label for="Product_thumbnail">Upload Course Thumbnail</label>
                     <br>
                     <img id="Product_thumbnail" 
                      src="../img/images/productImage/<?= htmlspecialchars($tutor_products[0]['Product']['product_thumbnail']); ?>" 
@@ -261,16 +269,46 @@ echo $this->Html->script("ckeditor/ckeditor");
         <legend>Publishing Rights</legend>
         <div class="form-check">
             <input type="radio" id="option1" name="option" value="0" class="form-check-input" <?= $tutor_products[0]['Product']['product_rights'] == 0 ? 'checked' : ''; ?> disabled>
-            <label for="option1" class="form-check-label">I hold the copyright and I hold the necessary publishing rights.</label>
+            <label for="option1" class="form-check-label">I hold the copyright of this course.</label>
         </div>
         <div class="form-check">
             <input class="form-check-input" type="radio" id="option2" name="option" value="1" <?= $tutor_products[0]['Product']['product_rights'] == 1 ? 'checked' : ''; ?> disabled>
-            <label class="form-check-label" for="option2">This is a public domain work.</label>
+            <label class="form-check-label" for="option2">This course can be sold in public domain.</label>
         </div>
     </fieldset>
 
     <fieldset class="mb-4">
-        <legend>Pricing</legend>
+        <legend>Duration and Schedule</legend>
+        <div class="form-row">
+            <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+              <div class="form-group">
+                  <label for="total_hours">Total hours</label>
+                  <input id="total_hours" type="number" name="total_hours" value="<?= $tutor_products[0]['Product']['total_hours'];  ?>" readonly class="form-control">
+              </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+              <div class="form-group">
+                <label for="amount">Number of classes</label>
+                <input id="number_of_classes" type="number" name="number_of_classes" value="<?= $tutor_products[0]['Product']['number_of_classes'];  ?>" readonly class="form-control">
+              </div>
+            </div> 
+            <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+              <div class="form-group">
+                <label for="amount">Start Date</label>
+                <input id="start_date" type="date" name="start_date" value="<?= $tutor_products[0]['Product']['start_date'];  ?>" readonly class="form-control">
+              </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+              <div class="form-group">
+                <label for="amount">End Date</label>
+                <input id="end_date" type="date" name="end_date" value="<?= $tutor_products[0]['Product']['end_date'];  ?>" readonly class="form-control">
+              </div>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset class="mb-4">
+        <legend>Pricing Details</legend>
         <div class="form-row">
             <div class="col-lg-6 col-md-6 col-sm-12 col-12">
                 <div class="form-group">
@@ -280,7 +318,7 @@ echo $this->Html->script("ckeditor/ckeditor");
             </div>
             <div class="col-lg-6 col-md-6 col-sm-12 col-12">
                 <div class="form-group">
-                    <label for="amount">Add Pricing</label>
+                    <label for="amount">Course fee</label>
                     <input id="amount" type="number" name="amount" value="<?= $tutor_products[0]['Product']['product_price']; ?>" required readonly class="form-control">
                 </div>
             </div>

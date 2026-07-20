@@ -85,7 +85,7 @@
                         <div class="card-body">
                             <ul class="nav nav-tabs nav-tabs-solid nav-tabs-rounded nav-justified">
                                 <li class="nav-item"><a class="nav-link active" href="#solid-rounded-justified-tab1"
-                                data-bs-toggle="tab">Find Products</a></li>
+                                data-bs-toggle="tab">Find Course</a></li>
                                 <li class="nav-item"><a class="nav-link " href="#solid-rounded-justified-tab2"
                                 data-bs-toggle="tab">Find Services</a></li>
                             </ul>
@@ -121,18 +121,14 @@
                                                 <div class="col-xl-12">
                                                     <div class="form-group row">
                                                         <div class="col-xl-12 p-1">    
-                                                            <?php $Product = array(
-                                                                'sell courses' => 'Courses',
-                                                                'notes' => 'Notes',
-                                                                'research paper' => 'Research paper',
-                                                                'presentation' => 'Presentation'
-                                                            );?>  
-                                                            <?php 
-                                                            echo $this->Form->select('Product.type', $Product, array(
-                                                                    'id'=>'enterSubject2',
+                                                            <?php
+                                                            echo $this->Form->select(
+                                                                'Product.department',
+                                                                $departments,
+                                                                array(
+                                                                    'id' => 'departmentId',
                                                                     'class' => 'form-control',
-                                                                    'empty' => false,
-                                                                    'placeholder' => 'Select Product'
+                                                                    'empty' => 'Select Department'
                                                                 )
                                                             ); 
                                                             ?>
@@ -167,38 +163,13 @@
                                                                     "id" => "categoryId",
                                                                     "label" => false,
                                                                     "class" => "form-control",
-                                                                    "empty" => "Select a Category (Optional)"
+                                                                    "empty" => "Select a Service"
                                                                 ]
                                                           ); 
                                                         ?>
                                                        
                                                         </div>
                                                     </div>
-                                                    <div class="form-group row">
-                                                        <div class="col-xl-12 p-1">    
-                                                            <?php 
-                                                            $helpsArray1 = array(
-                                                                '' => 'Select sub category'
-                                                            );
-                                                            ?>
-
-                                                            
-                                                            <?= 
-                                                              $this->Form->select(
-                                                                    "sub_category_id", // Change from "sub_category" to "sub_category"
-                                                                    $helpsArray1, // Dynamic options from database
-                                                                    [
-                                                                        "id" => "subCategory",
-                                                                        "label" => false,
-                                                                        "class" => "form-control",
-                                                                        "empty" => "Select a Sub Category (Optional)"
-                                                                    ]
-                                                              ); 
-                                                            ?>
-                                                       
-                                                        </div>
-                                                    </div>
-                                                     
                                                 </div>
                                                  
                                             </div>
@@ -861,34 +832,25 @@
 
     $(document).ready(function() {
         $('#enterSubject1').select2();
-        $('#enterSubject2').select2();
+        $('#departmentId').select2();
         $('#enterSubject3').select2();
         $('#city').select2();
     });
 
     $(document).ready(function() {
         $('#submitProduct').click(function(e) {            
-            var selectedValue = $('#enterSubject2').val(); 
-            if (selectedValue) {
-                // Decode the URI component
-                var decodedValue = decodeURIComponent(selectedValue);
-                
-                // Check if the decoded value contains spaces
-                if (decodedValue.indexOf(' ') !== -1) {
-                    // Replace spaces with dashes
-                    var formattedValue = decodedValue.replace(/\s+/g, '-');
-                } else {
-                    // No spaces, use the original decoded value
-                    var formattedValue = decodedValue;
-                }
-            }          
-            if (selectedValue === "") {               
-                e.preventDefault();
-                alert('Please select a product before searching.');
-            } else {
-                $('#dynamicForm').attr('action', 'users/viewProductListing/' + formattedValue);
-                $('#dynamicForm').submit();
+            var selectedValue = $('#departmentId').val(); 
+            if(selectedValue==""){
+                alert("Please select Department");
+                return false;
             }
+
+            $('#dynamicForm').attr(
+                'action',
+                'users/viewProductListing/' + selectedValue
+            );
+
+            $('#dynamicForm').submit();
         });
         
         
@@ -901,7 +863,7 @@
                 var subCategoryText = $('#subCategory option:selected').text();
         
                 if ($('#categoryId').val() == "") {
-                    alert('Please select category');
+                    alert('Please select service');
                     return false;
                 }
         

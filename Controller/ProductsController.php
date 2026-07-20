@@ -63,8 +63,13 @@ class ProductsController extends AppController {
  public function product(){
     $this->layout ='product';
     $this->loadModel('Help');
+	$this->loadModel('Department');
 	    
     $helps = $this->Help->find('all',array('order'=>'id desc'));
+	$departments = $this->Department->find('list', array(
+		'fields' => array('Department.id', 'Department.name'),
+		'order'  => array('Department.name' => 'ASC')
+	));
 
     $helpsArray = [];
     foreach ($helps as $help) {
@@ -72,13 +77,14 @@ class ProductsController extends AppController {
     }
 
     $this->set('helpsArray', $helpsArray);
+	$this->set('departments', $departments);
 
     $this->render('product');
  }
  
  	public function tutor_product(){
 		
-		//Configure::write('debug', 1);	
+		// Configure::write('debug', 2);	
 		$this->layout ='tutor_product';	
 		$this->loadModel('Department');
 		$this->loadModel('Coresubject');
@@ -104,7 +110,14 @@ class ProductsController extends AppController {
 	 	 	$tutorsData = $this->Session->read('User');
 		//print_r($tutorsData['Tutor']['id']);die;
 		
-		
+		$courseFormats = array(
+			'Live classes'       => 'Live classes',
+			'Recorded videos'    => 'Recorded videos',
+			'Hybrid'             => 'Hybrid',
+			'One-on-one sessions'=> 'One-on-one sessions',
+			'Group classes'      => 'Group classes',
+		);
+		$this->set('courseFormats', $courseFormats);
 		
 		
 // 		$mailData = array(
@@ -162,7 +175,7 @@ class ProductsController extends AppController {
 			 	$mailData = array(
 							'mail_for'      => 'Admin',
 							'serviceType'   => 'Product',
-							'title'         => $this->data['product_title'],
+							'title'         => $this->data['course_title'],
 							'price'         => $this->data['currency'][0].$this->data['amount'],
 							'listedBy'      => $tutorsData['Tutor']['name'],
 							'email_subject' => 'New Product added!',
@@ -177,7 +190,7 @@ class ProductsController extends AppController {
 			 	$mailData = array(
 							'mail_for'      => 'Tutor',
 							'serviceType'   => 'Product',
-							'title'         => $this->data['product_title'],
+							'title'         => $this->data['course_title'],
 							'price'         => $this->data['currency'][0].$this->data['amount'],
 							'listedBy'      => $tutorsData['Tutor']['name'],
 							'email_subject' => 'New Product added!',
@@ -203,24 +216,31 @@ class ProductsController extends AppController {
 				//echo "<pre>"; print_r($this->data); die('INSIDE PRODUCT');
 				$RequestData['post_type'] = $post_type;
 				$RequestData['user_id'] = $tutorsData['Tutor']['id'];
-				$RequestData['product_type'] = $this->data['product_type'];
+				// $RequestData['product_type'] = $this->data['product_type'];
+				$RequestData['product_title'] = $this->data['course_title'];
+				$RequestData['product_subtitle'] = $this->data['course_subtitle'];
+				$RequestData['course_level']     = $this->data['course_level'];
 				$RequestData['product_department'] = $this->data['department'][0];
 				$RequestData['product_stream'] = $this->data['stream'][0];
 				$RequestData['product_subject'] = implode(",", $this->data['subject']);			
 				$RequestData['product_grade'] = $this->data['grade'][0];
-				$RequestData['product_title'] = $this->data['product_title'];
-				$RequestData['product_subtitle'] = $this->data['product_subtitle'];
 				$RequestData['product_language'] = implode(",", $this->data['language']);
-				$RequestData['product_detail'] = $this->data['product_detail'];
+				$RequestData['product_detail'] = $this->data['course_detail'];
+				$RequestData['course_format']  = $this->data['course_format'];
 				$RequestData['product_rights'] = $this->data['option'];
 				$RequestData['product_currency'] = $this->data['currency'][0];
 				$RequestData['product_price'] = $this->data['amount'];
 				$RequestData['product_termscondition'] = $this->data['terms'];
+				$RequestData['total_hours']        = $this->data['total_hours'];
+				$RequestData['number_of_classes']  = $this->data['number_of_classes'];
+				$RequestData['start_date']         = $this->data['start_date'];
+				$RequestData['end_date']           = $this->data['end_date'];
 				$file                 = $this->data['Product']['product_tumbnail'];
 				$image 	            = addslashes($file['tmp_name']);
 				$image_name           = time()."_".addslashes($file['name']);
 				$image_size           = getimagesize($file['tmp_name']);
-				$uploads_tutorImage   = 'img/images/productImage/';
+				// $uploads_tutorImage   = 'img/images/productImage/';
+				$uploads_tutorImage = WWW_ROOT . 'img' . DS . 'images' . DS . 'productImage' . DS;
 				$image_name = str_replace(' ', '_', $image_name);
 				$target_file          = $uploads_tutorImage . basename($image_name);
 				$checkForFile = isset($this->data['Product']['product_tumbnail']['name']) && !empty($this->data['Product']['product_tumbnail']['name']);
@@ -229,22 +249,22 @@ class ProductsController extends AppController {
 					$this->Session->setFlash('Image File is not valid . Please try again');
 			  	} else {							
 					if(isset($file['name']) && !empty($file['name'])){
-			    		move_uploaded_file($file['tmp_name'], "$uploads_tutorImage/$image_name");
+			    		move_uploaded_file($file['tmp_name'], $uploads_tutorImage . $image_name);
 						$RequestData['product_thumbnail'] =   $image_name;
 					}
-					if(!empty($this->data['Product']['product_file'])){
-						$uploads_dir = 'files';
-						$tmp_name = $this->data['Product']['product_file']["tmp_name"];
-						$names 	=	$this->data['Product']['product_file']["name"];
-					    move_uploaded_file($tmp_name, "$uploads_dir/$names");
-						$RequestData['product_file'] = $names;
-					} else {
-						$RequestData['product_file'] = '';
-					}
+					// if(!empty($this->data['Product']['product_file'])){
+					// 	$uploads_dir = 'files';
+					// 	$tmp_name = $this->data['Product']['product_file']["tmp_name"];
+					// 	$names 	=	$this->data['Product']['product_file']["name"];
+					//     move_uploaded_file($tmp_name, "$uploads_dir/$names");
+					// 	$RequestData['product_file'] = $names;
+					// } else {
+					// 	$RequestData['product_file'] = '';
+					// }
 										
 				}
 				$RequestData['created_at'] = Date('Y-m-d H:i:s');
-				//print_r($RequestData);die;
+				// echo "<pre>"; print_r($RequestData);die;
 			 	$this->Product->save($RequestData);
 			 	$this->redirect('/tutors/dashboard#tutorproducts');
 			}//End of create product
@@ -522,6 +542,15 @@ class ProductsController extends AppController {
 			$this->set("selected_department",$selected_department);
 			$this->set("str_department",$str_department);
 			$this->set("departments",$departments);
+			$courseFormats = array(
+				'Live classes'       => 'Live classes',
+				'Recorded videos'    => 'Recorded videos',
+				'Hybrid'             => 'Hybrid',
+				'One-on-one sessions'=> 'One-on-one sessions',
+				'Group classes'      => 'Group classes',
+			);
+			$this->set('courseFormats', $courseFormats);
+			
 				$streams = $this->Stream->find("list",array('conditions'=>array('deptId'=>$department)));	
 				$this->set("streams",$streams);
 				$subjects = $this->Coresubject->find("list", array('fields'=>array('Coresubject.name', 'Coresubject.name'),'joins' => array(
@@ -585,19 +614,25 @@ class ProductsController extends AppController {
 			
 			$RequestData['id'] = $id;
 			$RequestData['user_id'] = $tutorsData['Tutor']['id'];
-			$RequestData['product_type'] = $this->data['product_type'];
+			// $RequestData['product_type'] = $this->data['product_type'];
+			$RequestData['product_title'] = $this->data['course_title'];
+			$RequestData['product_subtitle'] = $this->data['course_subtitle'];
+			$RequestData['course_level']     = $this->data['course_level'];
 			$RequestData['product_department'] = $this->data['department'][0];
 			$RequestData['product_stream'] = $this->data['stream'][0];
 			$RequestData['product_subject'] = implode(",", $this->data['subject']);			
 			$RequestData['product_grade'] = $this->data['grade'][0];
-			$RequestData['product_title'] = $this->data['product_title'];
-			$RequestData['product_subtitle'] = $this->data['product_subtitle'];
 			$RequestData['product_language'] = implode(",", $this->data['language']);
-			$RequestData['product_detail'] = $this->data['product_detail'];
+			$RequestData['product_detail'] = $this->data['course_detail'];
+			$RequestData['course_format']  = $this->data['course_format'];
 			$RequestData['product_rights'] = $this->data['option'];
 			$RequestData['product_currency'] = $this->data['currency'][0];
 			$RequestData['product_price'] = $this->data['amount'];
 			$RequestData['product_termscondition'] = $this->data['terms'];
+			$RequestData['total_hours']        = $this->data['total_hours'];
+			$RequestData['number_of_classes']  = $this->data['number_of_classes'];
+			$RequestData['start_date']         = $this->data['start_date'];
+			$RequestData['end_date']           = $this->data['end_date'];
 
 			$file                 = $this->data['Product']['product_tumbnail'];
 			$image 	            = addslashes($file['tmp_name']);

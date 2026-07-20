@@ -37,8 +37,8 @@
    if ($successmsg=='success'){ ?>
 <script>
    Swal.fire({
-                title: 'Product',
-                text: 'Product Updated!',
+                title: 'Course',
+                text: 'Course Updated!',
                 icon: 'success',
             }).then((result) => {
                                 if (result.isConfirmed) {
@@ -55,8 +55,8 @@
    if ($successmsg=='delete'){ ?>
 <script>
    Swal.fire({
-                title: 'Product',
-                text: 'Product Deleted!',
+                title: 'Course',
+                text: 'Course Deleted!',
                 icon: 'error',
             }).then((result) => {
                                 if (result.isConfirmed) {
@@ -341,7 +341,7 @@
                               <li><a href="#question"><i class="fas fa-eye"></i>Active Question <span></span></a></li>
                               <li><a href="<?php echo $this->Html->url('/qna'); ?>"><i class="fa fa-question-circle" aria-hidden="true"></i>Answer Question <span></span></a></li>
                               <li><a href="#editing"><i class="fas fa-eye"></i>Active Editing Requests <span></span></a></li>
-                              <li><a href="#tutorproducts"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Sell Product and Services <span></span></a></li>
+                              <li><a href="#tutorproducts"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Sell Course and Services <span></span></a></li>
                               <li><a href="#tutororders"><i class="fa fa-clipboard-list"  aria-hidden="true"></i>My Orders <span></span></a></li>
                               <!--<li><a href="#leads"><i class="fas fa-eye"></i>Active Leads <span></span></a></li>-->
                               <?php }else{?>
@@ -361,6 +361,8 @@
                               <li><a href="#subs"><i class="fas fa-eye"></i>Active Editing Requests <span></span></a></li>
                               <!--<li><a href="#subs"><i class="fas fa-eye"></i>Active Leads <span></span></a></li>-->
                               <li><a href="#tutororders"><i class="fa fa-clipboard-list"  aria-hidden="true"></i>My Orders <span></span></a></li>
+                              <li><a href="#tutorproducts"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Sell Course and Services <span></span></a></li>
+
                               <?php
                                  } ?>
                               <li><a id="deleteTutorButton"><i class="fas fa-trash"></i>Delete Account <span></span></a></li>
@@ -1146,10 +1148,10 @@ $queryParams = array(
                                  <div class="container-fluid">
                                     <div class="row mt-4">
                                        <div class="col-md-6">
-                                          <h3 class="mb-4">Sell Product and Services</h3>
+                                          <h3 class="mb-4">Sell Course and Services</h3>
                                        </div>
                                        <div class="col-md-6">
-                                          <a href="../sell-products" class="btn btn-sm btn-success  pull-right text-lg">Sell Product and Services </a>
+                                          <a href="../sell-products" class="btn btn-sm btn-success  pull-right text-lg">Sell Course and Services </a>
                                        </div>
                                     </div>
                                  </div>
@@ -1159,9 +1161,9 @@ $queryParams = array(
                                     <table class="table table-hover table-center mb-0">
                                        <thead>
                                           <tr>
-                                             <th class="text-center">PRODUCT IMAGE</th>
-                                             <th>PRODUCT TITLE</th>
-                                             <th class="text-center">PRODUCT TYPE</th>
+                                             <th class="text-center">COURSE IMAGE</th>
+                                             <th>COURSE TITLE</th>
+                                             <th class="text-center">POST TYPE</th>
                                              <th class="text-center">ACTION</th>
                                           </tr>
                                        </thead>
@@ -1172,7 +1174,9 @@ $queryParams = array(
                                              <!-- <td><span class="pending"></span></td> -->
                                              <td class="text-center">
                                                 <?php if (!empty($product['Product']['product_thumbnail'])) { ?>
-                                                <img src="<?php echo '../img/images/productImage/' . $product['Product']['product_thumbnail']; ?>" alt="Product Image" style="max-width: 100px; max-height: 100px;width:100%">
+                                                <img src="<?php echo $this->webroot . 'img/images/productImage/' . $product['Product']['product_thumbnail']; ?>"
+                                                   alt="Course Image"
+                                                   style="max-width:100px;max-height:100px;width:100%;">
                                                 <?php } else { ?>
                                                 <span>No image</span>
                                                 <?php } ?>
@@ -1188,7 +1192,8 @@ $queryParams = array(
                                                    //echo $product['Product']['post_type'];
                                                      if ($product['Product']['post_type'] == 'product') 
                                                      {
-                                                       echo $product['Product']['product_type']; 
+                                                      //  echo $product['Product']['product_type']; 
+                                                      echo "Product";
                                                      } else {
                                                        echo "Service";
                                                      }
