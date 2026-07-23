@@ -175,7 +175,7 @@ echo $this->Html->script("ckeditor/ckeditor");
 <div class="col-lg-6 col-md-6 col-sm-12 col-12">
           <div class="form-group">
             <label>
-                <input type="radio" name="sell_type" class="form-control" value="product" id="sellProduct" checked> Sell Course
+                <input type="radio" name="sell_type" class="form-control" value="product" id="sellProduct" checked> Sell Courses
             </label>
             <label>
               <input type="radio" name="sell_type"  class="form-control"  value="service" id="sellService"> Sell Services
@@ -358,13 +358,13 @@ echo $this->Html->script("ckeditor/ckeditor");
             <div class="col-lg-6 col-md-6 col-sm-12 col-12">
               <div class="form-group">
                   <label for="total_hours">Total hours</label>
-                  <input id="total_hours" type="number" name="total_hours" required>
+                  <input id="total_hours" type="number" name="total_hours" min="0" step="1" required>
               </div>
             </div>
             <div class="col-lg-6 col-md-6 col-sm-12 col-12">
               <div class="form-group">
                 <label for="amount">Number of classes</label>
-                <input id="number_of_classes" type="number" name="number_of_classes" required>
+                <input id="number_of_classes" type="number" name="number_of_classes" min="1" step="1" required>
               </div>
             </div> 
             <div class="col-lg-6 col-md-6 col-sm-12 col-12">
@@ -839,6 +839,14 @@ Guru Terms and Conditions</a> and that I have all rights necessary to make the c
         });
         $('.s-js-example-basic-multiple').select2({
             width: '100%'
+        });
+
+        var today = new Date().toISOString().split('T')[0];
+        $('#start_date').attr('min', today);
+        $('#end_date').attr('min', today);
+
+        $('#start_date').on('change', function () {
+            $('#end_date').attr('min', $(this).val());
         });
     });
     

@@ -223,7 +223,7 @@ class ProductsController extends AppController {
 				$RequestData['product_department'] = $this->data['department'][0];
 				$RequestData['product_stream'] = $this->data['stream'][0];
 				$RequestData['product_subject'] = implode(",", $this->data['subject']);			
-				$RequestData['product_grade'] = $this->data['grade'][0];
+				$RequestData['product_grade'] = $this->data['grade'];
 				$RequestData['product_language'] = implode(",", $this->data['language']);
 				$RequestData['product_detail'] = $this->data['course_detail'];
 				$RequestData['course_format']  = $this->data['course_format'];
@@ -238,32 +238,43 @@ class ProductsController extends AppController {
 				$file                 = $this->data['Product']['product_tumbnail'];
 				$image 	            = addslashes($file['tmp_name']);
 				$image_name           = time()."_".addslashes($file['name']);
-				$image_size           = getimagesize($file['tmp_name']);
+				// $image_size           = getimagesize($file['tmp_name']);
 				// $uploads_tutorImage   = 'img/images/productImage/';
 				$uploads_tutorImage = WWW_ROOT . 'img' . DS . 'images' . DS . 'productImage' . DS;
 				$image_name = str_replace(' ', '_', $image_name);
 				$target_file          = $uploads_tutorImage . basename($image_name);
 				$checkForFile = isset($this->data['Product']['product_tumbnail']['name']) && !empty($this->data['Product']['product_tumbnail']['name']);
 					
-				if ($checkForFile && $image_size==FALSE){
-					$this->Session->setFlash('Image File is not valid . Please try again');
-			  	} else {							
-					if(isset($file['name']) && !empty($file['name'])){
-			    		move_uploaded_file($file['tmp_name'], $uploads_tutorImage . $image_name);
-						$RequestData['product_thumbnail'] =   $image_name;
-					}
-					// if(!empty($this->data['Product']['product_file'])){
-					// 	$uploads_dir = 'files';
-					// 	$tmp_name = $this->data['Product']['product_file']["tmp_name"];
-					// 	$names 	=	$this->data['Product']['product_file']["name"];
-					//     move_uploaded_file($tmp_name, "$uploads_dir/$names");
-					// 	$RequestData['product_file'] = $names;
-					// } else {
-					// 	$RequestData['product_file'] = '';
-					// }
+				// if ($checkForFile && $image_size==FALSE){
+				// 	$this->Session->setFlash('Image File is not valid . Please try again');
+			  	// } else {							
+				// 	if(isset($file['name']) && !empty($file['name'])){
+			    // 		move_uploaded_file($file['tmp_name'], $uploads_tutorImage . $image_name);
+				// 		$RequestData['product_thumbnail'] =   $image_name;
+				// 	}
+				// 	// if(!empty($this->data['Product']['product_file'])){
+				// 	// 	$uploads_dir = 'files';
+				// 	// 	$tmp_name = $this->data['Product']['product_file']["tmp_name"];
+				// 	// 	$names 	=	$this->data['Product']['product_file']["name"];
+				// 	//     move_uploaded_file($tmp_name, "$uploads_dir/$names");
+				// 	// 	$RequestData['product_file'] = $names;
+				// 	// } else {
+				// 	// 	$RequestData['product_file'] = '';
+				// 	// }
 										
+				// }
+
+				if ($checkForFile) {
+					$imageInfo = @getimagesize($file['tmp_name']);
+					if ($imageInfo === false) {
+						$this->Session->setFlash('Invalid image.');
+						return;
+					}
+					move_uploaded_file($file['tmp_name'], $uploads_tutorImage . $image_name);
+					$RequestData['product_thumbnail'] = $image_name;
 				}
-				$RequestData['created_at'] = Date('Y-m-d H:i:s');
+
+				$RequestData['created_at'] = date('Y-m-d H:i:s');
 				// echo "<pre>"; print_r($RequestData);die;
 			 	$this->Product->save($RequestData);
 			 	$this->redirect('/tutors/dashboard#tutorproducts');
@@ -619,9 +630,9 @@ class ProductsController extends AppController {
 			$RequestData['product_subtitle'] = $this->data['course_subtitle'];
 			$RequestData['course_level']     = $this->data['course_level'];
 			$RequestData['product_department'] = $this->data['department'][0];
-			$RequestData['product_stream'] = $this->data['stream'][0];
+			$RequestData['product_stream'] = $this->data['stream'];
 			$RequestData['product_subject'] = implode(",", $this->data['subject']);			
-			$RequestData['product_grade'] = $this->data['grade'][0];
+			$RequestData['product_grade'] = $this->data['grade'];
 			$RequestData['product_language'] = implode(",", $this->data['language']);
 			$RequestData['product_detail'] = $this->data['course_detail'];
 			$RequestData['course_format']  = $this->data['course_format'];

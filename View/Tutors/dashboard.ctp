@@ -335,7 +335,7 @@
                                                 if($today <= ($subscription_record['expiry_date'])){
                                                     
                                                     ?>
-                              <li><a href="#tutorproducts"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Sell Course and Services <span></span></a></li>
+                              <li><a href="#tutorproducts"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Sell Courses and Services <span></span></a></li>
                               <li><a href="#applyJob"><i class="fas fa-eye"></i>Freelance Tutor Jobs <span></span></a></li>
                               <li><a href="#academicJobs"><i class="fas fa-eye"></i>Formal Academic Jobs <span></span></a></li>
                               <li><a href="#demo"><i class="fas fa-hourglass-start"></i> Tutoring Request <span></span></a></li>
@@ -345,7 +345,7 @@
                               <li><a href="#tutororders"><i class="fa fa-clipboard-list"  aria-hidden="true"></i>My Orders <span></span></a></li>
                               <!--<li><a href="#leads"><i class="fas fa-eye"></i>Active Leads <span></span></a></li>-->
                               <?php }else{?>
-                              <li><a href="#tutorproducts"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Sell Course and Services <span></span></a></li>
+                              <li><a href="#tutorproducts"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Sell Courses and Services <span></span></a></li>
                               <li><a href="#applyJob"><i class="fas fa-eye"></i>Freelance Tutor Jobs <span></span></a></li>
                               <li><a href="#academicJobs"><i class="fas fa-eye"></i>Formal Academic Jobs <span></span></a></li>
                               <li><a href="#subs"><i class="fas fa-hourglass-start"></i> Tutoring Request <span></span></a></li>
@@ -354,7 +354,7 @@
                              <li><a href="#subs1"><i class="fas fa-eye"></i>Active Editing Requests <span></span></a></li>
                               <!--<li><a href="#subs1"><i class="fas fa-eye"></i>Active Leads <span></span></a></li>-->
                               <?php } }else { ?>
-                              <li><a href="#tutorproducts"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Sell Course and Services <span></span></a></li>
+                              <li><a href="#tutorproducts"><i class="fa fa-shopping-cart" aria-hidden="true"></i> Sell Courses and Services <span></span></a></li>
                               <li><a href="#applyJob"><i class="fas fa-eye"></i>Freelance Tutor Jobs <span></span></a></li>
                               <li><a href="#academicJobs"><i class="fas fa-eye"></i>Formal Academic Jobs <span></span></a></li>
                               <li><a href="#subs"><i class="fas fa-hourglass-start"></i> Tutoring Request <span></span></a></li>
@@ -1149,10 +1149,10 @@ $queryParams = array(
                                  <div class="container-fluid">
                                     <div class="row mt-4">
                                        <div class="col-md-6">
-                                          <h3 class="mb-4">Sell Course and Services</h3>
+                                          <h3 class="mb-4">Sell Courses and Services</h3>
                                        </div>
                                        <div class="col-md-6">
-                                          <a href="../sell-products" class="btn btn-sm btn-success  pull-right text-lg">Sell Course and Services </a>
+                                          <a href="../sell-products" class="btn btn-sm btn-success  pull-right text-lg">Sell Courses and Services </a>
                                        </div>
                                     </div>
                                  </div>

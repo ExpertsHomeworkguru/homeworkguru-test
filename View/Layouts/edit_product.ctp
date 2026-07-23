@@ -199,7 +199,7 @@ echo $this->Html->script("ckeditor/ckeditor");
          	<form class="form-container" enctype="multipart/form-data" method="post" accept-charset="utf-8">
 
 	          <fieldset class="mb-4">
-	            <legend>Createss Product</legend>
+	            <legend>Edit Course</legend>
 	            <div class="form-row">
 	            	<!-- <div class="col-lg-6 col-md-6 col-sm-12 col-12">
 			            <div class="form-group">
@@ -274,7 +274,7 @@ echo $this->Html->script("ckeditor/ckeditor");
 	              	<div class="col-lg-6 col-md-6 col-sm-12 col-12">
 		                <div class="form-group">
 		              		<label for="subject">Select Subject</label>  				            
-                        <select class="js-example-basic-multiple " name="subject[]" multiple="multiple" id="subject<?= $dep_key; ?>">
+                        <select class="form-control js-example-basic-multiple" name="subject[]" multiple="true" id="subject<?= $dep_key; ?>">
                         <option value="">Select Subject</option>
                         <?php $selected_subject = isset($tutor_products[0]['Product']['product_subject']) ? $tutor_products[0]['Product']['product_subject'] : '';?>
 
@@ -356,15 +356,15 @@ echo $this->Html->script("ckeditor/ckeditor");
 				       
 				    </div>
 	              </div>
-	              <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+	              <!-- <div class="col-lg-6 col-md-6 col-sm-12 col-12">
 	                <div class="form-group text-right">
-	                	<?php $downloadLink = "../files/" . htmlspecialchars($tutor_products[0]['Product']['product_file']);?>
-				        <a href="<?php echo $downloadLink; ?>" class="btn btn-primary" target="_blank">
+	                	<?php //$downloadLink = "../files/" . htmlspecialchars($tutor_products[0]['Product']['product_file']);?>
+				        <a href="<?php //echo $downloadLink; ?>" class="btn btn-primary" target="_blank">
 						    Download/View Document
 						</a>
 				    </div>
 
-	              </div>       
+	              </div>        -->
 	            </div>
 	          </fieldset>
 	          <fieldset class="mb-4">

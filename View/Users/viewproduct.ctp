@@ -213,7 +213,7 @@ echo $date;
 <div class="experience-content">
 <div class="timeline-content">
 <span>Start Date</span>
-<div class="row-result"><?php echo $products['Product']['start_date'];?></div>
+<div class="row-result"><?php echo date('d-m-Y', strtotime($products['Product']['start_date'])); ?></div>
 </div>
 </div>
 </li>
@@ -221,7 +221,7 @@ echo $date;
 <div class="experience-content">
 <div class="timeline-content">
 <span>End Date</span>
-<div class="row-result"><?php echo $products['Product']['end_date'];?></div>
+<div class="row-result"><?php echo date('d-m-Y', strtotime($products['Product']['end_date'])); ?></div>
 </div>
 </div>
 </li>

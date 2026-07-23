@@ -2251,17 +2251,20 @@ class TutorsController extends AppController {
 		$this->set('mys', $mys);
 	}
 
-	public function getStream($dept){
+	public function getStream($dept, $selectedStream = null){
 		//$this->layout ='ajax';
 		$this->loadmodel('Stream');
 		$streams = $this->Stream->find("list",array('conditions'=>array('deptId'=>$dept)));
 		$stream_arr = [];
 		$i = 0;
 		$optionHtml = "";
+        echo '<option value="">Select Stream</option>';
 		foreach($streams as $k=>$v){
-			$optionHtml .= "<option value = $k >$v</option>";
+			// $optionHtml .= "<option value = $k >$v</option>";
+            $selected = ($k == $selectedStream) ? ' selected="selected"' : '';
+            echo '<option value="'.$k.'"'.$selected.'>'.$v.'</option>';
 		}
-		echo $optionHtml;
+		// echo $optionHtml;
 		//die;
 		exit;
 	}
@@ -3332,7 +3335,8 @@ FROM request_tutors
 		        'Product.user_id' => $tutorsData['Tutor']['id'],
 		        'Product.is_deleted' => null
 		    ),		
-		    'fields' => ['Product.*'],    
+		    'fields' => ['Product.*'],  
+            'order' => array('Product.id' => 'DESC')  
 			));
 
 			

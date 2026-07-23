@@ -165,7 +165,7 @@ echo $this->Html->script("ckeditor/ckeditor");
          <form enctype="multipart/form-data" method="post" accept-charset="utf-8">
 
     <fieldset class="mb-4">
-        <legend>View Product</legend>
+        <legend>View Course</legend>
         <div class="form-row">
             
             <div class="col-lg-6 col-md-6 col-sm-12 col-12">
@@ -254,14 +254,14 @@ echo $this->Html->script("ckeditor/ckeditor");
                 </div>
                  
             </div>
-            <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+            <!-- <div class="col-lg-6 col-md-6 col-sm-12 col-12">
                 <div class="form-group text-right">
-                 <?php $downloadLink = "../files/" . htmlspecialchars($tutor_products[0]['Product']['product_file']);?>
-                <a href="<?php echo $downloadLink; ?>" class="btn btn-primary" target="_blank">
+                 <?php //$downloadLink = "../files/" . htmlspecialchars($tutor_products[0]['Product']['product_file']);?>
+                <a href="<?php //echo $downloadLink; ?>" class="btn btn-primary" target="_blank">
                 Download/View Document
             </a>
                 </div>
-            </div>
+            </div> -->
         </div>
     </fieldset>
 
