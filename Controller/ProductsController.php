@@ -67,8 +67,7 @@ class ProductsController extends AppController {
 	    
     $helps = $this->Help->find('all',array('order'=>'id desc'));
 	$departments = $this->Department->find('list', array(
-		'fields' => array('Department.id', 'Department.name'),
-		'order'  => array('Department.name' => 'ASC')
+		'fields' => array('Department.id', 'Department.name')
 	));
 
     $helpsArray = [];
@@ -227,14 +226,15 @@ class ProductsController extends AppController {
 				$RequestData['product_language'] = implode(",", $this->data['language']);
 				$RequestData['product_detail'] = $this->data['course_detail'];
 				$RequestData['course_format']  = $this->data['course_format'];
-				$RequestData['product_rights'] = $this->data['option'];
 				$RequestData['product_currency'] = $this->data['currency'][0];
 				$RequestData['product_price'] = $this->data['amount'];
 				$RequestData['product_termscondition'] = $this->data['terms'];
 				$RequestData['total_hours']        = $this->data['total_hours'];
 				$RequestData['number_of_classes']  = $this->data['number_of_classes'];
 				$RequestData['start_date']         = $this->data['start_date'];
-				$RequestData['end_date']           = $this->data['end_date'];
+				// $RequestData['end_date']           = $this->data['end_date'];
+				$RequestData['product_rights'] = isset($this->data['course_hold_copyright']) ? 1 : 0;
+				$RequestData['public_domain_work'] = isset($this->data['course_public_domain']) ? 1 : 0;
 				$file                 = $this->data['Product']['product_tumbnail'];
 				$image 	            = addslashes($file['tmp_name']);
 				$image_name           = time()."_".addslashes($file['name']);
@@ -636,14 +636,15 @@ class ProductsController extends AppController {
 			$RequestData['product_language'] = implode(",", $this->data['language']);
 			$RequestData['product_detail'] = $this->data['course_detail'];
 			$RequestData['course_format']  = $this->data['course_format'];
-			$RequestData['product_rights'] = $this->data['option'];
+			$RequestData['product_rights'] = isset($this->data['course_hold_copyright']) ? 1 : 0;
+			$RequestData['public_domain_work'] = isset($this->data['course_public_domain']) ? 1 : 0;
 			$RequestData['product_currency'] = $this->data['currency'][0];
 			$RequestData['product_price'] = $this->data['amount'];
 			$RequestData['product_termscondition'] = $this->data['terms'];
 			$RequestData['total_hours']        = $this->data['total_hours'];
 			$RequestData['number_of_classes']  = $this->data['number_of_classes'];
 			$RequestData['start_date']         = $this->data['start_date'];
-			$RequestData['end_date']           = $this->data['end_date'];
+			// $RequestData['end_date']           = $this->data['end_date'];
 
 			$file                 = $this->data['Product']['product_tumbnail'];
 			$image 	            = addslashes($file['tmp_name']);

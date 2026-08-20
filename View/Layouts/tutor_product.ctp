@@ -342,12 +342,12 @@ echo $this->Html->script("ckeditor/ckeditor");
       <legend>Publishing Rights</legend>
       
       <div class="form-check">
-         <input type="radio" id="option1" name="option" value="0" class="form-check-input">
+         <input type="checkbox" id="option1" name="course_hold_copyright" value="1" class="form-check-input">
          <label for="option1" class="form-check-label">I hold the copyright of this course.</label>
       </div>
 
       <div class="form-check">
-        <input class="form-check-input" type="radio" id="option2" name="option" value="1">
+        <input class="form-check-input" type="checkbox" id="option2" name="course_public_domain" value="1">
         <label class="form-check-label" for="option2">This course can be sold in public domain.</label>
       </div>    
       </fieldset>
@@ -373,12 +373,12 @@ echo $this->Html->script("ckeditor/ckeditor");
                 <input id="start_date" type="date" name="start_date" required>
               </div>
             </div>
-            <div class="col-lg-6 col-md-6 col-sm-12 col-12">
+            <!-- <div class="col-lg-6 col-md-6 col-sm-12 col-12">
               <div class="form-group">
                 <label for="amount">End Date</label>
                 <input id="end_date" type="date" name="end_date" required>
               </div>
-            </div>         
+            </div>          -->
         </div>
       </fieldset>
 
@@ -843,11 +843,11 @@ Guru Terms and Conditions</a> and that I have all rights necessary to make the c
 
         var today = new Date().toISOString().split('T')[0];
         $('#start_date').attr('min', today);
-        $('#end_date').attr('min', today);
+        // $('#end_date').attr('min', today);
 
-        $('#start_date').on('change', function () {
-            $('#end_date').attr('min', $(this).val());
-        });
+        // $('#start_date').on('change', function () {
+        //     $('#end_date').attr('min', $(this).val());
+        // });
     });
     
     

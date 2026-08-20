@@ -98,6 +98,17 @@ $photo=$products['Product']['product_thumbnail'];
 
 </div>
 </div>
+
+<div class="card">
+<div class="card-body custom-border-card pb-0">
+<div class="widget about-widget custom-about mb-0">
+<h4 class="widget-title">Course SubTitle</h4>
+<hr />
+<p><?php echo $products['Product']['product_subtitle'];?></p>
+</div>
+</div>
+</div>
+
 <div class="card">
 <div class="card-body custom-border-card pb-0">
 
@@ -217,14 +228,14 @@ echo $date;
 </div>
 </div>
 </li>
-<li>
+<!-- <li>
 <div class="experience-content">
 <div class="timeline-content">
 <span>End Date</span>
-<div class="row-result"><?php echo date('d-m-Y', strtotime($products['Product']['end_date'])); ?></div>
+<div class="row-result"></div>
 </div>
 </div>
-</li>
+</li> -->
 
 </ul>
 </div>

@@ -14,9 +14,14 @@
    
 <div class="pro-avatar"> <div class="mentor-img">
 <?php if(!empty($products['Product']['product_thumbnail'])){ 
-$photo=$products['Product']['product_thumbnail'];
+// $photo=$products['Product']['product_thumbnail'];
 ?>
-<img src="<?php echo 'https://homeworkguru.com/img/images/productImage/'.$photo; ?>" class="img-fluid" alt="User Image" style="height:130px;width:160px;">
+<img src="<?php echo $this->webroot . 'img/images/productImage/' . $products['Product']['product_thumbnail']; ?>"
+            class="img-fluid"
+            alt="Product Image"
+            style="height:200px;width:200px;">
+      <?php } else { ?>
+        <span>No Image</span>
 <?php }?>
 
 </div></div>

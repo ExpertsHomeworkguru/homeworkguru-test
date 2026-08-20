@@ -32,8 +32,12 @@
 <div class="user-info-left">
 <div class="mentor-img">
     <?php if(!empty($row['Product']['product_thumbnail'])){ ?>
-    <img src="https://homeworkguru.com/img/images/productImage/<?php echo $photo; ?>" class="img-fluid" alt="Product Image" style="height:200px;width:200px;">
-    
+      <img src="<?php echo $this->webroot . 'img/images/productImage/' . $row['Product']['product_thumbnail']; ?>"
+            class="img-fluid"
+            alt="Product Image"
+            style="height:200px;width:200px;">
+      <?php } else { ?>
+        <span>No Image</span>
     <?php }?>
 </div>
 <div class="user-info-cont">

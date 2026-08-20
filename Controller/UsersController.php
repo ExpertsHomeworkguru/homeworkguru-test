@@ -4378,7 +4378,8 @@ $data.="</div>";
         'conditions'=>array(
             'Product.product_department' => $departmentId,
             'Product.post_type' => 'product'
-        )
+        ),
+        'order' => array('Product.id' => 'DESC')
     ));
     $department = $this->Department->find('first', array(
         'conditions' => array(
@@ -4644,6 +4645,9 @@ $data.="</div>";
                             // 'Product.is_verified' => 1,
                             'Product.post_type' => 'service',
                             'Product.category_id' => $category_id
+                          ),
+                          'order' => array(
+                              'Product.id' => 'DESC'
                           )
       ));
     } else if ($category_id != '' && $sub_category_id != '') {
@@ -4654,6 +4658,9 @@ $data.="</div>";
                             'Product.post_type' => 'service',
                             'Product.category_id' => $category_id,
                             'Product.sub_category_id' => $sub_category_id
+                          ),
+                          'order' => array(
+                              'Product.id' => 'DESC'
                           )
       ));
 
@@ -4663,6 +4670,9 @@ $data.="</div>";
           'conditions' => array(
                             // 'Product.is_verified' => 1,
                             'Product.post_type' => 'service'
+                          ),
+                          'order' => array(
+                              'Product.id' => 'DESC'
                           )
       ));
 
