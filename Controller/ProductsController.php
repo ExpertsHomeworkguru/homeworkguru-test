@@ -145,7 +145,7 @@ class ProductsController extends AppController {
 							'price'         => $this->data['currency'][0].$this->data['service_price'],
 							'listedBy'      => $tutorsData['Tutor']['name'],
 							'email_subject' => 'New Service added!',
-							'mail_to'       => 'homeworkguru03@gmail.com'//$tutorsData['Tutor']['email']
+							'mail_to'       => 'support@homeworkguru.com'//$tutorsData['Tutor']['email']
 
 						);
 
@@ -178,7 +178,7 @@ class ProductsController extends AppController {
 							'price'         => $this->data['currency'][0].$this->data['amount'],
 							'listedBy'      => $tutorsData['Tutor']['name'],
 							'email_subject' => 'New Product added!',
-							'mail_to'       => 'homeworkguru03@gmail.com'//$tutorsData['Tutor']['email']
+							'mail_to'       => 'support@homeworkguru.com'//$tutorsData['Tutor']['email']
 
 						);
 
