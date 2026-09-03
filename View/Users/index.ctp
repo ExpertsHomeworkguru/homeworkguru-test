@@ -115,13 +115,11 @@
 
                                                     <div class="form-group row">
                                                         <div class="col-xl-12 p-1">
-                                                          
-                                                                
-             <?php echo $this->Form->select('Subject.topics', $subjectAndStream1, array(
-    'empty' => 'Subject or Stream', 
-    'id'=>'enterSubject1',
-    'class' => 'form-control')
-); ?>
+                                                            <?php echo $this->Form->select('Subject.topics', $departments, array(
+                                                                'empty' => 'Subject or Stream', 
+                                                                'id'=>'enterSubject1',
+                                                                'class' => 'form-control')
+                                                            ); ?>
                                                         </div>
                                                     </div>
                                                     <div class="form-group row">
@@ -219,21 +217,21 @@
                                         }
                                     </style>
 
-                                    <div class="tab-pane" id="solid-rounded-justified-tab2">
+    <div class="tab-pane" id="solid-rounded-justified-tab2">
 
-                               <?php  $user_id  ='';
-              $url=''; 
-        if($this->session->read('user_id')){ 
-            $user_id=   $this->session->read('user_id');
-      //$url='getPackeg';
-      $url='index';
-      $controller = "Tutors";
-        }else{
-      $controller = "Users";
+    <?php  $user_id  ='';
+        $url=''; 
+        if($this->session->read('user_id')){
+            $user_id = $this->session->read('user_id');
+            //$url='getPackeg';
             $url='index';
-    } 
-    $url='tutor';
-    $controller = "Tutors";
+            $controller = "Tutors";
+        }else{
+            $controller = "Users";
+            $url='index';
+        } 
+        $url = 'tutor';
+        $controller = "Tutors";
        
         echo $this->form->create(null, array('url' => array('controller' => $controller, 'action' => $url),'enctype'=>"multipart/form-data"));?>
                                         <!-- <div class="card-body how"> -->
@@ -304,7 +302,7 @@
                                                     <div class="form-group row">
                                                         <div class="col-xl-12 p-1">
                                                             
-<?php echo $this->Form->select('Thesis.topics', $subjectAndStream2, array('empty' => 'Subject or Stream','class' => 'form-control', 'id'=>'enterSubject3')); ?>
+<?php echo $this->Form->select('Thesis.topics', $departments, array('empty' => 'Subject or Stream','class' => 'form-control', 'id'=>'enterSubject3')); ?>
                                                         </div>
                                                     </div>
                                                     <div class="form-group row">

@@ -1719,7 +1719,7 @@ class TutorsController extends AppController {
 				$headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
 				$headers .= "From: ".$to;		
 				mail($to,$subject,$txt,$headers);
-				mail("asfak.khang@gmail.com",$subject,$txt,$headers);
+				// mail("asfak.khang@gmail.com",$subject,$txt,$headers);
 	    	
 				if(isset($tutorsData['Tutor']['id'])){
 					$tutorResult['Tutor']['id'] = $tutorsData['Tutor']['id'];
@@ -3463,12 +3463,12 @@ $academic_jobs = $this->Paginator->paginate('Job');
     $mail->isSMTP();
     $mail->Host = 'smtp.gmail.com';
     $mail->SMTPAuth = true;
-    $mail->Username = 'homeworkguru03@gmail.com';
-    $mail->Password = 'wnsh ilny zmlv jvgr';
+    $mail->Username = 'writip@gmail.com';
+    $mail->Password = 'Edunalysisw@15987';
     $mail->SMTPSecure = 'tls';
     $mail->Port = 587;
     //print_r($userEmail);die;
-    $mail->setFrom('homeworkguru03@gmail.com', 'Mailer');
+    $mail->setFrom('writip@gmail.com', 'Mailer');
     //$mail->addAddress('$userEmail', 'Recipient');
     $mail->AddAddress($userEmail);
     //Content
@@ -4027,13 +4027,13 @@ $academic_jobs = $this->Paginator->paginate('Job');
 			            $mail->isSMTP();
 			            $mail->Host = 'smtp.gmail.com';
 			            $mail->SMTPAuth = true;
-			            $mail->Username = 'homeworkguru03@gmail.com'; // Your email
-			            $mail->Password = 'wnsh ilny zmlv jvgr'; // Your email password or app password
+			            $mail->Username = 'writip@gmail.com'; // Your email
+			            $mail->Password = 'Edunalysisw@15987'; // Your email password or app password
 			            $mail->SMTPSecure = 'tls';
 			            $mail->Port = 587;
 			        
 			            // Email headers
-			            $mail->setFrom('homeworkguru03@gmail.com', 'Homework Guru');
+			            $mail->setFrom('writip@gmail.com', 'Homework Guru');
 			            $mail->addAddress($to); // Recipient email
 			        
 			            // Email content
@@ -4270,13 +4270,13 @@ $academic_jobs = $this->Paginator->paginate('Job');
 			            $mail->isSMTP();
 			            $mail->Host = 'smtp.gmail.com';
 			            $mail->SMTPAuth = true;
-			            $mail->Username = 'homeworkguru03@gmail.com'; // Your email
-			            $mail->Password = 'wnsh ilny zmlv jvgr'; // Your email password or app password
+			            $mail->Username = 'writip@gmail.com'; // Your email
+			            $mail->Password = 'Edunalysisw@15987'; // Your email password or app password
 			            $mail->SMTPSecure = 'tls';
 			            $mail->Port = 587;
 			        
 			            // Email headers
-			            $mail->setFrom('homeworkguru03@gmail.com', 'Homework Guru');
+			            $mail->setFrom('writip@gmail.com', 'Homework Guru');
 			            $mail->addAddress('support@homeworkguru.com'); // Recipient email
 			        
 			            // Email content
@@ -4574,13 +4574,13 @@ $academic_jobs = $this->Paginator->paginate('Job');
                                 $mail->isSMTP();
                                 $mail->Host = 'smtp.gmail.com';
                                 $mail->SMTPAuth = true;
-                                $mail->Username = 'homeworkguru03@gmail.com'; // Your email
-                                $mail->Password = 'wnsh ilny zmlv jvgr'; // Your email password or app password
+                                $mail->Username = 'writip@gmail.com'; // Your email
+                                $mail->Password = 'Edunalysisw@15987'; // Your email password or app password
                                 $mail->SMTPSecure = 'tls';
                                 $mail->Port = 587;
                             
                                 // Email headers
-                                $mail->setFrom('homeworkguru03@gmail.com', 'Homework Guru');
+                                $mail->setFrom('writip@gmail.com', 'Homework Guru');
                                 $mail->addAddress($to); // Recipient email
                             
                                 // Email content
@@ -4817,13 +4817,13 @@ $academic_jobs = $this->Paginator->paginate('Job');
                                 $mail->isSMTP();
                                 $mail->Host = 'smtp.gmail.com';
                                 $mail->SMTPAuth = true;
-                                $mail->Username = 'homeworkguru03@gmail.com'; // Your email
-                                $mail->Password = 'wnsh ilny zmlv jvgr'; // Your email password or app password
+                                $mail->Username = 'writip@gmail.com'; // Your email
+                                $mail->Password = 'Edunalysisw@15987'; // Your email password or app password
                                 $mail->SMTPSecure = 'tls';
                                 $mail->Port = 587;
                             
                                 // Email headers
-                                $mail->setFrom('homeworkguru03@gmail.com', 'Homework Guru');
+                                $mail->setFrom('writip@gmail.com', 'Homework Guru');
                                 $mail->addAddress('support@homeworkguru.com'); // Recipient email
                             
                                 // Email content
@@ -5042,13 +5042,13 @@ $academic_jobs = $this->Paginator->paginate('Job');
             $mail->isSMTP();
             $mail->Host = 'smtp.gmail.com';
             $mail->SMTPAuth = true;
-            $mail->Username = 'homeworkguru03@gmail.com'; // Your email
-            $mail->Password = 'wnsh ilny zmlv jvgr'; // Your email password or app password
+            $mail->Username = 'writip@gmail.com'; // Your email
+            $mail->Password = 'Edunalysisw@15987'; // Your email password or app password
             $mail->SMTPSecure = 'tls';
             $mail->Port = 587;
         
             // Email headers
-            $mail->setFrom('homeworkguru03@gmail.com', 'Homework Guru');
+            $mail->setFrom('writip@gmail.com', 'Homework Guru');
             $mail->addAddress($to); // Recipient email
         
             // Email content
@@ -5186,13 +5186,13 @@ $academic_jobs = $this->Paginator->paginate('Job');
             $mail->isSMTP();
             $mail->Host = 'smtp.gmail.com';
             $mail->SMTPAuth = true;
-            $mail->Username = 'homeworkguru03@gmail.com'; // Your email
-            $mail->Password = 'wnsh ilny zmlv jvgr'; // Your email password or app password
+            $mail->Username = 'writip@gmail.com'; // Your email
+            $mail->Password = 'Edunalysisw@15987'; // Your email password or app password
             $mail->SMTPSecure = 'tls';
             $mail->Port = 587;
         
             // Email headers
-            $mail->setFrom('homeworkguru03@gmail.com', 'Homework Guru');
+            $mail->setFrom('writip@gmail.com', 'Homework Guru');
             $mail->addAddress('support@homeworkguru.com'); // Recipient email
         
             // Email content
@@ -5586,13 +5586,13 @@ $academic_jobs = $this->Paginator->paginate('Job');
 			            $mail->isSMTP();
 			            $mail->Host = 'smtp.gmail.com';
 			            $mail->SMTPAuth = true;
-			            $mail->Username = 'homeworkguru03@gmail.com'; // Your email
-			            $mail->Password = 'wnsh ilny zmlv jvgr'; // Your email password or app password
+			            $mail->Username = 'writip@gmail.com'; // Your email
+			            $mail->Password = 'Edunalysisw@15987'; // Your email password or app password
 			            $mail->SMTPSecure = 'tls';
 			            $mail->Port = 587;
 			        
 			            // Email headers
-			            $mail->setFrom('homeworkguru03@gmail.com', 'Homework Guru');
+			            $mail->setFrom('writip@gmail.com', 'Homework Guru');
 			            $mail->addAddress($to); // Recipient email
 			        
 			            // Email content
@@ -5822,13 +5822,13 @@ $academic_jobs = $this->Paginator->paginate('Job');
 			            $mail->isSMTP();
 			            $mail->Host = 'smtp.gmail.com';
 			            $mail->SMTPAuth = true;
-			            $mail->Username = 'homeworkguru03@gmail.com'; // Your email
-			            $mail->Password = 'wnsh ilny zmlv jvgr'; // Your email password or app password
+			            $mail->Username = 'writip@gmail.com'; // Your email
+			            $mail->Password = 'Edunalysisw@15987'; // Your email password or app password
 			            $mail->SMTPSecure = 'tls';
 			            $mail->Port = 587;
 			        
 			            // Email headers
-			            $mail->setFrom('homeworkguru03@gmail.com', 'Homework Guru');
+			            $mail->setFrom('writip@gmail.com', 'Homework Guru');
 			            $mail->addAddress('support@homeworkguru.com'); // Recipient email
 			        
 			            // Email content
@@ -6118,13 +6118,13 @@ $academic_jobs = $this->Paginator->paginate('Job');
                     $mail->isSMTP();
                     $mail->Host = 'smtp.gmail.com';
                     $mail->SMTPAuth = true;
-                    $mail->Username = 'homeworkguru03@gmail.com'; // Your email
-                    $mail->Password = 'wnsh ilny zmlv jvgr'; // Your email password or app password
+                    $mail->Username = 'writip@gmail.com'; // Your email
+                    $mail->Password = 'Edunalysisw@15987'; // Your email password or app password
                     $mail->SMTPSecure = 'tls';
                     $mail->Port = 587;
                 
                     // Email headers
-                    $mail->setFrom('homeworkguru03@gmail.com', 'Homework Guru');
+                    $mail->setFrom('writip@gmail.com', 'Homework Guru');
                     $mail->addAddress($to); // Recipient email
                 
                     // Email content
@@ -6356,13 +6356,13 @@ $academic_jobs = $this->Paginator->paginate('Job');
                     $mail->isSMTP();
                     $mail->Host = 'smtp.gmail.com';
                     $mail->SMTPAuth = true;
-                    $mail->Username = 'homeworkguru03@gmail.com'; // Your email
-                    $mail->Password = 'wnsh ilny zmlv jvgr'; // Your email password or app password
+                    $mail->Username = 'writip@gmail.com'; // Your email
+                    $mail->Password = 'Edunalysisw@15987'; // Your email password or app password
                     $mail->SMTPSecure = 'tls';
                     $mail->Port = 587;
                 
                     // Email headers
-                    $mail->setFrom('homeworkguru03@gmail.com', 'Homework Guru');
+                    $mail->setFrom('writip@gmail.com', 'Homework Guru');
                     $mail->addAddress('support@homeworkguru.com'); // Recipient email
                 
                     // Email content
@@ -6652,13 +6652,13 @@ $academic_jobs = $this->Paginator->paginate('Job');
                             $mail->isSMTP();
                             $mail->Host = 'smtp.gmail.com';
                             $mail->SMTPAuth = true;
-                            $mail->Username = 'homeworkguru03@gmail.com'; // Your email
-                            $mail->Password = 'wnsh ilny zmlv jvgr'; // Your email password or app password
+                            $mail->Username = 'writip@gmail.com'; // Your email
+                            $mail->Password = 'Edunalysisw@15987'; // Your email password or app password
                             $mail->SMTPSecure = 'tls';
                             $mail->Port = 587;
                         
                             // Email headers
-                            $mail->setFrom('homeworkguru03@gmail.com', 'Homework Guru');
+                            $mail->setFrom('writip@gmail.com', 'Homework Guru');
                             $mail->addAddress($to); // Recipient email
                         
                             // Email content
@@ -6869,13 +6869,13 @@ $academic_jobs = $this->Paginator->paginate('Job');
                     $mail->isSMTP();
                     $mail->Host = 'smtp.gmail.com';
                     $mail->SMTPAuth = true;
-                    $mail->Username = 'homeworkguru03@gmail.com'; // Your email
-                    $mail->Password = 'wnsh ilny zmlv jvgr'; // Your email password or app password
+                    $mail->Username = 'writip@gmail.com'; // Your email
+                    $mail->Password = 'Edunalysisw@15987'; // Your email password or app password
                     $mail->SMTPSecure = 'tls';
                     $mail->Port = 587;
                 
                     // Email headers
-                    $mail->setFrom('homeworkguru03@gmail.com', 'Homework Guru');
+                    $mail->setFrom('writip@gmail.com', 'Homework Guru');
                     $mail->addAddress('support@homeworkguru.com'); // Recipient email
                 
                     // Email content
@@ -7205,13 +7205,13 @@ $academic_jobs = $this->Paginator->paginate('Job');
             $mail->isSMTP();
             $mail->Host = 'smtp.gmail.com';
             $mail->SMTPAuth = true;
-            $mail->Username = 'homeworkguru03@gmail.com'; // Your email
-            $mail->Password = 'wnsh ilny zmlv jvgr'; // Your email password or app password
+            $mail->Username = 'writip@gmail.com'; // Your email
+            $mail->Password = 'Edunalysisw@15987'; // Your email password or app password
             $mail->SMTPSecure = 'tls';
             $mail->Port = 587;
         
             // Email headers
-            $mail->setFrom('homeworkguru03@gmail.com', 'Homework Guru');
+            $mail->setFrom('writip@gmail.com', 'Homework Guru');
             $mail->addAddress($to); // Recipient email
         
             // Email content
@@ -7446,13 +7446,13 @@ $academic_jobs = $this->Paginator->paginate('Job');
             $mail->isSMTP();
             $mail->Host = 'smtp.gmail.com';
             $mail->SMTPAuth = true;
-            $mail->Username = 'homeworkguru03@gmail.com'; // Your email
-            $mail->Password = 'wnsh ilny zmlv jvgr'; // Your email password or app password
+            $mail->Username = 'writip@gmail.com'; // Your email
+            $mail->Password = 'Edunalysisw@15987'; // Your email password or app password
             $mail->SMTPSecure = 'tls';
             $mail->Port = 587;
         
             // Email headers
-            $mail->setFrom('homeworkguru03@gmail.com', 'Homework Guru');
+            $mail->setFrom('writip@gmail.com', 'Homework Guru');
             $mail->addAddress('support@homeworkguru.com'); // Recipient email
         
             // Email content
@@ -7743,13 +7743,13 @@ $academic_jobs = $this->Paginator->paginate('Job');
             $mail->isSMTP();
             $mail->Host = 'smtp.gmail.com';
             $mail->SMTPAuth = true;
-            $mail->Username = 'homeworkguru03@gmail.com'; // Your email
-            $mail->Password = 'wnsh ilny zmlv jvgr'; // Your email password or app password
+            $mail->Username = 'writip@gmail.com'; // Your email
+            $mail->Password = 'Edunalysisw@15987'; // Your email password or app password
             $mail->SMTPSecure = 'tls';
             $mail->Port = 587;
         
             // Email headers
-            $mail->setFrom('homeworkguru03@gmail.com', 'Homework Guru');
+            $mail->setFrom('writip@gmail.com', 'Homework Guru');
             $mail->addAddress($to); // Recipient email
         
             // Email content
@@ -7960,13 +7960,13 @@ $academic_jobs = $this->Paginator->paginate('Job');
             $mail->isSMTP();
             $mail->Host = 'smtp.gmail.com';
             $mail->SMTPAuth = true;
-            $mail->Username = 'homeworkguru03@gmail.com'; // Your email
-            $mail->Password = 'wnsh ilny zmlv jvgr'; // Your email password or app password
+            $mail->Username = 'writip@gmail.com'; // Your email
+            $mail->Password = 'Edunalysisw@15987'; // Your email password or app password
             $mail->SMTPSecure = 'tls';
             $mail->Port = 587;
         
             // Email headers
-            $mail->setFrom('homeworkguru03@gmail.com', 'Homework Guru');
+            $mail->setFrom('writip@gmail.com', 'Homework Guru');
             $mail->addAddress('support@homeworkguru.com'); // Recipient email
         
             // Email content
@@ -8057,11 +8057,11 @@ $academic_jobs = $this->Paginator->paginate('Job');
 			    $mail->isSMTP();
 			    $mail->Host = 'smtp.gmail.com';
 			    $mail->SMTPAuth = true;
-			    $mail->Username = 'homeworkguru03@gmail.com';
-			    $mail->Password = 'wnsh ilny zmlv jvgr';
+			    $mail->Username = 'writip@gmail.com';
+			    $mail->Password = 'Edunalysisw@15987';
 			    $mail->SMTPSecure = 'tls';
 			    $mail->Port = 587;
-			    $mail->setFrom('homeworkguru03@gmail.com', 'Mailer');
+			    $mail->setFrom('writip@gmail.com', 'Mailer');
 			    $mail->AddAddress($userEmail);
 			    $mail->isHTML(true);
 			    $mail->Subject = $subject;
@@ -8130,11 +8130,11 @@ $academic_jobs = $this->Paginator->paginate('Job');
 		    $mail->isSMTP();
 		    $mail->Host = 'smtp.gmail.com';
 		    $mail->SMTPAuth = true;
-		    $mail->Username = 'homeworkguru03@gmail.com';
-		    $mail->Password = 'wnsh ilny zmlv jvgr';
+		    $mail->Username = 'writip@gmail.com';
+		    $mail->Password = 'Edunalysisw@15987';
 		    $mail->SMTPSecure = 'tls';
 		    $mail->Port = 587;
-		    $mail->setFrom('homeworkguru03@gmail.com', 'Mailer');
+		    $mail->setFrom('writip@gmail.com', 'Mailer');
 		    $mail->AddAddress($userEmail);
 		    $mail->isHTML(true);
 		    $mail->Subject = $subject;
@@ -8497,31 +8497,781 @@ public function online(){
 	public function tutor(){
 	    $this->loadModel('Locality');
     	$this->loadModel('CityProvince');
+        $this->loadModel('Tutor');
+
 		$searchInput 	= $this->data['Subject']['subject'];
 		$searchCity 	= $this->data['Subject']['city'];
-		$searchLocality 	= $this->data['Subject']['locality'];
+		$searchLocality = $this->data['Subject']['locality'];
 		$searchInputArr = explode("-",$searchInput);
+        $title = '';
+        $fetch_city = '';
+        $fetch_locality = '';
+        $get_city = '';
+
 		if($searchInputArr[0] == "stream"){
-		
 			$stream = $this->Stream->find("first",array('conditions'=>array('id'=>$searchInputArr[1])));
 			$stream_str=$stream["Stream"]["name"];
 			$fetch_stream=str_replace(" ","_",$stream_str);
-			 $cities = $this->CityProvince->find("first",array('conditions'=>array('id'=>$searchCity)));
-		  $get_city = ltrim($cities['CityProvince']['province']);
-	      $fetch_city=str_replace(" ","_",$get_city);
-		
-		//old	$title = "tutor-stream-".$stream["Stream"]["name"];
+			$cities = $this->CityProvince->find("first",array('conditions'=>array('id'=>$searchCity)));
+            $get_city = ltrim($cities['CityProvince']['province']);
+            $fetch_city=str_replace(" ","_",$get_city);
 		   	$title = "tutor-stream-".$fetch_stream;
 		}
+
+        /*
+        * Get locality name
+        */
+        if (!empty($searchLocality)) {
+            $localities = $this->Locality->find("first",array('conditions'=>array('id'=>$searchLocality)));
+            $get_locality = ltrim($localities['Locality']['locality']);
+            $fetch_locality=str_replace(" ","_",$get_locality);
+        }
+
+        // Student name
+        if ($this->Session->read('user_id')) {
+            $userEmail	=	$this->Session->read('email');
+            $studentName = $this->Session->read('username');
+        } else {
+            $studentName = 'Guest Student';
+        }
+
+        // Subject / Stream
+        $subjectName = $stream_str;
+
+        // City
+        $cityName = $get_city;
+
+        // Locality
+        $localityName = !empty($get_locality)
+            ? $get_locality
+            : 'Online';
+
+        /*
+        * Find tutors according to selected stream/subject
+        *
+        * If your department_list stores Stream IDs,
+        * use the selected stream ID here.
+        */
+        $stream_id = (int)$searchInputArr[1];
+        $search = array();
+        if ($stream_id > 0) {
+            $search = $this->Tutor->query(
+                "SELECT email
+                FROM tutors
+                WHERE FIND_IN_SET(
+                    $stream_id,
+                    stream_list
+                )"
+            );
+        }
+
+        if ($this->Session->read('user_id')) {
+            /////////////////////////////////SEND EMAIL TO USER/STUDENT START//////////////////////////////////////
+            $logo = "<a href='https://www.homeworkguru.com/' style='text-align:center' ><img src='https://homeworkguru.com/img/home.png' class='img-responsive' alt='Homework Guru' title='Homework Guru' style='height:100px;width:150px;' /></a>";
+            $txt ='<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+            <!-- start coded_template: id:27240644869 path:/Corona Email.html -->
+            <html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+            <head>
+                <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+                <meta http-equiv="X-UA-Compatible" content="IE=edge">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0 ">
+                <meta name="format-detection" content="telephone=no">
+
+                <!--[if !mso]>
+
+            <!-->
+                <link href="https://fonts.googleapis.com/css?family=Montserrat:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+
+                <!--<![endif]-->
+                <style type="text/css">
+                body {
+                    margin: 0 auto;
+                    padding: 0;
+                    -webkit-text-size-adjust: 100% !important;
+                    -ms-text-size-adjust: 100% !important;
+                    -webkit-font-smoothing: antialiased !important;
+                }
+                img {
+                    border: 0 !important;
+                    outline: none !important;
+                }
+                p {
+                    Margin: 0px !important;
+                    Padding: 0px !important;
+                }
+                table {
+                    border-collapse: collapse;
+                    mso-table-lspace: 0px;
+                    mso-table-rspace: 0px;
+                }
+                td,
+                a,
+                span {
+                    border-collapse: collapse;
+                    mso-line-height-rule: exactly;
+                    
+                }
+                .ExternalClass * {
+                    line-height: 100%;
+                }
+                .em_defaultlink a {
+                    color: inherit !important;
+                    text-decoration: none !important;
+                }
+                .em_g_img+div {
+                    display: none;
+                }
+                a[x-apple-data-detectors],
+                u+.em_body a,
+                #MessageViewBody a {
+                    color: inherit !important;
+                    text-decoration: none !important;
+                    font-size: inherit !important;
+                    font-family: inherit !important;
+                    font-weight: inherit !important;
+                    line-height: inherit !important;
+                }
+                @media only screen and (max-width:667px) {
+                    .em_main_table {
+                    width: 100% !important;
+                    }
+                    .em_wrapper {
+                    width: 100% !important;
+                    }
+                    .em_hide {
+                    display: none !important;
+                    }
+                    .em_full_img img {
+                    width: 100% !important;
+                    height: auto !important;
+                    }
+                    .em_center {
+                    text-align: center !important;
+                    }
+                    .em_side10 {
+                    width: 10px !important;
+                    }
+                    .em_aside10 {
+                    padding: 0px 10px !important;
+                    }
+                    .em_side15 {
+                    width: 15px !important;
+                    }
+                    .em_aside15 {
+                    padding: 0px 15px !important;
+                    }
+                    .em_ptop {
+                    padding-top: 20px !important;
+                    }
+                    .em_pbottom {
+                    padding-bottom: 20px !important;
+                    }
+                    .em_h20 {
+                    height: 20px !important;
+                    font-size: 1px !important;
+                    line-height: 1px !important;
+                    }
+                    .em_h30 {
+                    height: 30px !important;
+                    }
+                    .em_mob_block {
+                    display: block !important;
+                    }
+                    .em_hauto {
+                    height: auto !important;
+                    }
+                    .em_clear {
+                    clear: both !important;
+                    width: 100% !important;
+                    display: block !important;
+                    }
+                    u+.em_body .em_full_wrap {
+                    width: 100% !important;
+                    width: 100vw !important;
+                    }
+                    .em_font37 {
+                    font-size: 30px !important;
+                    line-height: 34px !important;
+                    }
+                }
+                @media screen and (max-width: 480px) {
+                    .em_font37 {
+                    font-size: 20px !important;
+                    line-height: 24px !important;
+                    }
+                    .em_sky_w {
+                    width: 10% !important;
+                    height: auto !important;
+                    }
+                    .em_sky_w img {
+                    width: 10% !important;
+                    height: auto !important;
+                    }
+                    .em_font18 {
+                    font-size: 14px !important;
+                    line-height: 24px !important;
+                    }
+                }
+                </style>
+                <meta name="generator" content="HubSpot">
+            
+                <meta name="x-apple-disable-message-reformatting">
+                <meta name="robots" content="noindex,follow">
+            </head>
+            <body class="em_body" style="margin:0px auto; padding:0px;" bgcolor="#ffffff">
+
+                <!-- == Header Section == -->
+            
+                <!-- == //Header Section == -->
+
+                <!-- == Body Section == -->
+                
+                <table width="100%" border="0" cellspacing="0" cellpadding="0" class="em_full_wrap" bgcolor="#ffffff" style="table-layout:fixed;">
+                <tbody>
+                    <tr>
+                    <td align="center" valign="top">
+                        <table align="center" width="750" border="0" cellspacing="0" cellpadding="0" class="em_main_table" style="width:750px; table-layout:fixed;">
+                        <tbody>
+                            <tr>
+                            <td valign="top" align="center">
+                                <table width="100%" border="0" cellspacing="0" cellpadding="0" align="center">
+                                <tbody>
+                                    <tr>
+                                    <td valign="top" align="center" style="padding:0px 70px;" class="em_aside15">
+                                        <table width="100%" border="0" cellspacing="0" cellpadding="0" align="center">
+                                        <tbody>
+                                        <tr>
+                                    <td valign="top" align="center" style="padding:0px 60px;" class="em_aside15">
+                                        <table width="100%" border="0" cellspacing="0" cellpadding="0" align="center">
+                                        <tbody>
+                                            <tr>
+                                            <td valign="top" align="center" class="em_defaultlink em_font18" style="font-size:25px; line-height:28px; color:#000000; font-weight:1000; font-family:  Montserrat, Arial, sans-serif; padding:13px 0px; background-color:#29B2E2">Homework Guru</td>
+                                            </tr>
+                                        </tbody>
+                                        </table>
+                                    </td>
+                                    </tr>
+                                            <tr>
+                                            <td valign="top" align="left" class="em_defaultlink em_font18 em_ptop" style="font-size:14px; line-height:28px; color:#7E7A7A;font-weight:300; padding-top:58px;font-family:Verdana, Calibri, Tahoma, Serif;"><span style="font-weight:600;color:black;font-size:18px;">Hey  '.$studentName.',</span><br>
+                                                <br>
+                                            Thank you for submitting your assignment. <br>
+                                            
+                                                Currently our experts are
+            reviewing your files and will get back to you shortly.<br>
+                                                
+                                                In case you need any further support, you can directly email us&nbsp;at<br class="em_hide">
+                                                <span style="font-weight:600;"><a href="mailto:hello@uplers.com" style="text-decoration:none; color:#000000;" data-hs-link-id="0" target="_blank">support@homeworkguru.com</a></span></td>
+                                            </tr>
+                                            <tr>
+                                            <td valign="top" align="left" class="em_defaultlink em_ptop em_pbottom em_font18" style="font-size:16px; line-height:28px; color:#7E7A7A; font-family:Verdana, Calibri, Tahoma, Serif; font-weight:200; padding-top:35px; padding-bottom:72px;">Kind Regards,<br>
+                                                <span style="font-weight:600;">Allen Paul</span></td>
+                                            </tr>
+                                        </tbody>
+                                        </table>
+                                    </td>
+                                    </tr>
+                                
+                                    <tr>
+                                    <td>
+                                    <hr>
+                                    </td>
+                                    </tr>
+                                    <tr>
+                                    <td valign="top" align="center" style="padding:0px 60px;" class="em_aside15">
+                                        <table width="100%" border="0" cellspacing="0" cellpadding="0" align="center">
+                                        <tbody>
+                                            <tr>
+                                            <td valign="top" align="center" class="em_defaultlink em_font18" style="font-size:12px; line-height:28px; color:#000000; font-weight:500; font-family: Montserrat, Arial, sans-serif; padding:13px 0px;"><a href="https://www.homeworkguru.com/" target="_blank" style="color:#000000; text-decoration:none;" data-hs-link-id="0">Online Tutoring</a> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="https://www.homeworkguru.com/" target="_blank" style="color:#000000; text-decoration:none;" data-hs-link-id="0">Homework Help</a> <span class="em_hide">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="em_mob_block"></span> <a href="https://www.homeworkguru.com/" target="_blank" style="color:#000000; text-decoration:none;" data-hs-link-id="0">Thesis Help</a> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="https://www.homeworkguru.com/" target="_blank" style="color:#000000; text-decoration:none;" data-hs-link-id="0">Admission Help</a></td>
+                                            </tr>
+                                        </tbody>
+                                        </table>
+                                    </td>
+                                    </tr>
+                                </tbody>
+                                </table>
+                            </td>
+                            </tr>
+                        </tbody>
+                        </table>
+                    </td>
+                    </tr>
+                </tbody>
+                </table>
+
+                <!-- == //Body Section == -->
+
+                <!-- == Footer Section == -->
+                <table width="100%" border="0" cellspacing="0" cellpadding="0" class="em_full_wrap" bgcolor="#ffffff" style="table-layout:fixed;">
+                <tbody>
+                    <tr>
+                    <td align="center" valign="top">
+                        <table align="center" width="750" border="0" cellspacing="0" cellpadding="0" class="em_main_table" style="width:750px; table-layout:fixed; background-color:#efefef;" bgcolor="#efefef">
+                        <tbody>
+                            <tr>
+                            <td valign="top" align="center" style="padding:0px 70px;" class="em_aside15">
+                                <table width="100%" border="0" cellspacing="0" cellpadding="0" align="center">
+                                <tbody>
+                                    <tr>
+                                    <td valign="top" align="center" style="padding-top:52px;" class="em_ptop">
+                                        <table width="100%" border="0" cellspacing="0" cellpadding="0" align="center">
+                                        <tbody>
+                                            <tr>
+                                            <td valign="top" align="center">
+                                                <table width="477" border="0" cellspacing="0" cellpadding="0" align="left" style="width:477px;" class="em_wrapper">
+                                                <tbody>
+                                                    <tr>
+                                                    <td valign="top" align="center">
+                                                        <table width="477" border="0" cellspacing="0" cellpadding="0" align="center" style="width:477px;" class="em_wrapper">
+                                                        <tbody>
+                                                            <tr>
+                                                            <td valign="top" align="center">
+                                                                <table width="467" border="0" cellspacing="0" cellpadding="0" align="center" style="width:467px;" class="em_wrapper">
+                                                                <tbody>
+                                                                    <tr>
+                                                                    <td valign="top" align="center">
+                                                                        <table border="0" cellspacing="0" cellpadding="0" align="left" class="em_wrapper">
+                                                                        <tbody>
+                                                                            <tr>
+                                                                            <td valign="top" align="center" width="127" style="width:127px;"><a href="" target="_blank" style="text-decoration:none;" data-hs-link-id="1"><img src="https://homeworkguru.com/img/home.png" width="120" height="100" alt="Homework Guru" border="0" style="display:block; font-size:20px; line-height:24px; color:#000000; font-family:Arial, sans-serif; max-width:127px;" srcset="" sizes="(max-width: 127px) 100vw, 127px"></a></td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                        </table>
+                                                                    </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                    <td valign="top" align="left" class="em_defaultlink em_center" style="font-size:12px; line-height:18px; color:#000000; font-family: '."Montserrat".';, Arial, sans-serif; padding-top:21px;">© Copyright 2020 Homework Guru. All&nbsp;rights&nbsp;reserved.&nbsp;<a href="#" target="_blank" style="text-decoration:underline; color:#000000;" data-hs-link-id="0"></a></td>
+                                                                    </tr>
+                                                                </tbody>
+                                                                </table>
+                                                            </td>
+                                                            <td width="10" style="widt10px;" class="em_hide">&nbsp;</td>
+                                                            </tr>
+                                                        </tbody>
+                                                        </table>
+                                                    </td>
+                                                    </tr>
+                                                </tbody>
+                                                </table>
+
+                                                <!--[if gte mso 9]></td><td valign="top"><![endif]-->
+                                            
+                                            </td>
+                                            </tr>
+                                        </tbody>
+                                        </table>
+                                    </td>
+                                    </tr>
+                                    <tr>
+                                    <td height="60" style="height:60px;" class="em_h20">&nbsp;</td>
+                                    </tr>
+                                </tbody>
+                                </table>
+                            </td>
+                            </tr>
+                        
+                        
+                        </tbody>
+                        </table>
+                    </td>
+                    </tr>
+                </tbody>
+                </table>
+
+            </body>
+            </html>
+            ';
+            $subject= "Thank you for asking us a question";
+            $this->testing($txt,$userEmail,$subject); 
+            /////////////////////////////////SEND EMAIL TO USER/STUDENT END////////////////////////////////////////
+        }
+
+        ///////////////////////////////////////MAIL TO ADMIN START////////////////////////////////////////////////////////
+        $logo = "<a href='https://www.homeworkguru.com/' style='text-align:center' ><img src='https://homeworkguru.com/img/home.png' class='img-responsive' alt='Homework Guru' title='Homework Guru' style='height:100px;width:150px;' /></a>";
+        $txt ='<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+        <!-- start coded_template: id:27240644869 path:/Corona Email.html -->
+        <html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+        <head>
+            <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+            <meta http-equiv="X-UA-Compatible" content="IE=edge">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0 ">
+            <meta name="format-detection" content="telephone=no">
+
+            <!--[if !mso]>
+
+        <!-->
+            <link href="https://fonts.googleapis.com/css?family=Montserrat:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+
+            <!--<![endif]-->
+            <style type="text/css">
+            body {
+                margin: 0 auto;
+                padding: 0;
+                -webkit-text-size-adjust: 100% !important;
+                -ms-text-size-adjust: 100% !important;
+                -webkit-font-smoothing: antialiased !important;
+            }
+            img {
+                border: 0 !important;
+                outline: none !important;
+            }
+            p {
+                Margin: 0px !important;
+                Padding: 0px !important;
+            }
+            table {
+                border-collapse: collapse;
+                mso-table-lspace: 0px;
+                mso-table-rspace: 0px;
+            }
+            td,
+            a,
+            span {
+                border-collapse: collapse;
+                mso-line-height-rule: exactly;
+                
+            }
+            .ExternalClass * {
+                line-height: 100%;
+            }
+            .em_defaultlink a {
+                color: inherit !important;
+                text-decoration: none !important;
+            }
+            .em_g_img+div {
+                display: none;
+            }
+            a[x-apple-data-detectors],
+            u+.em_body a,
+            #MessageViewBody a {
+                color: inherit !important;
+                text-decoration: none !important;
+                font-size: inherit !important;
+                font-family: inherit !important;
+                font-weight: inherit !important;
+                line-height: inherit !important;
+            }
+            @media only screen and (max-width:667px) {
+                .em_main_table {
+                width: 100% !important;
+                }
+                .em_wrapper {
+                width: 100% !important;
+                }
+                .em_hide {
+                display: none !important;
+                }
+                .em_full_img img {
+                width: 100% !important;
+                height: auto !important;
+                }
+                .em_center {
+                text-align: center !important;
+                }
+                .em_side10 {
+                width: 10px !important;
+                }
+                .em_aside10 {
+                padding: 0px 10px !important;
+                }
+                .em_side15 {
+                width: 15px !important;
+                }
+                .em_aside15 {
+                padding: 0px 15px !important;
+                }
+                .em_ptop {
+                padding-top: 20px !important;
+                }
+                .em_pbottom {
+                padding-bottom: 20px !important;
+                }
+                .em_h20 {
+                height: 20px !important;
+                font-size: 1px !important;
+                line-height: 1px !important;
+                }
+                .em_h30 {
+                height: 30px !important;
+                }
+                .em_mob_block {
+                display: block !important;
+                }
+                .em_hauto {
+                height: auto !important;
+                }
+                .em_clear {
+                clear: both !important;
+                width: 100% !important;
+                display: block !important;
+                }
+                u+.em_body .em_full_wrap {
+                width: 100% !important;
+                width: 100vw !important;
+                }
+                .em_font37 {
+                font-size: 30px !important;
+                line-height: 34px !important;
+                }
+            }
+            @media screen and (max-width: 480px) {
+                .em_font37 {
+                font-size: 20px !important;
+                line-height: 24px !important;
+                }
+                .em_sky_w {
+                width: 10% !important;
+                height: auto !important;
+                }
+                .em_sky_w img {
+                width: 10% !important;
+                height: auto !important;
+                }
+                .em_font18 {
+                font-size: 14px !important;
+                line-height: 24px !important;
+                }
+            }
+            </style>
+            <meta name="generator" content="HubSpot">
+        
+            <meta name="x-apple-disable-message-reformatting">
+            <meta name="robots" content="noindex,follow">
+        </head>
+        <body class="em_body" style="margin:0px auto; padding:0px;" bgcolor="#ffffff">
+
+            <!-- == Header Section == -->
+        
+            <!-- == //Header Section == -->
+
+            <!-- == Body Section == -->
+            
+            <table width="100%" border="0" cellspacing="0" cellpadding="0" class="em_full_wrap" bgcolor="#ffffff" style="table-layout:fixed;">
+            <tbody>
+                <tr>
+                <td align="center" valign="top">
+                    <table align="center" width="750" border="0" cellspacing="0" cellpadding="0" class="em_main_table" style="width:750px; table-layout:fixed;">
+                    <tbody>
+                        <tr>
+                        <td valign="top" align="center">
+                            <table width="100%" border="0" cellspacing="0" cellpadding="0" align="center">
+                            <tbody>
+                                <tr>
+                                <td valign="top" align="center" style="padding:0px 70px;" class="em_aside15">
+                                    <table width="100%" border="0" cellspacing="0" cellpadding="0" align="center">
+                                    <tbody>
+                                    <tr>
+                                <td valign="top" align="center" style="padding:0px 60px;" class="em_aside15">
+                                    <table width="100%" border="0" cellspacing="0" cellpadding="0" align="center">
+                                    <tbody>
+                                        <tr>
+                                        <td valign="top" align="center" class="em_defaultlink em_font18" style="font-size:25px; line-height:28px; color:#000000; font-weight:1000; font-family:  Montserrat, Arial, sans-serif; padding:13px 0px; background-color:#29B2E2">Homework Guru</td>
+                                        </tr>
+                                    </tbody>
+                                    </table>
+                                </td>
+                                </tr>
+                                        <tr>
+                                        <td valign="top" align="left" class="em_defaultlink em_font18 em_ptop" style="font-size:14px; line-height:28px; color:#7E7A7A;font-weight:300; padding-top:58px;font-family:Verdana, Calibri, Tahoma, Serif;"><span style="font-weight:600;color:black;font-size:18px;">Hi,</span><br>
+                                            <br>
+                                        New Assignment Uploaded On Homework Guru.<br>
+                                        
+                                        Please find the details below<br>
+                                        Student Name: '.$studentName.'<br>
+                                        Subject / Stream: '.$subjectName.'<br>
+                                        City: '.$cityName.'<br>
+                                        Locality: '.$localityName.'<br>
+                                            
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                        <td valign="top" align="left" class="em_defaultlink em_ptop em_pbottom em_font18" style="font-size:16px; line-height:28px; color:#7E7A7A; font-family:Verdana, Calibri, Tahoma, Serif; font-weight:200; padding-top:35px; padding-bottom:72px;">Kind Regards,<br>
+                                            <span style="font-weight:600;">Allen Paul</span></td>
+                                        </tr>
+                                    </tbody>
+                                    </table>
+                                </td>
+                                </tr>
+                            
+                                <tr>
+                                <td>
+                                <hr>
+                                </td>
+                                </tr>
+                                <tr>
+                                <td valign="top" align="center" style="padding:0px 60px;" class="em_aside15">
+                                    <table width="100%" border="0" cellspacing="0" cellpadding="0" align="center">
+                                    <tbody>
+                                        <tr>
+                                        <td valign="top" align="center" class="em_defaultlink em_font18" style="font-size:12px; line-height:28px; color:#000000; font-weight:500; font-family: Montserrat, Arial, sans-serif; padding:13px 0px;"><a href="https://www.homeworkguru.com/" target="_blank" style="color:#000000; text-decoration:none;" data-hs-link-id="0">Online Tutoring</a> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="https://www.homeworkguru.com/" target="_blank" style="color:#000000; text-decoration:none;" data-hs-link-id="0">Homework Help</a> <span class="em_hide">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="em_mob_block"></span> <a href="https://www.homeworkguru.com/" target="_blank" style="color:#000000; text-decoration:none;" data-hs-link-id="0">Thesis Help</a> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="https://www.homeworkguru.com/" target="_blank" style="color:#000000; text-decoration:none;" data-hs-link-id="0">Admission Help</a></td>
+                                        </tr>
+                                    </tbody>
+                                    </table>
+                                </td>
+                                </tr>
+                            </tbody>
+                            </table>
+                        </td>
+                        </tr>
+                    </tbody>
+                    </table>
+                </td>
+                </tr>
+            </tbody>
+            </table>
+
+            <!-- == //Body Section == -->
+
+            <!-- == Footer Section == -->
+            <table width="100%" border="0" cellspacing="0" cellpadding="0" class="em_full_wrap" bgcolor="#ffffff" style="table-layout:fixed;">
+            <tbody>
+                <tr>
+                <td align="center" valign="top">
+                    <table align="center" width="750" border="0" cellspacing="0" cellpadding="0" class="em_main_table" style="width:750px; table-layout:fixed; background-color:#efefef;" bgcolor="#efefef">
+                    <tbody>
+                        <tr>
+                        <td valign="top" align="center" style="padding:0px 70px;" class="em_aside15">
+                            <table width="100%" border="0" cellspacing="0" cellpadding="0" align="center">
+                            <tbody>
+                                <tr>
+                                <td valign="top" align="center" style="padding-top:52px;" class="em_ptop">
+                                    <table width="100%" border="0" cellspacing="0" cellpadding="0" align="center">
+                                    <tbody>
+                                        <tr>
+                                        <td valign="top" align="center">
+                                            <table width="477" border="0" cellspacing="0" cellpadding="0" align="left" style="width:477px;" class="em_wrapper">
+                                            <tbody>
+                                                <tr>
+                                                <td valign="top" align="center">
+                                                    <table width="477" border="0" cellspacing="0" cellpadding="0" align="center" style="width:477px;" class="em_wrapper">
+                                                    <tbody>
+                                                        <tr>
+                                                        <td valign="top" align="center">
+                                                            <table width="467" border="0" cellspacing="0" cellpadding="0" align="center" style="width:467px;" class="em_wrapper">
+                                                            <tbody>
+                                                                <tr>
+                                                                <td valign="top" align="center">
+                                                                    <table border="0" cellspacing="0" cellpadding="0" align="left" class="em_wrapper">
+                                                                    <tbody>
+                                                                        <tr>
+                                                                        <td valign="top" align="center" width="127" style="width:127px;"><a href="" target="_blank" style="text-decoration:none;" data-hs-link-id="1"><img src="https://homeworkguru.com/img/home.png" width="120" height="100" alt="Homework Guru" border="0" style="display:block; font-size:20px; line-height:24px; color:#000000; font-family:Arial, sans-serif; max-width:127px;" srcset="" sizes="(max-width: 127px) 100vw, 127px"></a></td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                    </table>
+                                                                </td>
+                                                                </tr>
+                                                                <tr>
+                                                                <td valign="top" align="left" class="em_defaultlink em_center" style="font-size:12px; line-height:18px; color:#000000; font-family: '."Montserrat".';, Arial, sans-serif; padding-top:21px;">© Copyright 2020 Homework Guru. All&nbsp;rights&nbsp;reserved.&nbsp;<a href="#" target="_blank" style="text-decoration:underline; color:#000000;" data-hs-link-id="0"></a></td>
+                                                                </tr>
+                                                            </tbody>
+                                                            </table>
+                                                        </td>
+                                                        <td width="10" style="widt10px;" class="em_hide">&nbsp;</td>
+                                                        </tr>
+                                                    </tbody>
+                                                    </table>
+                                                </td>
+                                                </tr>
+                                            </tbody>
+                                            </table>
+
+                                            <!--[if gte mso 9]></td><td valign="top"><![endif]-->
+                                        
+                                        </td>
+                                        </tr>
+                                    </tbody>
+                                    </table>
+                                </td>
+                                </tr>
+                                <tr>
+                                <td height="60" style="height:60px;" class="em_h20">&nbsp;</td>
+                                </tr>
+                            </tbody>
+                            </table>
+                        </td>
+                        </tr>
+                    
+                    
+                    </tbody>
+                    </table>
+                </td>
+                </tr>
+            </tbody>
+            </table>
+
+        </body>
+        </html>';
+        $subject= "New Question Asked";
+        $userEmail="support@homeworkguru.com";
+        $this->testing($txt,$userEmail,$subject);  
+        ///////////////////////////////////////MAIL TO ADMIN END////////////////////////////////////////////////////////
+
+        ////////////////////SEND EMAIL TO TUTORS Start/////////////////////////
+
+        /*
+        * Email subject
+        */
+        $subjectForTutor = "New Tutor Request";
+
+        /*
+        * Email message
+        */
+        $messageForTutor = "
+            <table>
+                <tr>
+                    <td>
+                        Hi,<br><br>
+
+                        A student is looking for a tutor.
+                        Please find the details below:<br><br>
+
+                        - Student Name: $studentName <br>
+                        - Subject / Stream: $subjectName <br>
+                        - City: $cityName <br>
+                        - Locality: $localityName <br><br>
+
+                        Please click here to login and view the student request:<br>
+
+                        https://www.homeworkguru.com/tutors/login
+
+                        <br><br>
+
+                        Kind Regards,<br>
+                        Homework Guru Admin
+                    </td>
+                </tr>
+            </table>
+        ";
+
+        /*
+        * Send email to matching tutors
+        */
+        if (!empty($search)) {
+
+            foreach ($search as $ss) {
+
+                if (!empty($ss['tutors']['email'])) {
+
+                    $toTutor = trim(
+                        $ss['tutors']['email']
+                    );
+
+                    $this->testing(
+                        $messageForTutor,
+                        $toTutor,
+                        $subjectForTutor
+                    );
+                }
+            }
+        }
+        ////////////////////SEND EMAIL TO TUTORS END/////////////////////////
+
 		if(!empty($searchLocality)){
-		  $localities = $this->Locality->find("first",array('conditions'=>array('id'=>$searchLocality)));
-		  $get_locality = ltrim($localities['Locality']['locality']);
-	      $fetch_locality=str_replace(" ","_",$get_locality);
+		  
 		  $tutorurl = $title."-in-".$fetch_city."-in-".$fetch_locality;   
 		  $this->redirect('/tutors/locals/'.$tutorurl);
-		}
-		else{
-		 
+		}else{
 		  $tutorurl = $title."-in-".$fetch_city;   
 		  $this->redirect('/tutors/online/'.$tutorurl);
 		} 

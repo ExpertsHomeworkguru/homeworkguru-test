@@ -145,7 +145,7 @@ class ProductsController extends AppController {
 							'price'         => $this->data['currency'][0].$this->data['service_price'],
 							'listedBy'      => $tutorsData['Tutor']['name'],
 							'email_subject' => 'New Service added!',
-							'mail_to'       => 'support@homeworkguru.com'//$tutorsData['Tutor']['email']
+							'mail_to'       => 'writip@gmail.com'//$tutorsData['Tutor']['email']
 
 						);
 
@@ -178,7 +178,7 @@ class ProductsController extends AppController {
 							'price'         => $this->data['currency'][0].$this->data['amount'],
 							'listedBy'      => $tutorsData['Tutor']['name'],
 							'email_subject' => 'New Product added!',
-							'mail_to'       => 'support@homeworkguru.com'//$tutorsData['Tutor']['email']
+							'mail_to'       => 'writip@gmail.com'//$tutorsData['Tutor']['email']
 
 						);
 
@@ -1320,12 +1320,12 @@ class ProductsController extends AppController {
 			$mail->isSMTP();
 		    $mail->Host = 'smtp.gmail.com';
 		    $mail->SMTPAuth = true;
-		    $mail->Username = 'homeworkguru03@gmail.com';
-		    $mail->Password = 'wnsh ilny zmlv jvgr';
+		    $mail->Username = 'writip@gmail.com';
+		    $mail->Password = 'Edunalysisw@15987';
 		    $mail->SMTPSecure = 'tls';
 		    $mail->Port = 587;
 		    //print_r($userEmail);die;
-		    $mail->setFrom('homeworkguru03@gmail.com', 'Mailer');
+		    $mail->setFrom('writip@gmail.com', 'Mailer');
 		    //$mail->addAddress('$userEmail', 'Recipient');
 		    $mail->AddAddress($userEmail);
 		    //Content

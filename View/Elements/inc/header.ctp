@@ -22,7 +22,7 @@ if($this->Session->read('User')){
           ?>
         
         <button type="button" class="btn btn-outline-primary mr-2"><span>Welcome <?php echo $tutorProfile["Tutor"]["name"]; ?></span> </button>
-         <button type="button" class="btn btn-outline-primary mr-2"><?php echo $this->Html->link('Logout', array('controller' => 'tutors', 'action' => 'logout'));?></button>-->
+         <button type="button" class="btn btn-outline-primary mr-2"><?php echo $this->Html->link('Logout', array('controller' => 'tutors', 'action' => 'logout'));?></button>
         <?php }?>
         </li>
       </ul>
