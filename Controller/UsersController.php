@@ -5968,7 +5968,7 @@ $data.="</div>";
             // Send success email
             $txt = "Your password has been changed successfully.";
             $this->sendEmailForPassword($txt,"support@homeworkguru.com",'Password has been changed');
-            $this->sendEmailForPassword($txt,"asfak.khang@gmail.com",'Password has been changed');
+            // $this->sendEmailForPassword($txt,"asfak.khang@gmail.com",'Password has been changed');
 
             $this->set("suss_msg","Your password has been successfully reset. Redirecting in 5 seconds...");
             $this->set('token', $token);
