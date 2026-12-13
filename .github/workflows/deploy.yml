@@ -1,0 +1,153 @@
+# Deploys changes merged into `main`: first to test.homeworkguru.com, then to
+# live homeworkguru.com. Only the files changed by the merge are uploaded, so
+# files that exist only on the server (Config/database.php, uploads, tmp/,
+# logs) are never touched. Deleted files are listed but NOT removed.
+#
+# The live job uses the GitHub environment "production". Add yourself as a
+# required reviewer there and every live deploy waits for one "Approve" click
+# after you have checked the test site.
+#
+# Setup (Settings > Secrets and variables > Actions):
+#   Secrets:   FTP_HOST, FTP_USERNAME, FTP_PASSWORD
+#   Variables: FTP_TEST_DIR    folder of the test site that holds index.php
+#              FTP_LIVE_DIR    folder of the live site that holds index.php
+#              FTP_PROTOCOL    optional: ftp, ftps or sftp (default ftp)
+#              FTP_PORT        optional (default 21, or 22 for sftp)
+#              DEPLOY_ENABLED  "true" to deploy automatically on merge
+name: Deploy to test, then live
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      from_commit:
+        description: "Deploy files changed since this commit (SHA). Leave empty for just the latest commit."
+        required: false
+        default: ""
+      dry_run:
+        description: "Dry run: only list the files, upload nothing"
+        type: boolean
+        default: true
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.setup.outputs.run }}
+      any: ${{ steps.changes.outputs.any }}
+    steps:
+      - name: Check setup
+        id: setup
+        env:
+          HAS_HOST: ${{ secrets.FTP_HOST != '' }}
+          TEST_DIR: ${{ vars.FTP_TEST_DIR }}
+          LIVE_DIR: ${{ vars.FTP_LIVE_DIR }}
+          ENABLED: ${{ vars.DEPLOY_ENABLED }}
+          EVENT: ${{ github.event_name }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          run=true
+          if [ "$HAS_HOST" != "true" ] || [ -z "$TEST_DIR" ] || [ -z "$LIVE_DIR" ]; then
+            echo "::warning::Deploy skipped: FTP secrets or FTP_TEST_DIR / FTP_LIVE_DIR variables are not set yet."
+            run=false
+          elif [ "$EVENT" = "push" ] && [ "$ENABLED" != "true" ]; then
+            echo "::warning::Deploy skipped: set the DEPLOY_ENABLED variable to true to deploy automatically on merge."
+            run=false
+          elif [ "$EVENT" = "workflow_dispatch" ] && [ "$DRY_RUN" = "true" ]; then
+            echo "Dry run: files are listed below, nothing is uploaded."
+            run=false
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Work out which files changed
+        id: changes
+        env:
+          BEFORE: ${{ github.event.before }}
+          FROM: ${{ inputs.from_commit }}
+        run: |
+          if [ -n "$FROM" ]; then
+            base="$FROM"
+          elif [ -n "$BEFORE" ] && ! echo "$BEFORE" | grep -qE '^0+$' && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            base="$BEFORE"
+          else
+            base="HEAD~1"
+          fi
+          echo "Comparing $base..HEAD"
+
+          # Files that must never be uploaded from the repo.
+          exclude='^(\.github/|\.gitignore$|.*\.md$|Config/database\.php$|\.env|tmp/|.*\.log$|error_log$)'
+
+          git diff --name-only --no-renames --diff-filter=ACMRT "$base" HEAD \
+            | grep -Ev "$exclude" > upload.txt || true
+          git diff --name-only --no-renames --diff-filter=D "$base" HEAD \
+            | grep -Ev "$exclude" > deleted.txt || true
+
+          echo "### Files to upload ($(wc -l < upload.txt))" >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^/- /' upload.txt >> "$GITHUB_STEP_SUMMARY"
+          if [ -s deleted.txt ]; then
+            echo "### Deleted in git, left on the server (remove by hand if needed)" >> "$GITHUB_STEP_SUMMARY"
+            sed 's/^/- /' deleted.txt >> "$GITHUB_STEP_SUMMARY"
+          fi
+          cat upload.txt
+          if [ -s upload.txt ]; then echo "any=true" >> "$GITHUB_OUTPUT"; else echo "any=false" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: file-list
+          path: upload.txt
+          retention-days: 7
+
+  test:
+    needs: plan
+    if: needs.plan.outputs.run == 'true' && needs.plan.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: test
+      url: https://test.homeworkguru.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: file-list
+      - name: Upload to test site
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PROTOCOL: ${{ vars.FTP_PROTOCOL }}
+          FTP_PORT: ${{ vars.FTP_PORT }}
+          REMOTE_DIR: ${{ vars.FTP_TEST_DIR }}
+        run: bash .github/scripts/deploy.sh
+
+  live:
+    needs: [plan, test]
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://www.homeworkguru.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: file-list
+      - name: Upload to live site
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PROTOCOL: ${{ vars.FTP_PROTOCOL }}
+          FTP_PORT: ${{ vars.FTP_PORT }}
+          REMOTE_DIR: ${{ vars.FTP_LIVE_DIR }}
+        run: bash .github/scripts/deploy.sh
