@@ -188,7 +188,7 @@ class UsersController extends AppController {
 					//die;
 					$data['Subject']				=	$this->data['Subject'];
 					$data['Subject']['status']		=	1;
-					$data['Subject']['newtime']		=	$this->data['Subject']['time'];
+					$data['Subject']['newtime']		=	isset($this->data['Subject']['time']) ? (string)$this->data['Subject']['time'] : ''; // never NULL
 						$data['Subject']['created']		=	$dates;
 					$data['Subject']['user_id']		=	$this->Session->read('user_id');
 					$uploads_dir = 'uploads';
@@ -1988,7 +1988,7 @@ public function afterRefererUpload(){
 			$data['Subject']				=	$this->Session->read('Subject');
 			$data['Subject']['status']		=	1;
 			$data['Subject']['user_id']		=	$this->Session->read('user_id');
-			$data['Subject']['newtime']		=	$this->Session->read('Subject.time');
+			$data['Subject']['newtime']		=	(string)$this->Session->read('Subject.time'); // never NULL: the DB column is NOT NULL
 
 			$data['Subject']['created']		=	$dates;
 
