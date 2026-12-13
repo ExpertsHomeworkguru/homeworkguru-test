@@ -2,10 +2,17 @@
 require_once APP . 'Vendor/connection.php';
     if(!empty($tutors)){
         $totalCount = count($tutors); 
-    }?>
+    }
+    // SEO headings for subject+city listing pages
+    $seoSubjectSess = $this->Session->read('Subject');
+    $seoSubject = ucwords(trim(str_replace('_', ' ', $seoSubjectSess['subject'])));
+    $seoCity = ucwords(strtolower(trim(str_replace('_', ' ', $city_value))));
+    $seoCount = !empty($tutors) ? count($tutors) : 0;
+    ?>
     <!-- searchform start here -->
     <?php echo $this->element('inc/searchform',array('totalCount' => $totalCount,'grade'=>$grade,
-    'subject'=>$subject,'subjectAndStream'=>$subjectAndStream));
+    'subject'=>$subject,'subjectAndStream'=>$subjectAndStream,
+    'h1Text'=>'Online ' . $seoSubject . ' Tutors in ' . $seoCity));
             $subss = $this->Session->read('Subject');
             $sub_name = $subss['subject'];
               $urlsnew= $_SERVER['REQUEST_URI']; 
@@ -150,6 +157,7 @@ if ($responseData['status'] == 'OK') {
     <!-- searchform end here -->
 
     <div class="container mt-5">
+        <h2 class="h4 mb-4"><?php echo ($seoCount > 0 ? $seoCount . ' ' : '') . h($seoSubject . ' Tutors in ' . $seoCity); ?></h2>
         <div class="row">
         <?php
             if(!empty($tutors)){
@@ -340,6 +348,22 @@ if ($responseData['status'] == 'OK') {
         </div>
     </div>
 <!-- /container --> 
+<?php if (!empty($localities)) {
+    $seoAreas = array();
+    foreach ($localities as $locality) {
+        $areaName = trim($locality['Locality']['locality']);
+        if ($areaName !== '') {
+            $seoAreas[] = $areaName;
+        }
+    }
+    $seoAreas = array_unique($seoAreas);
+    if (!empty($seoAreas)) { ?>
+    <div class="container mt-4 mb-4">
+        <h2 class="h4"><?php echo h($seoSubject . ' Tutors Across ' . $seoCity . ' Areas'); ?></h2>
+        <p><?php echo h(implode(', ', $seoAreas)); ?></p>
+    </div>
+<?php }
+} ?>
 
 <!-- top categories start here -->  
 <?php //echo $this->element('inc/topcategories');?>
