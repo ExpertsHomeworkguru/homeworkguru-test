@@ -110,7 +110,10 @@
     ?>
     
     <meta name="Revisit-After" content="1 Days" />
-    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <?php // Keep the test site out of search engines; index the live site.
+    $isTestHost = (stripos(env('HTTP_HOST'), 'test.') === 0);
+    ?>
+    <meta name="robots" content="<?php echo $isTestHost ? 'noindex, nofollow, noarchive, nosnippet' : 'index,follow'; ?>">
     <meta name="rating" content="General" />
     <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">

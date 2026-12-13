@@ -8,7 +8,10 @@
 <meta name="language" content="English" />
 <meta name="author" content="Homework Guru" />
 <meta name="Revisit-After" content="1 Days" />
-<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<?php // Keep the test site out of search engines; index the live site.
+$isTestHost = (stripos(env('HTTP_HOST'), 'test.') === 0);
+?>
+<meta name="robots" content="<?php echo $isTestHost ? 'noindex, nofollow, noarchive, nosnippet' : 'index,follow'; ?>">
 <meta name="rating" content="General" />
 
 
