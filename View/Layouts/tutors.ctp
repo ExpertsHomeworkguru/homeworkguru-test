@@ -94,7 +94,21 @@
             <meta name="description" content="<?= ($tutor['Tutor']['description'] == '')?'Hey I am '.$MetaTutorName:$tutor['Tutor']['description']; ?>">
             <title><?= (!empty($Expertsubtype) && !empty($Experttype)) ? $MetaTutorName . ', ' . $teach_data . ', ' . $Expertsubtype . ' ' . $Experttype . ' ' . $currency_symbol . ($chargeword !== null ? $chargeword . ' Per Word' : $chargehour . ' Per Hour') . ' in ' . $tutorCity : $MetaTutorName . ', ' . $teach_data . ' Online Tutor ' . $currency_symbol . ' ' . ($chargeword !== null ? $chargeword . ' Per Word' : $chargehour . ' Per Hour') . ' in ' . $tutorCity; ?>></title>
         <?php }
-        if($page == 'list'){ ?>
+        if($page == 'list' && $this->request->params['action'] == 'online'){
+            // SEO title/description for online subject+city listing pages,
+            // e.g. /tutors/online/tutor-stream-Biology-in-Chennai
+            $seoSubject = ucwords(trim(str_replace('_', ' ', $sub['subject'])));
+            $seoCity = !empty($city_value) ? $city_value : $location;
+            $seoCity = ucwords(strtolower(trim(str_replace('_', ' ', $seoCity))));
+            $seoCount = !empty($tutors) ? count($tutors) : 0;
+            $seoCountPrefix = $seoCount > 0 ? $seoCount . ' ' : '';
+            $seoTitle = $seoCountPrefix . 'Online ' . $seoSubject . ' Tutors in ' . $seoCity . ' | Free Demo | Homework Guru';
+            $seoDescription = 'Compare ' . $seoCountPrefix . $seoSubject . ' tutors in ' . $seoCity . '. See qualifications and fees, then chat on WhatsApp, message or call a tutor and book a free demo class today.';
+            ?>
+            <meta name="title" content="<?= h($seoTitle); ?>" />
+            <meta name="description" content="<?= h($seoDescription); ?>">
+            <title><?= h($seoTitle); ?></title>
+        <?php } elseif($page == 'list'){ ?>
             <meta name="title" content="Online <?= $sub['subject']; ?> tutors in <?=$location; ?><?= !empty($location_richresult) ? ' in ' . $location_richresult : ''; ?>: Homework Guru " />
             <meta name="description" content="Online <?= $sub['subject']; ?> tutors In <?=$location; ?> | <?= $sub['subject']; ?> tutors | WhatsApp, Message & Call private <?= $sub['subject']; ?> tutors for tutoring In <?=$location; ?> <?= !empty($location_richresult) ? ' in ' . $location_richresult : ''; ?>">
             <title>Online <?= $sub['subject']; ?> tutors in <?=$location; ?><?= !empty($location_richresult) ? ' in ' . $location_richresult : ''; ?> : Homework Guru </title>

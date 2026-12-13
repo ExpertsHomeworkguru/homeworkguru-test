@@ -14,7 +14,11 @@
       <div class="row align-items-center">
          <div class="col-lg-3 col-md-4 col-12">
               <?php $subject = str_replace("_"," ",$subject);?>
+            <?php if (!empty($h1Text)) { ?>
+            <h1 class="h4 mt-0"><?php echo h($h1Text); ?></h1>
+            <?php } else { ?>
             <h4 class="mt-0"><strong><?php echo $totalCount ;?></strong> Tutors for <?php echo $subject; ?></h4>
+            <?php } ?>
          </div>
          <div class="col-lg-9 col-md-8 col-12">
          <?php $url='tutor';$controller = "Tutors";    
