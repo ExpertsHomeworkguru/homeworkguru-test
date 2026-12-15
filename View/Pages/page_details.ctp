@@ -10,6 +10,8 @@ $hgCtaUrl    = 'https://www.homeworkguru.com/find-experts';
 $hgCtaText   = 'Get expert help';
 $hgTutorUrl  = 'https://homeworkguru.com/';
 $hgTutorText = 'Find A Tutor';
+$hgExpertUrl  = 'https://homeworkguru.com/find-experts';
+$hgExpertText = 'Find an Expert';
 $hgSite      = 'https://homeworkguru.com';   // same host as your existing canonical tags
 $hgQuestionPath = '/';   // question pages live at homeworkguru.com/Question-Name
 // ---------------------------------------------------------------------------
@@ -32,13 +34,15 @@ if (!empty($questions) && is_array($questions)) foreach ($questions as $r) if (!
 $related = array_slice($related, 0, 12);
 $reqUri  = isset($_SERVER['REQUEST_URI']) ? strtok($_SERVER['REQUEST_URI'], '?') : '/';
 $pageUrl = $hgSite . $reqUri;
-$plain   = trim(preg_replace('/\s+/', ' ', strip_tags($body)));
+// Decode entities (&quot; &#39; &amp; &nbsp; ...) once, so the text is plain; h() and json_encode() escape it again on output.
+$plain   = html_entity_decode(strip_tags($body), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+$plain   = trim(preg_replace('/[\s\x{00A0}]+/u', ' ', $plain));
 // "Quick answer": the first one or two sentences, for readers, Google snippets and AI answer engines
 $short = '';
 if ($plain !== '') {
     $parts = preg_split('/(?<=[.!?])\s+/', $plain, 4);
     foreach ($parts as $sent) { if (strlen($short) >= 160) { break; } $short .= ($short === '' ? '' : ' ') . $sent; if (strlen($short) > 320) { break; } }
-    if (strlen($short) > 320) { $short = rtrim(substr($short, 0, 317)) . '...'; }
+    if (strlen($short) > 320) { $short = rtrim(function_exists('mb_strcut') ? mb_strcut($short, 0, 317, 'UTF-8') : substr($short, 0, 317)) . '...'; }
 }
 $showQuick = ($short !== '' && strlen($plain) > strlen($short) + 120);
 $modTs = (!empty($page['modified']) && strtotime($page['modified'])) ? strtotime($page['modified']) : 0;
@@ -71,6 +75,9 @@ $tutorList = (!empty($searchs) && is_array($searchs)) ? array_slice($searchs, 0,
 .hg-crumb{font-size:13px;opacity:.8;margin-bottom:14px}.hg-crumb a{color:#fff;text-decoration:none}
 .hg-badge{display:inline-block;background:#ffb549;color:#1f2937!important;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;letter-spacing:.3px;margin-bottom:12px}
 .hg-hero h1{margin:0 0 14px;font-size:30px;line-height:1.25;font-weight:700}
+.hg-qhead{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}.hg-qhead h1{flex:1 1 auto;min-width:0}
+.hg-page a.hg-expert-btn{flex:none;display:inline-block;background:#ffb549;color:#1f2937!important;font-weight:800;font-size:16px;letter-spacing:.2px;text-decoration:none;white-space:nowrap;padding:13px 26px;border-radius:99px;border:2px solid #fff;box-shadow:0 6px 18px rgba(15,23,42,.25);transition:transform .15s,background .15s}
+.hg-page a.hg-expert-btn:hover,.hg-page a.hg-expert-btn:focus{background:#ffa21f;transform:translateY(-1px)}
 .hg-meta{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;opacity:.9}
 .hg-grid{display:block}.hg-aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:start}.hg-aside .hg-card{margin-bottom:0}
 .hg-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:20px}
@@ -90,13 +97,17 @@ $tutorList = (!empty($searchs) && is_array($searchs)) ? array_slice($searchs, 0,
 .hg-av{position:relative;overflow:hidden;width:52px;height:52px;border-radius:50%;background:#eceaff;color:var(--a);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}.hg-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hg-tinfo{display:flex;flex-direction:column;min-width:0}.hg-tl{font-size:12.5px;color:var(--a);font-weight:600;margin-top:3px}.hg-tutor:hover .hg-tl{text-decoration:underline}.hg-more{display:block;text-align:center;margin-top:10px;font-size:13.5px;font-weight:600;color:var(--a);text-decoration:none}.hg-more:hover{text-decoration:underline}
 .hg-tn{font-weight:600;font-size:14px}.hg-td{font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.4}
 @media(max-width:860px){.hg-hero h1{font-size:24px}.hg-wrap{padding:0 18px}}
+@media(max-width:640px){.hg-qhead{flex-direction:column;gap:0}.hg-page a.hg-expert-btn{display:block;width:100%;text-align:center;margin:0 0 14px}}
 </style>
 
 <script type="application/ld+json"><?php echo json_encode($ld, JSON_HEX_TAG|JSON_HEX_AMP|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE); ?></script>
 <div class="hg-page">
   <header class="hg-hero"><div class="hg-wrap">
     <?php if ($catTxt): ?><span class="hg-badge"><?php echo h($catTxt); ?></span><?php endif; ?>
-    <h1><?php echo h($title); ?></h1>
+    <div class="hg-qhead">
+      <h1><?php echo h($title); ?></h1>
+      <a class="hg-expert-btn" href="<?php echo h($hgExpertUrl); ?>"><?php echo h($hgExpertText); ?></a>
+    </div>
     <div class="hg-meta">
       <?php if ($comments): ?><span><?php echo $comments; ?> expert answer<?php echo $comments == 1 ? '' : 's'; ?></span><?php endif; ?>
     </div>

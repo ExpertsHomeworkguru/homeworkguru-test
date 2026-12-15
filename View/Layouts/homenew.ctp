@@ -28,7 +28,8 @@
     <meta name="languages" content="English" />
     <meta name="author" content="Homework Guru" />
     <meta name="Revisit-After" content="1 Days" />
-    <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
+    <?php $isTestHost = (stripos(env('HTTP_HOST'), 'test.') === 0); // keep test.* out of search engines ?>
+    <meta name="robots" content="<?php echo $isTestHost ? 'noindex, nofollow, noarchive, nosnippet' : 'index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1'; ?>" />
     <meta name="rating" content="General" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
     <meta name="title" content="<?php  echo $title_for_layout;?>">

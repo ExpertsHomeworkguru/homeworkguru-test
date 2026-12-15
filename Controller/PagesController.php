@@ -254,7 +254,8 @@ function customQuery(){
 
 	
 	//	$this->set('keywords_for_layout',$pageData['Page']['meta_title']);
-		$this->set('meta_description',$pageData['Page']['description']);
+		// Plain text: the layout escapes it once (meta, og:description), so stored entities must be decoded first.
+		$this->set('meta_description', trim(html_entity_decode(strip_tags((string)$pageData['Page']['description']), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
 		$this->set('pageCategory',$pageData['Page']['category']);
 		$this->set('pageName',$pageData['Page']['name']);
 
