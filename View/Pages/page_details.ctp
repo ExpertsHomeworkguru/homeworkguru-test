@@ -11,7 +11,7 @@ $hgCtaText   = 'Get expert help';
 $hgTutorUrl  = 'https://homeworkguru.com/';
 $hgTutorText = 'Find A Tutor';
 $hgExpertUrl  = 'https://homeworkguru.com/find-experts';
-$hgExpertText = 'Find an Expert';
+$hgExpertText = 'Talk to an expert';
 $hgSite      = 'https://homeworkguru.com';   // same host as your existing canonical tags
 $hgQuestionPath = '/';   // question pages live at homeworkguru.com/Question-Name
 // ---------------------------------------------------------------------------
