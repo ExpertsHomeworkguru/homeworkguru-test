@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<?php $con = mysqli_connect("localhost","homewzzm_testfordb","yWK%8Dtgf=ov", "homewzzm_testDBS"); ?>
+<?php $con = mysqli_connect("localhost", "homewzzm_hgdb","hgdbhgdb@VAIBHAV1988", "homewzzm_homeworkguru123"); ?>
 <html lang="zxx">
   <head>
     <meta charset="utf-8">
@@ -24,18 +24,20 @@
             exit();
         }*/
       $target_path = "/qna";?>
-    <link rel="canonical" href="<?php if($pageId =='About Us'){?>https://homeworkguru.com/pages/About+Us<?php }elseif ($url == $target_path) {?>https://homeworkguru.com/qna<?php }else{?>https://homeworkguru.com/<?php  echo $layoutss ?><?php }?>" />
+    <link rel="canonical" href="<?php if($pageId =='About Us'){?>https://homeworkguru.com/pages/About+Us<?php }elseif ($url == $target_path) {?>https://homeworkguru.com/qna<?php }else{?>https://homeworkguru.com/<?php echo (isset($pageName) && $pageName !== '') ? str_replace(' ', '-', $pageName) : $layoutss; ?><?php }?>" />
     <meta name="languages" content="English" />
     <meta name="author" content="Homework Guru" />
     <meta name="Revisit-After" content="1 Days" />
-    <?php // Keep the test site out of search engines; index the live site.
-    $isTestHost = (stripos(env('HTTP_HOST'), 'test.') === 0);
-    ?>
-    <meta name="robots" content="<?php echo $isTestHost ? 'noindex, nofollow, noarchive, nosnippet' : 'index,follow'; ?>">
+    <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
     <meta name="rating" content="General" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
     <meta name="title" content="<?php  echo $title_for_layout;?>">
-    <title><?php  echo $title_for_layout;?></title>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Homework Guru">
+    <meta property="og:title" content="<?php echo htmlspecialchars($title_for_layout, ENT_QUOTES, 'UTF-8'); ?>">
+    <meta property="og:description" content="<?php echo htmlspecialchars(isset($meta_description) ? $meta_description : '', ENT_QUOTES, 'UTF-8'); ?>">
+    <meta property="og:url" content="https://homeworkguru.com/<?php echo htmlspecialchars((isset($pageName) && $pageName !== '') ? str_replace(' ', '-', $pageName) : (isset($layoutss) ? $layoutss : ''), ENT_QUOTES, 'UTF-8'); ?>">
+    <meta name="twitter:card" content="summary">
     <?php
       echo $this->Html->charset();
         //echo $this->Html->meta('favicon.ioc');
@@ -53,24 +55,13 @@
     <link rel="stylesheet" href="<?php echo $this->Html->url('/'); ?>assets/plugins/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="<?php echo $this->Html->url('/'); ?>assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
-    <script>
-      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-      })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-      
-      ga('create', 'UA-41211344-1', 'homeworkguru.com');
-      ga('send', 'pageview');
-      
-    </script>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-41211344-1"></script>
+    <!-- Google tag (gtag.js) - GA4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1BYS1T932E"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      
-      gtag('config', 'UA-41211344-1');
+      gtag('config', 'G-1BYS1T932E');
     </script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9815685833678353"
       crossorigin="anonymous"></script>
@@ -434,7 +425,7 @@
     </style>
     <?php
       //$tutor_id = $this->Session->read('tutor_id');
-       require_once APP . 'Vendor/connection.php';
+       require_once '../../vendors/connection.php';
        $url = $_SERVER['REQUEST_URI'];
       $parts = explode('/', $url);
       $last_part = end($parts);
@@ -709,36 +700,7 @@
       
       ?>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fo-awesome/4.7.0/css/font-awesome.min.css">
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "QAPage",
-        "mainEntity": {
-            "@type": "Question",
-            "name": "<?php echo trim($pageData['Page']['title']); ?>",
-            "text": "<?php echo $meta_description; ?>",
-            "answerCount": "<?php echo $comment_count;?>",
-            "dateCreated": "<?php echo date('c', strtotime($pageData['Page']['modified'])); ?>",
-            "author": {
-                "@type": "Person",
-                "name": "<?php echo htmlspecialchars($tutor_details[$tutor_id]['name']); ?>",
-                "url": "https://homeworkguru.com"
-            },
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "<?php echo $meta_description; ?>",
-                "dateCreated": "<?php echo date('c', strtotime($pageData['Page']['modified'])); ?>",
-                "upvoteCount": 1,
-                "author": {
-                    "@type": "Person",
-                    "name": "<?php echo htmlspecialchars($tutor_details[$tutor_id]['name']); ?>",
-                    "url": "https://homeworkguru.com"
-                }
-            }
-        }
-      }
-      
-    </script>
+    
   </head>
   <body>
     <div id="mySidebar" class="sidebar">
@@ -911,7 +873,7 @@
               </div>
             </div>
             <?php }?>
-            <div class="col-lg-9 col-md-12">
+            <div class="<?php echo ($url == $target_path) ? 'col-lg-9' : 'col-lg-12'; ?> col-md-12">
               <?php 
                 $url = $_SERVER['REQUEST_URI']; 
                 $target_path = "/qna";
@@ -962,7 +924,7 @@
                         <?php // Get the content from the database and strip HTML tags
                           $raw_content = $questionItem['Page']['content'];
                           $text_content = strip_tags($raw_content);
-                          $limited_text = limit_text($text_content, 100); ?>
+                          $limited_text = limit_text($text_content, 200); ?>
                         <p class="qns-ans"><?php echo htmlspecialchars($limited_text); ?></p>
                         <?php }else{ ?>
                         <p class="qns-ans"><?php echo $questionItem['Page']['name']?></p>
@@ -1074,64 +1036,6 @@
                 <?php } 
                   }?>
                 <!-- end comment section for user not login -->
-                <div class="card-body">
-                  <ul class="tags">
-                    <?php if(!empty($qualification=$pageData['Page']['qualification'])){ ?> 
-                    <h4 class="card-title">Qualification</h4>
-                    <li><a href="#" class="tag">
-                      <?php
-                        if($qualification==2){
-                        echo "Under Graduate";
-                        }else if($qualification==3){
-                        echo "Graduate";
-                        }else if($qualification==4){
-                        echo "Post Graduate";
-                        }else if($qualification==6){
-                        echo "Doctrate";
-                        }
-                        ?></a>
-                    </li>
-                    <?php } ?>
-                  </ul>
-                  <ul class="tags">
-                    <?php if(!empty($row['courseName'])){ 
-                      ?> 
-                    <h4 class="card-title">Course</h4>
-                    <li><a href="#" class="tag"><?php 
-                      echo htmlspecialchars($row['courseName']);;
-                      ?></a>
-                    </li>
-                    <?php } ?>
-                  </ul>
-                  <ul class="tags">
-                    <?php if(!empty($dept['name'])){ ?> 
-                    <h4 class="card-title">Department</h4>
-                    <li><a href="#" class="tag"><?php 
-                      echo htmlspecialchars($dept['name']);
-                      ?></a>
-                    </li>
-                    <?php } ?>
-                  </ul>
-                  <ul class="tags">
-                    <?php if(!empty($row['name'])){ ?> 
-                    <h4 class="card-title">Stream</h4>
-                    <li><a href="#" class="tag"><?php 
-                      echo htmlspecialchars($row['name']);
-                      
-                      ?></a>
-                    </li>
-                    <?php } ?>
-                  </ul>
-                  <ul class="tags">
-                    <?php if(!empty($sub)){ ?> 
-                    <h4 class="card-title">Subject</h4>
-                    <?php  
-                      foreach($sub as $subs) {                         
-                        echo "<li><a href='#' class='tag'>".$subs['Pagesubject']['subject']."</a></li>";                            
-                      } ?>
-                    <?php } ?> 
-                  </ul>
-                </div>
                 <!--</div> -->
                 <?php 
                   $ques=$pageData['Page']['question']; 
@@ -1156,88 +1060,6 @@
                       <?php } ?> 
                     </ul>
                   </div>
-                </div>
-                <?php } ?>
-                <?php if(!empty($searchs)){ ?> 
-                <div class="card new-comment clearfix">
-                  <div class="card-header">
-                    <h4 class="card-title">Top Tutors For <?php echo $pageName; ?></h4>
-                  </div>
-                  <?php if(!empty($searchs)){ ?>
-                  <section class="section section-blogs">
-                    <div class="container">
-                      <div class="row blog-grid-row">
-                        <?php 
-                          $currency = array(
-                            'USD' => 'USD $',
-                            'CAD' => 'CAD $',
-                            'Pound' => '&#163;',
-                            'Euro' => '&#x20AC;',
-                            'INR' => '<i class="fa fa-rupee-sign"></i>'
-                          ); 
-                          foreach($searchs as $search) {
-                            $search['tutors']['charges'] = $search['tutors']['charges']?$search['tutors']['charges']:200;
-                                                if($tutor['chargespriority'] == 2){
-                                                    $charges =   $tutor['chargesPerWord']." Per Word";
-                                                }else{
-                                                    $charges =   $search['tutors']['chargesPerHour']?$search['tutors']['chargesPerHour']:$search['tutors']['charges'];
-                                                    $charges .= " Per Hour";
-                                                }
-                                                $charges   = $charges;
-                                      $tutorId = $search['tutors']['id'];
-                                      $tutorProfileUrl = "tutor-".$tutorId;
-                            ?>
-                        <div class="col-xl-4 col-lg-4 col-md-4">
-                          <a href="<?php echo Router::url(array('controller'=>'tutors', 'action'=>'profile',$tutorProfileUrl))?>" >
-                            <div class="gridview card box-shadow">
-                              <figure>                                    
-                                <?php 
-                                  $tutorImage = $search['tutors']['tutorImage']?$search['tutors']['tutorImage']:"tutorDefault.jpeg";
-                                  echo $this->Html->image("images/tutorImage/".$tutorImage,array('class'=>'imagenew','alt' => 'Expert')); ?>
-                              </figure>
-                              <div class="card-body wrapper text-center tutor-card-heading">
-                                <h4 class="card-title"><?php echo $search['tutors']['name']; ?></h4>
-                                <small>
-                                <?php   
-                                  $course=$search['tutors']['course'];
-                                  $result2 = mysqli_query($con, "SELECT courseName FROM courses where courseId=$course");
-                                  $row2 = mysqli_fetch_array($result2);                                
-                                  echo $row2['courseName']; ?>
-                                </small>                                    
-                              </div>
-                              <div class="card-footer courses-content d-flex justify-content-between align-items-center bg-white"> 
-                                <small class="exp"><span><i class="fa fa-briefcase"></i></span> <?php
-                                  $academicExp=$search['tutors']['academicExp'];
-                                  echo $academicExp.'Yrs'; ?></small> 
-                                <small class="wallet"><span> <?= (!empty($search['tutors']['selectCurrency']))?$currency[$search['tutors']['selectCurrency']]:'<i class="fal fa-rupee-sign"></i>'; ?></span> <?php echo $charges; ?></small> 
-                              </div>
-                              <div class="card-footer courses-content d-flex justify-content-between align-items-center bg-white">
-                                <small class="location"><span><i class="fa fa-map-marker"></i></span> <?php 
-                                  $string = $location;  
-                                  if(ctype_alpha($string)) 
-                                    {
-                                        echo $string;                                        
-                                    }
-                                  else {
-                                      echo "India";
-                                    }
-                                  // echo $city_tutor; ?>
-                                </small>
-                                <small class="location">
-                                  <span>
-                                    <!-- <i class="fa fa-handshake"></i> -->
-                                  </span>
-                                  <?php echo ($search['tutors']['helpType'] == 1)?'Online Tutoring':'Academic Writing'; ?>
-                                </small>
-                              </div>
-                            </div>
-                          </a>
-                        </div>
-                        <?php } ?>
-                      </div>
-                    </div>
-                  </section>
-                  <?php } ?>
                 </div>
                 <?php } ?>
                 <?php 
@@ -1297,87 +1119,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-lg-3 col-md-4 sidebar-right theiaStickySidebar">
-              <?php 
-                $url = $_SERVER['REQUEST_URI']; 
-                $target_path = "/qna";
-                if ($url !== $target_path) {    
-                ?>
-              <div class="card tags-widget">
-                <div class="card-header">
-                  <h4 class="card-title">Ask a New Question</h4>
-                </div>
-                <div class="card-body">
-                  <?php   echo $this->form->create('User', array('action' => '/index','enctype'=>"multipart/form-data"));?>
-                  <div class="form-group">
-                    <label>Select Subject or Stream <span class="text-danger">*</span></label>
-                    <?php   echo $this->form->input('Subject.topics',array('options'=>$subjectAndStream1,
-                      'label' => false,'type' => 'select','class'=>'form-control select2','id'=>'enterSubject1','data-placeholder'=>"subject or stream",'required'=>true));?>
-                  </div>
-                  <div class="form-group">
-                    <label>Select Grade<span class="text-danger">*</span></label>
-                    <?php echo $this->Form->input('Subject.grade', array('options' => $grades,
-                      'empty' => 'Select Grade','label' => false,'type' => 'select','class'=>'form-control','required'=>true
-                      ));
-                      ?>
-                  </div>
-                  <div class="form-group">
-                    <label>Select Date<span class="text-danger">*</span></label>
-                    <?php   echo $this->form->date('Subject.date',array('id'=>'date', 'class'=>'form-control','title'=>'Due Date', 'value'=>'', 'date-format'=>'yyyy-mm-dd','required'=>true));?>                  
-                  </div>
-                  <div class="form-group">
-                    <label>Select Time<span class="text-danger">*</span></label>
-                    <select id="Hours" class="form-control" name="data[Subject][time]" required>
-                      <option value="" selected="selected">Time</option>
-                      <option value="0 am">0 am</option>
-                      <option value="1 am">1 am</option>
-                      <option value="2 am">2 am</option>
-                      <option value="3 am">3 am</option>
-                      <option value="4 am">4 am</option>
-                      <option value="5 am">5 am</option>
-                      <option value="6 am">6 am</option>
-                      <option value="7 am">7 am</option>
-                      <option value="8 am">8 am</option>
-                      <option value="9 am">9 am</option>
-                      <option value="10 am">10 am</option>
-                      <option value="11 am">11 am</option>
-                      <option value="12 pm">12 pm</option>
-                      <option value="1 pm">1 pm</option>
-                      <option value="2 pm">2 pm</option>
-                      <option value="3 pm">3 pm</option>
-                      <option value="4 pm">4 pm</option>
-                      <option value="5 pm">5 pm</option>
-                      <option value="6 pm">6 pm</option>
-                      <option value="7 pm">7 pm</option>
-                      <option value="8 pm">8 pm</option>
-                      <option value="9 pm">9 pm</option>
-                      <option value="10 pm">10 pm</option>
-                      <option value="11 pm">11 pm</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label>Attach File</label>
-                    <input type="file" name="data[Subject][file][]" value="" class="form-control" />
-                  </div>
-                  <div class="form-group">
-                    <label>Title<span class="text-danger">*</span></label>
-                    <?php   echo $this->form->text('Subject.title',array('class'=>'form-control','title'=>'Title', 'value'=>'','required'=>true));?>
-                  </div>
-                  <div class="form-group">
-                    <label>Details</label>
-                    <?php echo $this->form->textarea('Subject.details',array('class'=>'form-control','rows'=>'4','title'=>'Details','value'=>'','required'=>true));?>
-                  </div>
-                  <div class="submit-section">
-                    <?php   echo $this->form->button('Get Answer',array('class'=>'btn btn-primary submit-btn','id'=>'submit',
-                      'onclick'=>'return validateUplodForm();'));?>
-                  </div>
-                  <?php echo $this->form->end();?>
-                </div>
-              </div>
-              <?php 
-                } 
-                ?>
-            </div>
+            
           </div>
         </div>
       </div>
