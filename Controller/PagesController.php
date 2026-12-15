@@ -1,7 +1,7 @@
 <?php
 ob_start();
-require_once APP . 'Config/class.phpmailer.php';
-require_once APP . 'Config/config.php';
+require '../Config/class.phpmailer.php';
+require '../Config/config.php';
 
 /**
  * Static content controller.
@@ -53,6 +53,16 @@ class PagesController extends AppController {
  * @var array
  */
 	var $uses =array('Tutor','Thesis','User','Page','Subject','Tutorgrade','Tutorsubject','Coresubject','Course','Help','Stream','Department','Product');
+
+	public function beforeFilter() {
+		parent::beforeFilter();
+		// /pages/About-Us (old sitemap address) is not an action of this controller:
+		// send it permanently to the real address /About-Us instead of an error.
+		$action = isset($this->request->params['action']) ? (string)$this->request->params['action'] : '';
+		if (empty($this->request->params['prefix']) && $action !== '' && !method_exists($this, $action)) {
+			return $this->legacyPage($action);
+		}
+	}
 
 
 /**
@@ -127,6 +137,17 @@ function customQuery(){
 	}
 	
 	function pageDetails($id=NULL){
+		$slugLow = strtolower(trim((string)$id));
+		if ($slugLow === 'all-questions')     { return $this->allQuestionsPage(); }
+		if ($slugLow === 'sitemap-questions') { return $this->questionSitemap(); }
+
+		// Unknown address: answer with a real "page not found" (404) instead of an
+		// empty question page, so Google doesn't index thousands of blank pages.
+		$this->loadModel('Page');
+		$pageRow = $this->findPageBySlug($id);
+		if (empty($pageRow) && !in_array($slugLow, array('careers', 'sitemap'), true)) {
+			throw new NotFoundException('Page not found');
+		}
 	    //echo "123--> ";print_r($id);die;
 		$this->layout ='homenew';
 		$this->loadModel('Pagesubject');
@@ -165,7 +186,7 @@ function customQuery(){
 // 					$subjectNames[] = $record['Tutorsubject']['subject'];
 // 				}			
 		
-		    $pageData=$this->Page->find('first',array('conditions'=>array('status'=>1,'name'=>str_replace("-"," ",$id))));
+		    $pageData=$pageRow;
 			$question_name = $pageData['Page']['name'];
 
 			$questioncommentcount = $this->Page->find('first', [
@@ -204,7 +225,7 @@ function customQuery(){
 
 		}
             // end
-		$pageData=$this->Page->find('first',array('conditions'=>array('status'=>1,'name'=>str_replace("-"," ",$id))));
+		$pageData=$pageRow;
 			//	print_r($id);
 
 		$question_name = $pageData['Page']['name'];
@@ -218,22 +239,35 @@ function customQuery(){
     	
 		//department name for keyword
 		$department=$this->Question->find('all',array('conditions'=>array('question'=>$pageData['Page']['meta_title'])));
-		$dep_id = $department[0]['Question']['dep_id'];
-		$department_name=$this->Department->find('list',array('conditions'=>array('id'=>$dep_id)));
-		$this->set('keywords_for_layout',$department_name);
+		$dep_id = isset($department[0]['Question']['dep_id']) ? $department[0]['Question']['dep_id'] : 0;
+		$department_name = $dep_id ? array_values($this->Department->find('list',array('conditions'=>array('id'=>$dep_id)))) : array();
 		//end 
 
        $ids=$pageData['Page']['id'];
 		$this->set('title_for_layout',$pageData['Page']['meta_title']);
 		$keywords=$this->Pagekeyword->find('all',array('conditions'=>array('page_id'=>$ids)));
-		$keywords_for_layout = $keywords[0]['Pagekeyword']['keywords'];
-		$this->set('keywords_for_layout',$keywords_for_layout);
+		$kwList = array();
+		foreach ($keywords as $kwRow) { if (!empty($kwRow['Pagekeyword']['keywords'])) { $kwList[] = $kwRow['Pagekeyword']['keywords']; } }
+		foreach ($department_name as $dn) { if (!in_array($dn, $kwList)) { $kwList[] = $dn; } }
+		$this->set('keywords_for_layout', implode(', ', $kwList));
+
 
 	
 	//	$this->set('keywords_for_layout',$pageData['Page']['meta_title']);
-		$this->set('meta_description',$pageData['Page']['description']);
+		// Plain text: the layout escapes it once (meta, og:description), so stored entities must be decoded first.
+		$this->set('meta_description', trim(html_entity_decode(strip_tags((string)$pageData['Page']['description']), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
 		$this->set('pageCategory',$pageData['Page']['category']);
 		$this->set('pageName',$pageData['Page']['name']);
+
+		// About Us / Privacy Policy use their own layout and view
+		$staticSlug = strtolower(str_replace(' ','-',trim($id)));
+		// Only when the view file is on the server (it was missing, which crashed these two pages)
+		if (in_array($staticSlug, array('about-us','privacy-policy')) && !empty($pageData['Page'])
+			&& is_file(APP . 'View' . DS . 'Pages' . DS . 'static_page.ctp')) {
+			$this->layout = 'static';
+			$this->set('pageData',$pageData);
+			return $this->render('static_page');
+		}
 	
 		$subjects = $this->Coresubject->find('list');
 		$streams  = $this->Stream->find("list");
@@ -298,86 +332,164 @@ function customQuery(){
 	$this->set('ques_add', $ques_add);
 	}
 		$msg	='';
+			if ($id == 'Careers' || (!empty($this->data) && isset($this->data['Tutor']))) {
+				$countryList = $this->Country->find('list', array('fields' => array('country_id', 'country_name'), 'order' => array('country_name' => 'ASC')));
+				$this->set('countryList', $countryList);
+			}
 		
-			if(!empty($this->data)){
-				$uploads_dir 		  = 'resume';
-				$uploads_tutorImage   = 'img/images/tutorImage';
-				$filename	          = ''; $resumeName	='';
-				$startTimeHour        = $this->data['Tutor']['startTimeHour'];
-				$startTimeMin         = $this->data['Tutor']['startTimeMin'];
-				$endTimeHour          = $this->data['Tutor']['endTimeHour'];
-				$endTimeMin           = $this->data['Tutor']['endTimeMin'];
-				$startTimeHour        = ($startTimeHour > 9 ) ?$startTimeHour:"0".$startTimeHour;  
-				$startTimeMin         = ($startTimeMin  > 9 ) ?$startTimeMin :"0".$startTimeMin; 
-				$endTimeHour          = ($endTimeHour   > 9 ) ?$endTimeHour  :"0".$endTimeHour ; 
-				$endTimeMin           = ($endTimeMin    > 9 ) ?$endTimeMin   :"0".$endTimeMin  ;
-				$imageName 			  = "";
-				
-				
-				if ($this->data['Tutor']['file']['error'] == 0 && !empty($this->data['Tutor']['file'])) {
-					$tmp_name        =  $this->data['Tutor']['file']["tmp_name"];
-					$filename 	     =	$this->data['Tutor']['file']["name"];
-					$names	         =	explode(".",$filename);
-					$resumeName	     =	$names[0]."_".time().".".$names[1];							
-					move_uploaded_file($tmp_name, "$uploads_dir/$resumeName");
-				}
-				
-				if ($this->data['Tutor']['tutorImage']['error'] == 0 && !empty($this->data['Tutor']['tutorImage'])) {
-					$tmp_name        =  $this->data['Tutor']['tutorImage']["tmp_name"];
-					$filename 	     =	$this->data['Tutor']['tutorImage']["name"];
-					$names	         =	explode(".",$filename);
-					$imageName	     =	$names[0]."_".time().".".$names[1]; 
-					if(in_array($names[1],array("png","jpg","jpeg"))){
-						$res = move_uploaded_file($tmp_name, "$uploads_tutorImage/$imageName");
-					} else{
-						$this->Session->setFlash("Please Upload Image Only in png or jpg format");
+			if (!empty($this->data) && isset($this->data['Tutor'])) {
+					// ---- Careers application: validate, save, email support ----
+					$in        = $this->data['Tutor'];
+					$errors    = array();
+					$submitted = false;
+					$strip     = function($t){ return trim(preg_replace('/\s+/', ' ', strip_tags((string)$t))); };
+					$get       = function($k) use ($in){ return isset($in[$k]) && !is_array($in[$k]) ? $in[$k] : ''; };
+
+					// spam traps: hidden "website" field must stay empty, and a human takes more than 3 seconds
+					$ts     = isset($this->data['ts']) ? (int)$this->data['ts'] : 0;
+					$isSpam = (!empty($this->data['website']) || $ts <= 0 || (time() - $ts) < 3);
+
+					if ($isSpam) {
+						$submitted = true; // look successful to bots, save nothing
+					} else {
+						$name = $strip($get('name'));
+						if (strlen($name) < 2 || strlen($name) > 100) { $errors['name'] = 'Please enter your full name.'; }
+
+						$emailAddr = trim($get('email'));
+						if (strlen($emailAddr) > 150 || !filter_var($emailAddr, FILTER_VALIDATE_EMAIL)) { $errors['email'] = 'Please enter a valid email address.'; }
+
+						$ccode = preg_replace('/\D/', '', isset($this->data['ccode']) ? $this->data['ccode'] : '');
+						$phoneDigits = preg_replace('/\D/', '', $get('phone'));
+						if ($ccode === '' || strlen($ccode) > 4 || strlen($phoneDigits) < 6 || strlen($phoneDigits) > 14) { $errors['phone'] = 'Please enter a valid phone number.'; }
+
+						$country = trim($get('country'));
+						if ($country === '' || strlen($country) > 80 || (!empty($countryList) && !isset($countryList[$country]))) { $errors['country'] = 'Please select your country.'; }
+
+						$tz = trim($get('timezone'));
+						if (class_exists('DateTimeZone') ? !in_array($tz, DateTimeZone::listIdentifiers()) : $tz === '') { $errors['timezone'] = 'Please select your time zone.'; }
+
+						$qualLabels = array('1'=>'Under Graduate','2'=>'Graduate','3'=>'Post Graduate','4'=>'Doctorate');
+						$qualification = trim($get('qualification'));
+						if (!isset($qualLabels[$qualification])) { $errors['qualification'] = 'Please select your qualification.'; }
+
+						$degree = trim($get('degree'));
+						if (!ctype_digit($degree) || (int)$degree < 1 || (int)$degree > 60) { $errors['degree'] = 'Please select your degree.'; }
+
+						$helpType = isset($this->data['type']) ? trim($this->data['type']) : '';
+						if ($helpType !== '1' && $helpType !== '2') { $errors['type'] = 'Please select the type of help.'; }
+
+						$subject = $strip($get('subject'));
+						if (strlen($subject) < 2 || strlen($subject) > 200) { $errors['subject'] = 'Please enter your main subject.'; }
+						$specialization = $strip($get('specialization'));
+						if (strlen($specialization) > 200) { $specialization = substr($specialization, 0, 200); }
+
+						$gradeIds = array();
+						if (!empty($in['grade']) && is_array($in['grade'])) {
+							foreach ($in['grade'] as $g) { if (ctype_digit((string)$g) && (string)$g !== '') { $gradeIds[] = (int)$g; } }
+						}
+						$gradeIds = array_values(array_unique($gradeIds));
+						if (!$gradeIds || count($gradeIds) > 60) { $errors['grade'] = 'Please choose at least one grade.'; }
+
+						$charges = trim($get('charges'));
+						if (!is_numeric($charges) || $charges <= 0 || $charges > 10000) { $errors['charges'] = 'Please enter your hourly charges.'; }
+
+						$description = $strip($get('description'));
+						if (strlen($description) < 10 || strlen($description) > 2000) { $errors['description'] = 'Please tell us about yourself (10 to 2000 characters).'; }
+
+						$sh = (int)$get('startTimeHour'); $sm = (int)$get('startTimeMin');
+						$eh = (int)$get('endTimeHour');   $em = (int)$get('endTimeMin');
+						if ($sh < 0 || $sh > 23 || $eh < 0 || $eh > 23 || $sm < 0 || $sm > 59 || $em < 0 || $em > 59 || ($eh * 60 + $em) <= ($sh * 60 + $sm)) {
+							$errors['time'] = 'The end time must be after the start time.';
+						}
+
+						if ($get('agree') !== '1') { $errors['agree'] = 'Please accept the terms to continue.'; }
+
+						$resumeFile = isset($in['file']) ? $in['file'] : null;
+						$imageFile  = isset($in['tutorImage']) ? $in['tutorImage'] : null;
+						$rc = $this->careerCheckUpload($resumeFile, array('pdf','doc','docx'), 5 * 1024 * 1024, 'doc');
+						if ($rc === 'none') { $errors['file'] = 'Please upload your resume.'; } elseif ($rc !== '') { $errors['file'] = $rc; }
+						$ic = $this->careerCheckUpload($imageFile, array('jpg','jpeg','png'), 3 * 1024 * 1024, 'image');
+						if ($ic !== 'none' && $ic !== '') { $errors['tutorImage'] = $ic; }
+
+						if (!$errors) {
+							$resumeName = $this->careerSaveUpload($resumeFile, WWW_ROOT . 'resume');
+							$imageName  = ($ic === '') ? $this->careerSaveUpload($imageFile, WWW_ROOT . 'img' . DS . 'images' . DS . 'tutorImage') : '';
+							if ($resumeName === '') { $errors['file'] = 'We could not save your resume. Please try again.'; }
+						}
+
+						if (!$errors) {
+							$data = array();
+							$data['Tutor']['email']          = $emailAddr;
+							$data['Tutor']['grade']          = implode(',', $gradeIds);
+							$data['Tutor']['name']           = $name;
+							$data['Tutor']['subject']        = $subject;
+							$data['Tutor']['specialization'] = $specialization; // ignored automatically if the column does not exist
+							$data['Tutor']['agree']          = '1';
+							$data['Tutor']['phone']          = '+' . $ccode . ' ' . $phoneDigits;
+							$data['Tutor']['country']        = $country;
+							$data['Tutor']['timezone']       = $tz;
+							$data['Tutor']['qualification']  = $qualification;
+							$data['Tutor']['degree']         = $degree;
+							$data['Tutor']['type1']          = $helpType;
+							$data['Tutor']['status']         = 0;
+							$data['Tutor']['user_id']        = $this->Session->read('user_id');
+							$data['Tutor']['charges']        = $charges;
+							$data['Tutor']['description']    = $description;
+							$data['Tutor']['startTime']      = sprintf('%02d:%02d', $sh, $sm);
+							$data['Tutor']['endTime']        = sprintf('%02d:%02d', $eh, $em);
+							$data['Tutor']['tutorImage']     = $imageName;
+							$data['Tutor']['file']           = $resumeName;
+
+							$this->Tutor->create();
+							if ($this->Tutor->save($data)) {
+								$newId = $this->Tutor->id;
+								$this->saveTutorGrades(array('Tutor' => array('id' => $newId)), array('grade' => $gradeIds, 'subject' => $subject));
+								$submitted = true;
+								$msg = 'Thank you for your submission. Our academic team will get back to you with further details.';
+
+								// email support (header-injection safe: all values are single-line and stripped)
+								$one = function($t){ return trim(preg_replace('/[\r\n]+/', ' ', strip_tags((string)$t))); };
+								$countryName = (!empty($countryList) && isset($countryList[$country])) ? $countryList[$country] : $country;
+								$body  = "A new tutor has applied on Homework Guru.\n\n";
+								$body .= "Name: " . $one($name) . "\n";
+								$body .= "Email: " . $one($emailAddr) . "\n";
+								$body .= "Phone: +" . $ccode . ' ' . $phoneDigits . "\n";
+								$body .= "Country: " . $one($countryName) . "\n";
+								$body .= "Time zone: " . $one($tz) . "\n";
+								$body .= "Qualification: " . $qualLabels[$qualification] . "\n";
+								$body .= "Subject: " . $one($subject) . ($specialization !== '' ? ' (' . $one($specialization) . ')' : '') . "\n";
+								$body .= "Help type: " . ($helpType === '1' ? 'Online tutoring' : 'Email based assignment help') . "\n";
+								$body .= "Charges per hour: $" . $charges . "\n";
+								$body .= "Available: " . $data['Tutor']['startTime'] . " to " . $data['Tutor']['endTime'] . "\n\n";
+								$body .= "About:\n" . $description . "\n\n";
+								$body .= "Resume: https://homeworkguru.com/resume/" . $resumeName . "\n";
+								$headers  = "From: Homework Guru <support@homeworkguru.com>\r\n";
+								$headers .= "Reply-To: " . $one($emailAddr) . "\r\n";
+								$headers .= "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n";
+								@mail('support@homeworkguru.com', 'New tutor application: ' . $one($name), $body, $headers);
+
+								// confirmation email to the applicant (skipped quietly if app/Config/ApplicationEmail.php is missing)
+								$mf = APP . 'Config' . DS . 'ApplicationEmail.php';
+								if (file_exists($mf)) { require_once $mf; }
+								if (function_exists('hg_application_email')) {
+									$ack = hg_application_email(array('name' => $name, 'email' => $emailAddr));
+									if ($ack) { @mail($ack['to'], $ack['subject'], $ack['body'], $ack['headers']); }
+								}
+							} else {
+								@unlink(WWW_ROOT . 'resume' . DS . $resumeName);
+								if ($imageName !== '') { @unlink(WWW_ROOT . 'img' . DS . 'images' . DS . 'tutorImage' . DS . $imageName); }
+								$errors['file'] = 'Something went wrong while saving your application. Please try again.';
+							}
+						}
 					}
+					$this->set('errors', $errors);
+					$this->set('old', $this->data);
+					$this->set('submitted', $submitted);
 				}
-
-
-
-				$data['Tutor']['email']				=	$this->data['Tutor']['email'];
-				$data['Tutor']['grade']				=	implode(",",$this->data['Tutor']['grade']);
-				$data['Tutor']['name']				=	$this->data['Tutor']['name'];
-				$data['Tutor']['subject']			=	$this->data['Tutor']['subject'];
-				$data['Tutor']['agree']				=	$this->data['Tutor']['agree'];
-				$data['Tutor']['phone']				=	$this->data['Tutor']['phone'];
-				$data['Tutor']['country']			=	$this->data['Tutor']['country'];
-				$data['Tutor']['timezone']			=   $this->data['Tutor']['timezone'];
-				$data['Tutor']['qualification']		=	$this->data['Tutor']['qualification'];
-				$data['Tutor']['degree']		=	$this->data['Tutor']['degree'];
-				
-				$data['Tutor']['type1']				=	$this->data['type'];				
-				$data['Tutor']['status']			=	0;
-				$data['Tutor']['user_id']			=	$this->Session->read('user_id');
-				$data['Tutor']['charges']			=	$this->data['Tutor']['charges'];
-				$data['Tutor']['description']		=	$this->data['Tutor']['description'];
-				$data['Tutor']['tutorImage']		=	$this->data['Tutor']['tutorImage'];
-				$data['Tutor']['startTime']			=	$startTimeHour .':'. $startTimeMin;
-				$data['Tutor']['endTime']			=	$endTimeHour   .':'. $endTimeMin;
-				$data['Tutor']['tutorImage']		=	$imageName;
-				$data['Tutor']['file']				=	$resumeName;
-
-				$email      = new CakeEmail();
-				$name		=	$this->Session->read('username');
-				$userEmail	=	$this->Session->read('email');
-				$email->from(array($data['Tutor']['email']=> $data['Tutor']['name']));
-				$email->to('support@homeworkguru.com');
-				$email->subject('New Resume Upload');
-				$tutorId = $this->Tutor->save($data);
-				if($tutorId > 0){
-					$this->saveTutorGrades($tutorId,$this->data['Tutor']);
-				}
-				
-				#$this->Session->setFlash(__('Thanks for submit your resume.'));
-				$msg	=	'Thank for your submission.Our academic team will get back to you with further details.';
-                echo    "<script>alert('Thank you for your job application.We will get back to you shortly');</script>";
-                $this->render('career');
-				
-		}
-		$this->set('msg',$msg);
+						$this->set('msg',$msg);
 		$this->set('pageId',$id);
 		$subjects =  $this->Coresubject->find('list');
+		$this->set('subjectOptions', array_values($subjects));
 		$subjects = array_map(function($subjects){
 			return '"'.$subjects.'"';
 		}, $subjects);
@@ -389,11 +501,12 @@ function customQuery(){
 			$this->render('career');
 		}elseif($id =="sitemap"){
 			
+			// find('all') returns a LIST of pages, so the SEO tags must be fixed text, not $pageData['Page'][...]
 			$pageData	=	 $this->Page->find('all',array('conditions'=>array('status'=>1)));
 			
-			$this->set('title_for_layout',$pageData['Page']['meta_title']);
-			$this->set('keywords_for_layout',$pageData['Page']['meta_title']);
-			$this->set('meta_description',$pageData['Page']['description']);
+			$this->set('title_for_layout','Sitemap | Homework Guru');
+			$this->set('keywords_for_layout','sitemap, homework help, online tutors, exam preparation');
+			$this->set('meta_description','Browse all Homework Guru questions, subjects and services in one place.');
 			$this->set('pageData',$pageData);	
 			$this->render('sitemap');
 		}else{
@@ -414,6 +527,179 @@ function customQuery(){
 			$this->set("searchs",$searchs);
         }
 		}
+	}
+	/**
+	 * Find a published page from its address, e.g. /Define-consumers-surplus-using-mathematics.
+	 * First the old rule (dashes become spaces). If that misses, also ignore "?" and "-"
+	 * in the stored name, because sitemap links leave out "?" and names like
+	 * "Copyright 2010-14" contain dashes of their own.
+	 */
+	private function findPageBySlug($slug){
+		$slug = trim((string)$slug);
+		if ($slug === '') { return array(); }
+		$name = str_replace('-', ' ', $slug);
+		$row = $this->Page->find('first', array('conditions' => array('Page.status' => 1, 'Page.name' => $name)));
+		if (!empty($row)) { return $row; }
+		$norm = trim(preg_replace('/\s+/', ' ', str_replace('?', '', $name)));
+		if ($norm === '') { return array(); }
+		$hit = $this->Page->getDataSource()->fetchAll(
+			"SELECT id FROM pages WHERE status = 1 AND TRIM(REPLACE(REPLACE(REPLACE(name, '?', ''), '-', ' '), '  ', ' ')) = ? LIMIT 1",
+			array($norm)
+		);
+		if (empty($hit)) { return array(); }
+		$id = isset($hit[0]['pages']['id']) ? $hit[0]['pages']['id'] : reset($hit[0][key($hit[0])]);
+		return $this->Page->find('first', array('conditions' => array('Page.id' => (int)$id, 'Page.status' => 1)));
+	}
+
+	/**
+	 * Old addresses like /pages/About-Us, /pages/About+Us or /pages/AS%20A%20Levels
+	 * (from the old sitemap) now move permanently (301) to /About-Us, /AS-A-Levels.
+	 * Called from beforeFilter() when /pages/<something> is not a real action.
+	 */
+	private function legacyPage($term = null){
+		$slug = trim(preg_replace('/-+/', '-', str_replace(array(' ', '+'), '-', (string)$term)), '-');
+		if ($slug === '') { return $this->redirect('/', 301); }
+		return $this->redirect('/' . str_replace(array('%2C', '%2F'), array(',', '/'), rawurlencode($slug)), 301);
+	}
+
+	private function nonQuestionPageNames(){
+		// published pages that are NOT questions; kept out of the question list and the question sitemap
+		return array('About Us','Privacy Policy','Terms Of Service','Contact us','Make Payment','Partnerships','Careers','sitemap','All Questions');
+	}
+
+	private function allQuestionsPage(){
+		$this->loadModel('Page');
+		$this->loadModel('Stream');
+		$perPage = 50;
+		$base    = 'https://homeworkguru.com/all-questions';
+		$query   = is_array($this->request->query) ? $this->request->query : array();
+		$str     = function($k) use ($query){ return (isset($query[$k]) && is_string($query[$k])) ? $query[$k] : ''; };
+
+		$q = trim(preg_replace('/\s+/', ' ', strip_tags($str('q'))));
+		if (strlen($q) > 80) { $q = substr($q, 0, 80); }
+		$cat = (int)$str('category');            if ($cat < 1 || $cat > 6) { $cat = 0; }
+		$streamSel = ctype_digit($str('stream')) ? (int)$str('stream') : 0;
+		$letter = strtoupper(substr(trim($str('letter')), 0, 1));
+		if (!preg_match('/^[A-Z#]$/', $letter)) { $letter = ''; }
+		$pageNo = max(1, (int)$str('page'));
+
+		$cond = array('Page.status' => 1, 'NOT' => array('Page.name' => $this->nonQuestionPageNames()));
+		$catCond = $cond;                         // category counts ignore the other filters
+		if ($q !== '')       { $like = str_replace(array('\\', '%', '_'), array('\\\\', '\%', '\_'), $q); $cond[] = array('Page.name LIKE' => '%' . $like . '%'); }
+		if ($cat)            { $cond['Page.category'] = $cat; }
+		if ($streamSel)      { $cond['Page.stream'] = $streamSel; }
+		if ($letter === '#') { $cond[] = "Page.name NOT REGEXP '^[A-Za-z]'"; }
+		elseif ($letter !== '') { $cond[] = array('Page.name LIKE' => $letter . '%'); }
+
+		$total  = (int)$this->Page->find('count', array('conditions' => $cond, 'recursive' => -1));
+		$pages  = max(1, (int)ceil($total / $perPage));
+		$pageNo = min($pageNo, $pages);
+		$rows   = $this->Page->find('all', array(
+			'fields' => array('Page.id', 'Page.name', 'Page.category', 'Page.stream', 'Page.comment_count', 'Page.description'),
+			'conditions' => $cond, 'order' => array('Page.name' => 'ASC'),
+			'limit' => $perPage, 'page' => $pageNo, 'recursive' => -1));
+
+		$cats = array(1=>'Thesis Help', 2=>'Homework Help', 3=>'Online Tutoring', 4=>'Exam Preparations', 5=>'Admission Help', 6=>'Research Paper Help');
+		$catCounts = array();
+		$cc = $this->Page->find('all', array('fields' => array('Page.category', 'COUNT(*) AS cnt'), 'conditions' => $catCond, 'group' => array('Page.category'), 'recursive' => -1));
+		foreach ($cc as $r) { if (isset($r['Page']['category']) && isset($cats[(int)$r['Page']['category']])) { $catCounts[(int)$r['Page']['category']] = (int)$r[0]['cnt']; } }
+		$streams = $this->Stream->find('list');
+
+		// SEO: index the main list, one category, one letter and their pages; keep searches and filter mixes out of Google
+		$active  = ($cat ? 1 : 0) + ($letter !== '' ? 1 : 0) + ($streamSel ? 1 : 0);
+		$noindex = ($q !== '' || $streamSel || $active > 1 || $total === 0);
+		$params  = array();
+		if ($cat)            { $params['category'] = $cat; }
+		if ($letter !== '')  { $params['letter'] = $letter; }
+		if ($pageNo > 1)     { $params['page'] = $pageNo; }
+		$selfUrl = $base . ($params ? '?' . http_build_query($params) : '');
+
+		$label = 'All questions and answers';
+		if ($cat && isset($cats[$cat])) { $label = $cats[$cat] . ' questions and answers'; }
+		elseif ($letter !== '')         { $label = ($letter === '#' ? 'Questions starting with a number or symbol' : 'Questions starting with ' . $letter); }
+		$title = $label . ($pageNo > 1 ? ' (Page ' . $pageNo . ')' : '') . ' | Homework Guru';
+		$allTotal = array_sum($catCounts);
+		$desc = 'Browse ' . ($allTotal ? number_format($allTotal) . ' ' : '') . 'questions with clear, step-by-step answers from verified Homework Guru experts. Search by topic, subject or stream, or browse A to Z.';
+
+		$this->layout = 'static';
+		$this->set('title_for_layout', $title);
+		$this->set('meta_description', $desc);
+		$this->set('keywords_for_layout', 'homework help, questions and answers, expert answers, online tutoring, exam preparation');
+		$this->set('pageName', 'all-questions');
+		$this->set('canonical_override', $noindex ? $base : $selfUrl);
+		$this->set('robots_override', $noindex ? 'noindex,follow' : 'index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1');
+		$this->set(compact('rows', 'total', 'pages', 'perPage', 'cats', 'catCounts', 'streams'));
+		$this->set('aqRows', $rows);   $this->set('aqTotal', $total);     $this->set('aqPage', $pageNo);
+		$this->set('aqPages', $pages); $this->set('aqPerPage', $perPage); $this->set('aqQ', $q);
+		$this->set('aqCat', $cat);     $this->set('aqStream', $streamSel); $this->set('aqLetter', $letter);
+		$this->set('aqCats', $cats);   $this->set('aqCatCounts', $catCounts); $this->set('aqStreams', $streams);
+		return $this->render('all_questions');
+	}
+
+	private function questionSitemap(){
+		// /sitemap-questions            -> sitemap index (one entry per 10,000 questions)
+		// /sitemap-questions?part=N     -> the questions in part N
+		$this->autoRender = false;
+		$this->loadModel('Page');
+		$site = 'https://homeworkguru.com';
+		$per  = 10000;
+		$part = (isset($this->request->query['part']) && is_string($this->request->query['part'])) ? (int)$this->request->query['part'] : 0;
+		$cond = array('Page.status' => 1, 'NOT' => array('Page.name' => $this->nonQuestionPageNames()));
+		$esc  = function($t){ return htmlspecialchars($t, ENT_QUOTES, 'UTF-8'); };
+		$xml  = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+		if ($part < 1) {
+			$total = (int)$this->Page->find('count', array('conditions' => $cond, 'recursive' => -1));
+			$parts = max(1, (int)ceil($total / $per));
+			$xml .= '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+			for ($i = 1; $i <= $parts; $i++) { $xml .= '  <sitemap><loc>' . $esc($site . '/sitemap-questions?part=' . $i) . '</loc><lastmod>' . date('c') . '</lastmod></sitemap>' . "\n"; }
+			$xml .= '</sitemapindex>';
+		} else {
+			$rows = $this->Page->find('all', array('fields' => array('Page.name', 'Page.modified'), 'conditions' => $cond, 'order' => array('Page.id' => 'ASC'), 'limit' => $per, 'page' => $part, 'recursive' => -1));
+			$xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+			if ($part === 1) {
+				$xml .= '  <url><loc>' . $site . '/</loc></url>' . "\n";
+				$xml .= '  <url><loc>' . $site . '/all-questions</loc><lastmod>' . date('c') . '</lastmod></url>' . "\n";
+			}
+			foreach ($rows as $r) {
+				if (empty($r['Page']['name'])) { continue; }
+				$loc = $site . '/' . rawurlencode(str_replace(' ', '-', str_replace('?', '', $r['Page']['name'])));
+				$ts  = !empty($r['Page']['modified']) ? strtotime($r['Page']['modified']) : false;
+				$xml .= '  <url><loc>' . $esc($loc) . '</loc>' . ($ts ? '<lastmod>' . date('c', $ts) . '</lastmod>' : '') . '</url>' . "\n";
+			}
+			$xml .= '</urlset>';
+		}
+		$this->response->type('xml');
+		$this->response->body($xml);
+		return $this->response;
+	}
+
+	private function careerCheckUpload($f, $exts, $max, $kind){
+		// returns '' when OK, 'none' when no file was chosen, otherwise an error message
+		if (empty($f) || !is_array($f) || !isset($f['error']) || $f['error'] == UPLOAD_ERR_NO_FILE) { return 'none'; }
+		if ($f['error'] != UPLOAD_ERR_OK) { return 'The file could not be uploaded. Try a smaller file.'; }
+		if (!is_uploaded_file($f['tmp_name'])) { return 'Upload failed. Please try again.'; }
+		if ($f['size'] > $max) { return 'The file is too large.'; }
+		$ext = strtolower(pathinfo($f['name'], PATHINFO_EXTENSION));
+		if (!in_array($ext, $exts)) { return 'This file type is not allowed.'; }
+		if ($kind === 'image') {
+			$info = @getimagesize($f['tmp_name']);
+			if (!$info || !in_array($info[2], array(IMAGETYPE_JPEG, IMAGETYPE_PNG))) { return 'This is not a valid JPG or PNG image.'; }
+			return '';
+		}
+		$fh = @fopen($f['tmp_name'], 'rb'); $head = $fh ? fread($fh, 8) : ''; if ($fh) { fclose($fh); }
+		$isPdf = (substr($head, 0, 4) === '%PDF');
+		$isZip = (substr($head, 0, 2) === 'PK');
+		$isOle = (substr($head, 0, 4) === "\xD0\xCF\x11\xE0");
+		if (($ext === 'pdf' && !$isPdf) || ($ext === 'docx' && !$isZip) || ($ext === 'doc' && !$isOle)) { return 'This file does not look like a real ' . strtoupper($ext) . ' document.'; }
+		return '';
+	}
+	private function careerSaveUpload($f, $dir){
+		$ext  = strtolower(pathinfo($f['name'], PATHINFO_EXTENSION));
+		$base = substr(preg_replace('/[^A-Za-z0-9]/', '', pathinfo($f['name'], PATHINFO_FILENAME)), 0, 30);
+		if ($base === '') { $base = 'file'; }
+		$final = $base . '_' . time() . '_' . mt_rand(1000, 9999) . '.' . $ext;
+		if (!is_dir($dir)) { @mkdir($dir, 0755, true); }
+		return move_uploaded_file($f['tmp_name'], rtrim($dir, '/\\') . DIRECTORY_SEPARATOR . $final) ? $final : '';
 	}
 	private function saveTutorGrades($tutorsId,$tutorData){
 		$grades   = $tutorData['grade'];
@@ -2208,6 +2494,296 @@ $data.="</div>";
 				//echo $this->request->params["term"]."ssss";exit;
 	}
 
+    public function admin_registeredStudents() {
 
+		$this->layout = "adminDefault";
+
+		$this->loadModel('Country'); 
+		$this->loadModel('CityProvince'); 
+		$this->loadModel('Grade');
+		$this->loadModel('City');
+		$this->loadModel('Institute');
+		
+		$this->loadModel('Subject');
+		$this->loadModel('Thesis');
+		$this->loadModel('Department');
+
+		// Total registered students
+		$registeredStudentCount = $this->User->find('count', array(
+			'conditions' => array(
+				'User.registered IS NOT NULL',
+				'User.registered !=' => ''
+			),
+			'recursive' => -1
+		));
+
+		$this->paginate = array(
+			'fields' => array(
+				'User.id',
+				'User.fname',
+				'User.lname',
+				'User.email',
+				'User.country',
+				'User.state',
+				'User.city',
+				'User.phone',
+				'User.lead_source',
+				'User.student_type',
+				'User.grade_id',
+				'User.school_name',
+				'User.college_id',
+				'User.level_id',
+				'User.registered'
+			),
+			'conditions' => array(
+				'User.registered IS NOT NULL',
+				'User.registered !=' => ''
+			),
+			'order' => array(
+				'User.id' => 'DESC'
+			),
+			'limit' => 20,
+			'recursive' => -1
+		);
+
+		$pageData = $this->paginate('User');
+		
+		// START:Fetch department data:
+		$studentIds = array();
+		foreach ($pageData as $row) {
+			$studentIds[] = $row['User']['id'];
+		}
+
+		$topicByUser = array();
+		$departmentIds = array();
+
+		if (!empty($studentIds)) {
+			// Fetch data from Theses table
+			$thesisData = $this->Thesis->find('all', array(
+				'conditions' => array(
+					'Thesis.user_id' => $studentIds
+				),
+				'fields' => array(
+					'Thesis.user_id',
+					'Thesis.topics',
+					'Thesis.id'
+				),
+				'order' => array(
+					'Thesis.id' => 'DESC'
+				),
+				'recursive' => -1
+			));
+
+			foreach ($thesisData as $thesis) {
+				$userId = $thesis['Thesis']['user_id'];
+
+				if (!isset($topicByUser[$userId])) {
+					$topicByUser[$userId] = $thesis['Thesis']['topics'];
+				}
+			}
+
+			// Fetch data from Subjects table
+			$subjectData = $this->Subject->find('all', array(
+				'conditions' => array(
+					'Subject.user_id' => $studentIds
+				),
+				'fields' => array(
+					'Subject.user_id',
+					'Subject.topics',
+					'Subject.id'
+				),
+				'order' => array(
+					'Subject.id' => 'DESC'
+				),
+				'recursive' => -1
+			));
+
+			foreach ($subjectData as $subject) {
+				$userId = $subject['Subject']['user_id'];
+
+				if (!isset($topicByUser[$userId])) {
+					$topicByUser[$userId] = $subject['Subject']['topics'];
+				}
+			}
+		}
+		$this->set('topicByUser', $topicByUser);
+
+		// END:Fetch department data
+
+		/*
+		* COUNTRY
+		* countries.country_id => countries.country_name
+		*/
+		$country_array = $this->Country->find('list', array(
+			'fields' => array(
+				'Country.country_id',
+				'Country.country_name'
+			),
+			'recursive' => -1
+		));
+
+		// State / City
+		// Based on your profile page:
+		// users.state -> cities.id -> cities.city
+		$state_array = $this->City->find('list', array(
+			'fields' => array(
+				'City.id',
+				'City.city'
+			),
+			'recursive' => -1
+		));
+
+		/*
+		* CITY
+		* cities.id => cities.city
+		*
+		* Your signup() code uses CityProvince model
+		* and CityProvince.id / CityProvince.province.
+		*
+		* But your other query uses:
+		* cities.city
+		*
+		* So if CityProvince model points to cities table,
+		* use the fields below.
+		*/
+
+		$city_array = $this->CityProvince->find('list', array(
+			'fields' => array(
+				'CityProvince.id',
+				'CityProvince.province'
+			),
+			'recursive' => -1
+		));
+
+
+		/*
+		* GRADE
+		*
+		* grade_id <= 12  = School Grade
+		* level_id >= 13  = College Level
+		*
+		* Both use grades.name
+		*/
+		$grade_array = $this->Grade->find('list', array(
+			'conditions' => array(
+				'Grade.id <=' => 12
+			),
+			'fields' => array(
+				'Grade.id',
+				'Grade.name'
+			),
+			'order' => array(
+				'Grade.id' => 'ASC'
+			),
+			'recursive' => -1
+		));
+
+		$level_array = $this->Grade->find('list', array(
+			'conditions' => array(
+				'Grade.id >=' => 13
+			),
+			'fields' => array(
+				'Grade.id',
+				'Grade.name'
+			),
+			'order' => array(
+				'Grade.id' => 'ASC'
+			),
+			'recursive' => -1
+		));
+
+        // Institute array:
+		$degree_array = $this->Institute->find('list', array(
+			'fields' => array(
+				'Institute.id',
+				'Institute.institute'
+			),
+			'recursive' => -1
+		));
+
+		$this->set(compact(
+			'pageData',
+			'registeredStudentCount',
+			'country_array',
+			'state_array',
+			'city_array',
+			'grade_array',
+			'level_array',
+			'degree_array'
+		));
+	}
+	
+	function admin_addTutorTypes(){
+		Configure::write('debug',0);
+		$this->layout ='adminDefault';
+		$this->loadModel('TutorType');
+
+        $tutorTypes =  $this->TutorType->find(
+                    "all",
+                    array(
+                      "order"=>"id desc",
+                      "conditions"=>array("is_deleted"=>0)
+                    )
+              );
+
+		$this->set(compact('tutorTypes'));
+		
+		if($this->data){
+			$data['TutorType']['type_name'] = $this->data['Page']['type_name'];
+			$this->TutorType->save($data);
+			$this->redirect('/admin/pages/addTutorTypes');
+		}
+	}
+    public function admin_unmappedTutorTypes($serviceId){
+		Configure::write('debug',0);
+		$this->loadModel('TutorType');
+		$this->loadModel('Pageservice');
+		$find = $this->TutorType->find("all",array("conditions"=>array("id"=>$serviceId)));
+		$servData=$find[0]['TutorType']['type_name'];
+		$this->TutorType->delete($serviceId);
+		$this->Pageservice->deleteAll(array('services' => $servData));
+
+		echo 1 ;
+		exit;
+	}
+
+	function admin_addInstituteTypes(){
+		Configure::write('debug',0);
+		$this->layout ='adminDefault';
+		$this->loadModel('InstituteType');
+
+        $instituteTypes =  $this->InstituteType->find(
+                    "all",
+                    array(
+                      "order"=>"id desc",
+                      "conditions"=>array("is_deleted"=>0)
+                    )
+              );
+
+		$this->set(compact('instituteTypes'));
+		
+		if($this->data){
+			$data['InstituteType']['institute_name'] = $this->data['Page']['institute_name'];
+			$this->InstituteType->save($data);
+			$this->redirect('/admin/pages/addInstituteTypes');
+		}
+	}
+    public function admin_unmappedInstituteTypes($serviceId){
+		Configure::write('debug',0);
+		$this->loadModel('InstituteType');
+		$this->loadModel('Pageservice');
+		$find = $this->InstituteType->find("all",array("conditions"=>array("id"=>$serviceId)));
+		$servData=$find[0]['InstituteType']['institute_name'];
+		$this->InstituteType->delete($serviceId);
+		$this->Pageservice->deleteAll(array('services' => $servData));
+
+		echo 1 ;
+		exit;
+	}
+	public function admin_deleteStudent($id=NULL) {
+		$this->layout  =  "adminDefault";
+		$this->User->delete($id);
+		$this->redirect('/admin/pages/registeredStudents');
+	}
 	
 }

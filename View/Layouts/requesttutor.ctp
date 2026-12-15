@@ -135,6 +135,18 @@ $isTestHost = (stripos(env('HTTP_HOST'), 'test.') === 0);
     right: 1px;
     width: 20px;
 }
+.request-expert-title{
+    font-family: Roboto, Arial, sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1.25;
+    color: #1c3d8f;
+    text-align: center;
+    margin: 0 0 20px;
+}
+@media (max-width: 576px){
+    .request-expert-title{ font-size: 1.5rem; margin-bottom: 14px; }
+}
 .backimg{
     z-index: 999;
     left: 421px;
@@ -185,6 +197,7 @@ echo $this->Html->script("ckeditor/ckeditor");
   <div class="container">
     <div class="card">
       <div class="card-body">
+        <h1 class="request-expert-title">Request a Personal Expert</h1>
         <div class="responsive-image mb-4">
           <img class="img-fluid" src="https://homeworkguru.com/app/webroot/templateasset/banner.png"
             alt="Responsive Image" style="border-radius: 4px;">
