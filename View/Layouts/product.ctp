@@ -413,18 +413,7 @@ $username               =       $this->Session->read('username');
 <i class="fa fa-whatsapp my-float"></i>
 
 </a>-->
-<div id="floating-icons">
-<!--     <a href="https://api.whatsapp.com/send?phone=919667330989&amp;text=Hi Homework Guru" class="floating-icon" target="_blank">-->
-<!--<i class="fa fa-whatsapp my-float"></i>-->
-<!--    </a>-->
-    
-     <a href="https://www.homeworkguru.com/find-experts" class="floating-icon2">
-   <i class="fa fa-user-plus"></i>
-   <a href="https://www.homeworkguru.com/leads" class="floating-icon1">
-     <i class="fa fa-phone my-float"></i>
-    </a>
-    </a>
-  </div>
+<?php echo $this->element('inc/floating_contact'); ?>
                 <div class="container">
 
                     <div class="copyright-border"></div>
