@@ -8323,7 +8323,8 @@ public function online(){
 			$streamsWithPrefix[ "stream-" . $key] = $value;
 		}
 	//	$subjectAndStream = array_merge($subjectsWithPrefix,$streamsWithPrefix);
-		$subjectAndStream = $streamsWithPrefix;
+		// Empty first option, so a page for all subjects doesn't look like it is for the first subject in the list.
+		$subjectAndStream = array('' => 'All Subjects') + $streamsWithPrefix;
 		$this->set("subjectAndStream",$subjectAndStream);
 		$this->set('page','list');
 			$city_array = $this->CityProvince->find("list",array("fields"=>array("province","province")));
@@ -8331,8 +8332,34 @@ public function online(){
 	
 	//	print_r($city_array);die;
 	//	$this->set('city_array', $uniqueCityArray);
+				// The URL can spell the city in lower case (".../tutor-subject--in-ghaziabad"). Use the
+				// spelling from the city list, so the City dropdown shows the city and headings read right.
+				$city_select_value = $city_value;
+				foreach ((array)$city_array as $cityKey => $cityName) {
+					if (strcasecmp(trim($cityKey), trim((string)$city_value)) === 0) {
+						$city_select_value = $cityKey;
+						$city_value = trim($cityKey);
+						break;
+					}
+				}
+				$this->set('city_select_value', $city_select_value);
 				$this->set('city_value', $city_value);
 				$this->layout ='tutors';
+				// One canonical address per page: city spelled as in the city list ("Agra", not "agra"),
+				// so Google doesn't see the lower- and upper-case URLs as two pages.
+				if (!empty($termsArray) && isset($termsArray[4]) && $city_value !== '') {
+					$canonTerms = $termsArray;
+					$canonTerms[4] = str_replace(' ', '_', $city_value);
+					$canonTerm = implode('-', $canonTerms);
+					// Same page with the city in other letter case ("...-in-agra"): send visitors and Google
+					// to the one address with a permanent (301) redirect.
+					if ($term !== $canonTerm && strcasecmp($term, $canonTerm) === 0) {
+						return $this->redirect('/tutors/online/' . $canonTerm, 301);
+					}
+					$this->set('seo_canonical_path', '/tutors/online/' . $canonTerm);
+				}
+				// City intro, FAQs and internal links (View/Elements/inc/city_seo.ctp).
+				$this->set('citySeo', $this->_citySeoData($tutors, $city_value, isset($termsArray[1]) && $termsArray[1] == 'stream' ? str_replace('_', ' ', $termsArray[2]) : '', $city_array));
 				//echo $this->request->params["term"]."ssss";exit;
 	}
 	
@@ -8349,40 +8376,137 @@ public function online(){
 		$this->set('tutors',$tutors); 
 	}
 	
+	/**
+	 * Facts for the SEO block on /tutors/online city pages: tutor count, typical hourly fee,
+	 * popular subjects in the city (links) and other cities (links). Only links to pages with
+	 * enough tutors to be indexed, so Google isn't sent to thin pages.
+	 */
+	protected function _citySeoData($tutors, $city, $subject, $cityList) {
+		$city = trim((string)$city);
+		$data = array('count' => count((array)$tutors), 'fees' => array(), 'subjects' => array(), 'cities' => array());
+		if ($city === '') {
+			return $data;
+		}
+		// Hourly fees in rupees of the tutors on this page.
+		$fees = array();
+		foreach ((array)$tutors as $row) {
+			$t = isset($row['Tutor']) ? $row['Tutor'] : array();
+			if (isset($t['chargespriority']) && $t['chargespriority'] == 2) { continue; }
+			$cur = isset($t['selectCurrency']) ? $t['selectCurrency'] : '';
+			if ($cur !== '' && $cur != 91) { continue; }
+			$fee = !empty($t['chargesPerHour']) ? (float)$t['chargesPerHour'] : (!empty($t['charges']) ? (float)$t['charges'] : 0);
+			if ($fee >= 50 && $fee <= 10000) { $fees[] = $fee; }
+		}
+		if (count($fees) >= 3) {
+			sort($fees);
+			$n = count($fees);
+			$data['fees'] = array(
+				'low'    => (int)$fees[(int)floor(($n - 1) * 0.1)],
+				'high'   => (int)$fees[(int)floor(($n - 1) * 0.9)],
+				'median' => (int)$fees[(int)floor(($n - 1) / 2)],
+			);
+		}
+		$cacheKey = 'city_seo_' . md5(strtolower($city));
+		$cached = Cache::read($cacheKey);
+		if ($cached === false) {
+			// Subjects (streams) taught by tutors in this city.
+			$cityTutors = $this->Tutor->find('all', array(
+				'conditions' => array('TRIM(Tutor.tutor_city)' => $city),
+				'fields' => array('Tutor.stream_list'),
+				'recursive' => -1,
+			));
+			$streamCount = array();
+			foreach ($cityTutors as $row) {
+				foreach (explode(',', (string)$row['Tutor']['stream_list']) as $sid) {
+					$sid = (int)trim($sid);
+					if ($sid > 0) { $streamCount[$sid] = isset($streamCount[$sid]) ? $streamCount[$sid] + 1 : 1; }
+				}
+			}
+			arsort($streamCount);
+			$streamNames = $this->Stream->find('list');
+			$subjects = array();
+			foreach ($streamCount as $sid => $cnt) {
+				// A little above the index limit: the subject page also needs the tutors' grades.
+				if ($cnt < self::MIN_TUTORS_FOR_INDEX + 2 || count($subjects) >= 15) { break; }
+				$name = isset($streamNames[$sid]) ? trim($streamNames[$sid]) : '';
+				if ($name === '' || strpos($name, '-') !== false) { continue; }
+				$subjects[$name] = $cnt;
+			}
+			// Cities with the most tutors.
+			$rows = $this->Tutor->find('all', array(
+				'fields' => array('TRIM(Tutor.tutor_city) AS c', 'COUNT(*) AS n'),
+				'conditions' => array('Tutor.tutor_city !=' => '', 'Tutor.city !=' => ''),
+				'group' => array('TRIM(Tutor.tutor_city)'),
+				'order' => array('n' => 'DESC'),
+				'limit' => 60,
+				'recursive' => -1,
+			));
+			$known = array();
+			foreach ((array)$cityList as $k => $v) { $known[strtolower(trim($k))] = trim($k); }
+			$cities = array();
+			foreach ($rows as $row) {
+				$c = isset($row[0]['c']) ? trim($row[0]['c']) : '';
+				$n = isset($row[0]['n']) ? (int)$row[0]['n'] : 0;
+				if ($n < self::MIN_TUTORS_FOR_INDEX || !isset($known[strtolower($c)])) { continue; }
+				$c = $known[strtolower($c)];
+				if (strcasecmp($c, $city) === 0 || strpos($c, '-') !== false) { continue; }
+				$cities[$c] = $n;
+				if (count($cities) >= 30) { break; }
+			}
+			$cached = array('subjects' => $subjects, 'cities' => $cities);
+			Cache::write($cacheKey, $cached);
+		}
+		$data['subjects'] = $cached['subjects'];
+		$data['cities'] = $cached['cities'];
+		if ($subject !== '') {
+			foreach ($data['subjects'] as $name => $cnt) {
+				if (strcasecmp($name, $subject) === 0) { unset($data['subjects'][$name]); }
+			}
+		}
+		return $data;
+	}
+
 	public function tutor(){
 	    $this->loadModel('Locality');
     	$this->loadModel('CityProvince');
-		$searchInput 	= $this->data['Subject']['subject'];
-		$searchCity 	= $this->data['Subject']['city'];
-		$searchLocality 	= $this->data['Subject']['locality'];
-		$searchInputArr = explode("-",$searchInput);
-		if($searchInputArr[0] == "stream"){
-		
-			$stream = $this->Stream->find("first",array('conditions'=>array('id'=>$searchInputArr[1])));
-			$stream_str=$stream["Stream"]["name"];
-			$fetch_stream=str_replace(" ","_",$stream_str);
-			 $cities = $this->CityProvince->find("first",array('conditions'=>array('id'=>$searchCity)));
-		  $get_city = ltrim($cities['CityProvince']['province']);
-	      $fetch_city=str_replace(" ","_",$get_city);
-		
-		//old	$title = "tutor-stream-".$stream["Stream"]["name"];
-		   	$title = "tutor-stream-".$fetch_stream;
+		$searchInput    = isset($this->data['Subject']['subject']) ? trim($this->data['Subject']['subject']) : '';
+		$searchCity     = isset($this->data['Subject']['city']) ? trim($this->data['Subject']['city']) : '';
+		$searchLocality = isset($this->data['Subject']['locality']) ? $this->data['Subject']['locality'] : '';
+		$searchInputArr = explode("-", $searchInput);
+
+		// City: the dropdown sends the city name; older forms sent its id.
+		$fetch_city = '';
+		if ($searchCity !== '') {
+			$cities = $this->CityProvince->find("first", array('conditions' => is_numeric($searchCity)
+				? array('CityProvince.id' => $searchCity)
+				: array('TRIM(CityProvince.province)' => $searchCity)));
+			$get_city = !empty($cities) ? trim($cities['CityProvince']['province']) : $searchCity;
+			$fetch_city = str_replace(" ", "_", $get_city);
 		}
-		if(!empty($searchLocality)){
-		  $localities = $this->Locality->find("first",array('conditions'=>array('id'=>$searchLocality)));
-		  $get_locality = ltrim($localities['Locality']['locality']);
-	      $fetch_locality=str_replace(" ","_",$get_locality);
-		  $tutorurl = $title."-in-".$fetch_city."-in-".$fetch_locality;   
-		  $this->redirect('/tutors/locals/'.$tutorurl);
+		if ($fetch_city === '') {
+			// No city chosen: go back instead of building a broken ".../-in-" address.
+			return $this->redirect($this->referer('/'));
 		}
-		else{
-		 
-		  $tutorurl = $title."-in-".$fetch_city;   
-		  $this->redirect('/tutors/online/'.$tutorurl);
-		} 
-	
-	} 
-	
+
+		// Subject: "All Subjects" (empty) gives tutor-subject--in-City, the all-tutors page for the city.
+		$title = "tutor-subject-";
+		if ($searchInputArr[0] == "stream" && !empty($searchInputArr[1])) {
+			$stream = $this->Stream->find("first", array('conditions' => array('id' => $searchInputArr[1])));
+			if (!empty($stream)) {
+				$title = "tutor-stream-" . str_replace(" ", "_", $stream["Stream"]["name"]);
+			}
+		}
+
+		if (!empty($searchLocality)) {
+			$localities = $this->Locality->find("first", array('conditions' => array('id' => $searchLocality)));
+			if (!empty($localities)) {
+				$fetch_locality = str_replace(" ", "_", ltrim($localities['Locality']['locality']));
+				return $this->redirect('/tutors/locals/' . $title . "-in-" . $fetch_city . "-in-" . $fetch_locality);
+			}
+		}
+		return $this->redirect('/tutors/online/' . $title . "-in-" . $fetch_city);
+	}
+
 	public function locals(){
 	  Configure::write('debug', 0);
     $this->loadModel('City');
@@ -8562,13 +8686,25 @@ public function online(){
 			$streamsWithPrefix[ "stream-" . $key] = $value;
 		}
 	//	$subjectAndStream = array_merge($subjectsWithPrefix,$streamsWithPrefix);
-		$subjectAndStream = $streamsWithPrefix;
+		// Empty first option, so a page for all subjects doesn't look like it is for the first subject in the list.
+		$subjectAndStream = array('' => 'All Subjects') + $streamsWithPrefix;
 		$this->set("subjectAndStream",$subjectAndStream);
 		$this->set('page','list');
 			$city_array = $this->CityProvince->find("list",array("fields"=>array("province","province")));
 			$this->set('city_array', $city_array);
 	
 				$this->set('locality_value', $locality_value);
+				// The URL can spell the city in lower case (".../tutor-subject--in-ghaziabad"). Use the
+				// spelling from the city list, so the City dropdown shows the city and headings read right.
+				$city_select_value = $city_value;
+				foreach ((array)$city_array as $cityKey => $cityName) {
+					if (strcasecmp(trim($cityKey), trim((string)$city_value)) === 0) {
+						$city_select_value = $cityKey;
+						$city_value = trim($cityKey);
+						break;
+					}
+				}
+				$this->set('city_select_value', $city_select_value);
 				$this->set('city_value', $city_value);
 				$this->layout ='local_tutors';
 				//echo $this->request->params["term"]."ssss";exit;

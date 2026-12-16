@@ -12,7 +12,7 @@ require_once APP . 'Vendor/connection.php';
     <!-- searchform start here -->
     <?php echo $this->element('inc/searchform',array('totalCount' => $totalCount,'grade'=>$grade,
     'subject'=>$subject,'subjectAndStream'=>$subjectAndStream,
-    'h1Text'=>'Online ' . $seoSubject . ' Tutors in ' . $seoCity));
+    'h1Text'=>preg_replace('/\s+/', ' ', 'Online ' . $seoSubject . ' Tutors in ' . $seoCity)));
             $subss = $this->Session->read('Subject');
             $sub_name = $subss['subject'];
               $urlsnew= $_SERVER['REQUEST_URI']; 
@@ -157,7 +157,8 @@ if ($responseData['status'] == 'OK') {
     <!-- searchform end here -->
 
     <div class="container mt-5">
-        <h2 class="h4 mb-4"><?php echo ($seoCount > 0 ? $seoCount . ' ' : '') . h($seoSubject . ' Tutors in ' . $seoCity); ?></h2>
+        <h2 class="h4 mb-4"><?php echo ($seoCount > 0 ? $seoCount . ' ' : '') . h(preg_replace('/\s+/', ' ', 'Online ' . $seoSubject . ' Tutors in ' . $seoCity)); ?></h2>
+        <?php echo $this->element('inc/city_seo', array('part' => 'intro', 'seoSubject' => $seoSubject, 'seoCity' => $seoCity)); ?>
         <div class="row">
         <?php
             if(!empty($tutors)){
@@ -364,6 +365,8 @@ if ($responseData['status'] == 'OK') {
     </div>
 <?php }
 } ?>
+
+<?php echo $this->element('inc/city_seo', array('part' => 'faq', 'seoSubject' => $seoSubject, 'seoCity' => $seoCity)); ?>
 
 <!-- top categories start here -->  
 <?php //echo $this->element('inc/topcategories');?>
