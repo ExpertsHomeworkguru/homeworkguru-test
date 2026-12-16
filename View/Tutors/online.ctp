@@ -12,7 +12,7 @@ require_once APP . 'Vendor/connection.php';
     <!-- searchform start here -->
     <?php echo $this->element('inc/searchform',array('totalCount' => $totalCount,'grade'=>$grade,
     'subject'=>$subject,'subjectAndStream'=>$subjectAndStream,
-    'h1Text'=>'Online ' . $seoSubject . ' Tutors in ' . $seoCity));
+    'h1Text'=>preg_replace('/\s+/', ' ', 'Online ' . $seoSubject . ' Tutors in ' . $seoCity)));
             $subss = $this->Session->read('Subject');
             $sub_name = $subss['subject'];
               $urlsnew= $_SERVER['REQUEST_URI']; 

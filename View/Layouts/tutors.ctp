@@ -104,6 +104,8 @@
             $seoCountPrefix = $seoCount > 0 ? $seoCount . ' ' : '';
             $seoTitle = $seoCountPrefix . 'Online ' . $seoSubject . ' Tutors in ' . $seoCity . ' | Free Demo | Homework Guru';
             $seoDescription = 'Compare ' . $seoCountPrefix . $seoSubject . ' tutors in ' . $seoCity . '. See qualifications and fees, then chat on WhatsApp, message or call a tutor and book a free demo class today.';
+            $seoTitle = preg_replace('/\s+/', ' ', $seoTitle);
+            $seoDescription = preg_replace('/\s+/', ' ', $seoDescription);
             ?>
             <meta name="title" content="<?= h($seoTitle); ?>" />
             <meta name="description" content="<?= h($seoDescription); ?>">

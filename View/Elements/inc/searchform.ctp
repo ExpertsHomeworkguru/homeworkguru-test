@@ -8,6 +8,17 @@
 .select2-container .select2-selection--single .select2-selection__rendered{
   padding-left: 17px;
 }
+/* Page heading on the blue search bar: white, same font as the rest of the site */
+.results h1 {
+  color: #fff;
+  font-family: inherit;
+  font-weight: 600;
+  margin: 12px 0 0 0;
+  line-height: 1.3;
+}
+@media (max-width: 767px) {
+  .results h1 { margin-bottom: 1rem; text-align: center; }
+}
 </style>
 <div class="results clearfix home-search-result">
    <div class="container">
@@ -41,7 +52,7 @@
                         <?php echo $this->Form->select('Subject.city', $city_array, array(
     'empty' => 'Select City', 
     'id' => 'city',
-    'value' => $city_value,
+    'value' => isset($city_select_value) ? $city_select_value : $city_value,
     'class' => 'form-control nice-select','onclick'=>"removeError()")
 ); ?>
             <span class='error' id='errorCity'></span>
