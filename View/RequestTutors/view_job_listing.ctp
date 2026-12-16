@@ -260,7 +260,7 @@ foreach ($cityList as $city) {
 <div class="user-info-cont">
 
 <h4 class="usr-name"><a href="<?php echo $this->Html->url('/tutor-jobs/'.$id); ?>"><?php echo ucfirst($row['RequestTutor']['job_title']);?></a></h4>
-<p class="mentor-type">Posted By: <?php echo ucfirst($row['User']['fname']);?></p>
+<p class="mentor-type">Posted By: <?php $poster = isset($row['User']['fname']) ? trim($row['User']['fname']) : ''; echo h($poster !== '' ? ucfirst($poster) : 'Student'); ?></p>
 <div class="rating">
 <!--<i class="fas fa-star filled"></i>
 <i class="fas fa-star filled"></i>

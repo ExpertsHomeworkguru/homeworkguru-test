@@ -13,8 +13,12 @@ use Razorpay\Api\Errors\SignatureVerificationError;
 ob_start();
 
 App::uses('AppController', 'Controller','CakeEmail');
+App::uses('DemoBookingMail', 'Lib');
 
 class TutorsController extends AppController {
+	/** Tutor search pages (/tutors/online, /tutors/locals) need at least this many tutors to be indexed. Keep in step with SitemapsController::MIN_TUTORS_FOR_INDEX. */
+	const MIN_TUTORS_FOR_INDEX = 3;
+
 	/**
 	* Controller name
 	* @var string
@@ -41,7 +45,7 @@ class TutorsController extends AppController {
 		$this->loadModel('Locality');
 	 	$tutorProfileArray = explode("-",$tutorProfileId);
 	 //	print_r($tutorProfileArray);die;
-	 	$tutorId = $tutorProfileArray[1];
+	 	$tutorId = isset($tutorProfileArray[1]) ? (int)$tutorProfileArray[1] : 0;
 	 	$this->Tutor->bindModel(
 	 		array('hasMany' => 
 	 			array(
@@ -71,6 +75,10 @@ class TutorsController extends AppController {
 	 			"conditions"	=> array("Tutor.id"=>$tutorId)
 	 		)
 	 	);
+	 	if (empty($tutors)) {
+	 		// No such tutor (or no grades set): real "not found" instead of a broken page
+	 		throw new NotFoundException('Tutor not found');
+	 	}
 	 
 	    $tutor_experttype = $this->Tutor->find('first', array(
 		    'conditions' => array(
@@ -137,7 +145,7 @@ class TutorsController extends AppController {
 	 			'stream' => $streams['Stream']['name']
 	 		);
 	 	}
-	 	$city_value = $tutorProfileArray[6];
+	 	$city_value = isset($tutorProfileArray[6]) ? $tutorProfileArray[6] : '';
 	 	   $city_province = $this->CityProvince->find('first', array(
             'conditions' => array(
                 'CityProvince.province LIKE' => '%' . $city_value . '%'
@@ -180,42 +188,50 @@ class TutorsController extends AppController {
 
 
     	
-    	// get Country name
-    	if ($tutorCountryId != '') {
-    		$myCountryDetails = $this->Tutorsubject->query("Select country_name from countries where country_id=".$tutorCountryId);
-        	$myCountry = $myCountryDetails[0]['countries']['country_name'];
-    	} else {
-    		$myCountry = '';
-    	}
-        
+    	// get Country / State / City names.
+    	// Older tutors have these saved as text ("Maharashtra") instead of an id.
+    	// Using that text in the SQL crashed the whole profile page, so ids are
+    	// looked up and text is shown as it is.
+    	$isId = function ($v) { return $v !== null && $v !== '' && ctype_digit((string)$v); };
+    	$myCountry = ''; $myState = ''; $myCity = '';
+    	$myLatitude = ''; $myLongitude = '';
 
-    	// get State name    	
-    	if ($tutorStateId != '') {
-    		$myStateDetails = $this->Tutorsubject->query("Select city from cities where country_id=".$tutorCountryId." AND id=".$tutorStateId);
-        	$myState = $myStateDetails[0]['cities']['city'];
-    	} else {
-    		$myState = '';
+    	if ($isId($tutorCountryId)) {
+    		$myCountryDetails = $this->Tutorsubject->query("Select country_name from countries where country_id=" . (int)$tutorCountryId);
+    		$myCountry = isset($myCountryDetails[0]['countries']['country_name']) ? $myCountryDetails[0]['countries']['country_name'] : '';
+    	} elseif ($tutorCountryId != '') {
+    		$myCountry = (string)$tutorCountryId;
     	}
-        
-        // get City name    	
-    	if ($tutorCityId != '' && $tutorCityId != '1') {
-    		$myCityDetails = $this->Tutorsubject->query("Select province from city_provinces where country_id=".$tutorCountryId." AND id=".$tutorCityId);
-        	$myCity = $myCityDetails[0]['city_provinces']['province'];
-            if($tutorLocalityId) {
-                $localityLatLong = $this->Locality->find("first",array('conditions'=>array('id'=>$tutorLocalityId)));
-                $myLatitude = $localityLatLong['Locality']['latitude'];
-                $myLongitude = $localityLatLong['Locality']['longitude'];
-            }else {
-                $myLatLongDetails = $this->Tutorsubject->query("Select latitude,longitude from latitude_longitude where city_id=".$tutorCityId);
-            	$myLatitude = $myLatLongDetails[0]['latitude_longitude']['latitude'];
-            	$myLongitude = $myLatLongDetails[0]['latitude_longitude']['longitude'];
-            }
-    	} else {
-    		$myCity = '';
-    		$myLatitude = '';
-        	$myLongitude = '';
+
+    	if ($isId($tutorStateId)) {
+    		$sql = "Select city from cities where id=" . (int)$tutorStateId . ($isId($tutorCountryId) ? " AND country_id=" . (int)$tutorCountryId : "");
+    		$myStateDetails = $this->Tutorsubject->query($sql);
+    		$myState = isset($myStateDetails[0]['cities']['city']) ? $myStateDetails[0]['cities']['city'] : '';
+    	} elseif ($tutorStateId != '') {
+    		$myState = (string)$tutorStateId;
     	}
-    	
+
+    	if ($isId($tutorCityId) && $tutorCityId != '1') {
+    		$sql = "Select province from city_provinces where id=" . (int)$tutorCityId . ($isId($tutorCountryId) ? " AND country_id=" . (int)$tutorCountryId : "");
+    		$myCityDetails = $this->Tutorsubject->query($sql);
+    		$myCity = isset($myCityDetails[0]['city_provinces']['province']) ? $myCityDetails[0]['city_provinces']['province'] : '';
+    		if ($isId($tutorLocalityId)) {
+    			$localityLatLong = $this->Locality->find("first", array('conditions' => array('id' => (int)$tutorLocalityId)));
+    			if (!empty($localityLatLong)) {
+    				$myLatitude = $localityLatLong['Locality']['latitude'];
+    				$myLongitude = $localityLatLong['Locality']['longitude'];
+    			}
+    		} else {
+    			$myLatLongDetails = $this->Tutorsubject->query("Select latitude,longitude from latitude_longitude where city_id=" . (int)$tutorCityId);
+    			if (!empty($myLatLongDetails[0]['latitude_longitude'])) {
+    				$myLatitude = $myLatLongDetails[0]['latitude_longitude']['latitude'];
+    				$myLongitude = $myLatLongDetails[0]['latitude_longitude']['longitude'];
+    			}
+    		}
+    	} elseif ($tutorCityId != '' && $tutorCityId != '1') {
+    		$myCity = (string)$tutorCityId;
+    	}
+
     	//echo $myLatitude.'__'.$myLongitude;
     	
     	
@@ -706,6 +722,8 @@ class TutorsController extends AppController {
 		$data['DemoChat']['created'] = date('Y-m-d H:i:s');
 		$data['DemoChat']['date'] = date('Y-m-d');
 		$this->DemoChat->save($data);
+			// Free demo booked: email the tutor (student details) and the student (tutor details).
+			if (class_exists('DemoBookingMail')) { DemoBookingMail::send($sched_id); }
 			    ///////////////////////////mail to user start////////////////////////////
             			    	$name		=	$this->Session->read('username');
             					$userEmail	=	$this->Session->read('email');
@@ -1022,8 +1040,8 @@ class TutorsController extends AppController {
 
   </body>
 </html>';
-            $subject= "Thank you for asking us a question";
-            $this->testing($txt,$userEmail,$subject); 	/////////////////////////////////////////mail to user end//////
+            // Old generic "Thank you for asking us a question" mail replaced by DemoBookingMail above.
+            // $this->testing($txt,$userEmail,$subject); 	/////////////////////////////////////////mail to user end//////
             	////////////////////mail to admin/////////////////////////
             		$userId = $this->Session->read('user_id');
             	
@@ -1366,10 +1384,11 @@ class TutorsController extends AppController {
 
   </body>
 </html>';
-                $subject= "New Question Asked";
+                $subject= "New free demo booked";
                //echo $txt;die;
                $userEmail="support@homeworkguru.com";
-                $this->testing($txt,$userEmail,$subject); 	
+                // Admin copy now sent by DemoBookingMail (same mail route as the tutor/student emails).
+                // $this->testing($txt,$userEmail,$subject);
 	    						////////////////////mail to admin end/////////////////////////
 			   $type="#schedule";
 			$this->redirect(array('controller'=>'users','action'=>'mydashboard?type='.$type));	
@@ -1601,6 +1620,34 @@ class TutorsController extends AppController {
 	    $data =  $this->Session->read('requestdata');
         $job_id = $data['RequestTutor']['id'] ?? null;
        
+		/* SPAM PROTECTION (TutorSignupGuard, Dec 2026): checks a NEW sign up before
+		   anything is saved or emailed. Logged-in tutors editing their profile skip it. */
+		App::uses('TutorSignupGuard', 'Lib');
+		// Guard runs only if app/Lib/TutorSignupGuard.php is on the server (missing file crashed this page, Dec 16).
+		$isNewSignup = empty($tutorsData['Tutor']['id']) && class_exists('TutorSignupGuard');
+		$signupSuspicious = false;
+		if ($isNewSignup && empty($this->request->data)) {
+			TutorSignupGuard::markFormShown($this->Session); // starts the speed-check clock
+		}
+		if ($isNewSignup && !empty($this->request->data)) {
+			$guard = TutorSignupGuard::check($this, isset($this->request->data['Tutor']) && is_array($this->request->data['Tutor']) ? $this->request->data['Tutor'] : array());
+			if (!$guard['ok']) {
+				$this->Session->setFlash(implode('<br>', $guard['errors']));
+				// Keep what they typed (minus password) so a real person can fix and resend.
+				unset($this->request->data['Tutor']['password']);
+				return;
+			}
+			// Save the cleaned values.
+			$this->request->data['Tutor']['firstname']   = $guard['clean']['firstname'];
+			$this->request->data['Tutor']['lastname']    = $guard['clean']['lastname'];
+			$this->request->data['Tutor']['email']       = $guard['clean']['email'];
+			$this->request->data['Tutor']['phone']       = $guard['clean']['phone'];
+			$this->request->data['Tutor']['pincode']     = $guard['clean']['pincode'];
+			$this->request->data['Tutor']['status']      = $guard['clean']['status'];
+			$this->request->data['Tutor']['locality_id'] = $guard['clean']['locality_id'] !== '' ? $guard['clean']['locality_id'] : null;
+			$signupSuspicious = !empty($guard['suspicious']);
+		}
+
 		if(!empty($this->request->data)){
 			$ip = $_SERVER['REMOTE_ADDR'];
 			if (!$this->IpLog->findByIp($ip)) {
@@ -1634,6 +1681,9 @@ class TutorsController extends AppController {
 
 				$tutorResult = $this->Tutor->save($saveData);
 				$tutor_id = $this->Tutor->id;
+				if ($isNewSignup && $tutorResult && class_exists('TutorSignupGuard')) {
+					TutorSignupGuard::recordSignup($this->Session); // counts toward the per-day limit
+				}
 
 				 /* STATE NAME */
 				$state = $this->City->find('first', [
@@ -1688,8 +1738,11 @@ class TutorsController extends AppController {
 				$headers = "MIME-Version: 1.0" . "\r\n";
 				$headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
 				$headers .= "From: ".$to;
-				//	mail($to,$subject,$txt,$headers);				
-				$this->sendgridMails($to,$subject,$txt);			
+				//	mail($to,$subject,$txt,$headers);
+				// No emails at all for suspicious sign ups (stops junk admin alerts and
+				// stops bots using our form to send mail to other people's inboxes).
+				if (!$signupSuspicious) {
+				$this->sendgridMails($to,$subject,$txt);
 
 				////////////////////mail to admin/////////////////////////
 				$status = $saveData['Tutor']['status'] ?? 1;
@@ -1720,6 +1773,7 @@ class TutorsController extends AppController {
 				$headers .= "From: ".$to;		
 				mail($to,$subject,$txt,$headers);
 				mail("asfak.khang@gmail.com",$subject,$txt,$headers);
+				} // end if (!$signupSuspicious)
 	    	
 				if(isset($tutorsData['Tutor']['id'])){
 					$tutorResult['Tutor']['id'] = $tutorsData['Tutor']['id'];
@@ -3003,10 +3057,8 @@ echo "Message has been sent";
     	echo $op;die;
 	 }
 	
-//  Dashboard function start here
-
- public function dashboard(){
- 
+  public function dashboard(){
+ //  Configure::write('debug', 1);
     $this->loadModel('Schedule');
     $this->loadModel('Subject');
     $this->loadModel('Lead');
@@ -3019,7 +3071,9 @@ echo "Message has been sent";
     $this->loadModel('AppliedTutorJob');
     $this->layout ='dashboard';
 	$tutorsData = $this->Session->read('User');
-	     
+	//echo "<pre>";print_r($tutorsData);die;
+
+        
     if(!isset($tutorsData['Tutor']) || empty($tutorsData['Tutor'])){
 		$this->redirect('login');
 	}
@@ -3095,109 +3149,6 @@ echo "Message has been sent";
 			$limit = 10;
 			$offset = ($page - 1) * $limit;
 			
-            /* Tutor Job Search */
-$searchSubject = !empty($this->request->query['subject'])
-    ? trim($this->request->query['subject'])
-    : '';
-
-$searchCity = !empty($this->request->query['city'])
-    ? trim($this->request->query['city'])
-    : '';
-$searchState = '';
-
-if (!empty($searchCity) && strpos($searchCity, ',') !== false) {
-    list($searchCity, $searchState) = array_map('trim', explode(',', $searchCity));
-}
-
-$this->set(compact(
-    'searchSubject',
-    'searchCity',
-    'searchState'
-));
-
-/* Subject Dropdown */
-$subjectList = $this->RequestTutor->query("
-SELECT DISTINCT subject
-FROM request_tutors
-WHERE subject <> ''
-ORDER BY subject ASC
-");
-
-$this->set('subjectList',$subjectList);
-
-/* City Dropdown */
-$cityList = $this->RequestTutor->query("
-SELECT DISTINCT
-    city_provinces.id,
-    city_provinces.province,
-    cities.id,
-    cities.city
-FROM request_tutors
-INNER JOIN city_provinces
-    ON city_provinces.id = request_tutors.city_pro_id
-INNER JOIN cities
-    ON cities.id = request_tutors.city
-ORDER BY
-    city_provinces.province,
-    cities.city
-");
-
-
-
-$this->set('cityList',$cityList);
-
-/* ==========================================================
- * Academic Job Search
- * ========================================================== */
-
-$academicCategory = '';
-$academicCity = '';
-
-if (!empty($this->request->query['academic_category'])) {
-    $academicCategory = trim($this->request->query['academic_category']);
-}
-
-if (!empty($this->request->query['academic_city'])) {
-    $academicCity = trim($this->request->query['academic_city']);
-}
-
-$this->set(compact(
-    'academicCategory',
-    'academicCity'
-));
-
-
-$academicCategoryList = $this->RequestTutor->query("
-SELECT DISTINCT
-    job_category
-FROM jobs
-WHERE job_category <> ''
-ORDER BY job_category ASC
-");
-
-$this->set('academicCategoryList', $academicCategoryList);
-
-
-$academicCityList = $this->RequestTutor->query("
-SELECT DISTINCT
-    cp.id,
-    cp.province AS city,
-    c.city AS state
-FROM jobs j
-
-INNER JOIN city_provinces cp
-    ON cp.id = j.city
-
-INNER JOIN cities c
-    ON c.id = cp.city_id
-
-ORDER BY
-    cp.province,
-    c.city
-");
-
-$this->set('academicCityList', $academicCityList);
-
 			if(!empty($find_search)){
 			$streamidss=$this->StreamSubjectMapping->query("select GROUP_CONCAT(stream_subject_mappings.subjectId) as subjectid from stream_subject_mappings where stream_subject_mappings.subjectId IN(SELECT coresubjects.id FROM coresubjects left join subjects on subjects.topics=coresubjects.name group by coresubjects.id) AND stream_subject_mappings.streamId IN ($find_search)");
 			$this->set("streamidss",$streamidss);	
@@ -3220,39 +3171,13 @@ $this->set('academicCityList', $academicCityList);
 			$this->set("streamidss3",$streamidss3);	
 			$subjects_id3=$streamidss3[0][0]['subjectid'];
 			
-            $where = " WHERE (
-coresubjects.id IN ($subjects_id3)
-OR streams.id IN ($find_search)
-)";
-
-
-if($searchSubject!=''){
-    $where .= " AND request_tutors.subject='".addslashes($searchSubject)."'";
-}
-
-if($searchCity!=''){
-    $where .= " AND request_tutors.city_pro_id IN(
-        SELECT id
-        FROM city_provinces
-        WHERE province='".addslashes($searchCity)."'
-    )";
-}
-
-if($searchState!=''){
-    $where .= " AND request_tutors.city IN(
-        SELECT id
-        FROM cities
-        WHERE city='".addslashes($searchState)."'
-    )";
-}
-
-		  $query = "SELECT request_tutors.*
-FROM request_tutors
-LEFT JOIN coresubjects ON coresubjects.name=request_tutors.subject
-LEFT JOIN streams ON streams.name=request_tutors.subject
-".$where."
-ORDER BY request_tutors.id DESC
-LIMIT $limit OFFSET $offset";
+		    $query = "SELECT request_tutors.*
+              FROM request_tutors
+              LEFT JOIN coresubjects ON coresubjects.name = request_tutors.subject
+              LEFT JOIN streams ON streams.name = request_tutors.subject
+              WHERE (coresubjects.id IN ($subjects_id3)) OR (streams.id IN ($find_search))
+              ORDER BY request_tutors.id DESC
+              LIMIT $limit OFFSET $offset";
 
             // Execute the query
             $request_tutors = $this->RequestTutor->query($query);
@@ -3260,11 +3185,10 @@ LIMIT $limit OFFSET $offset";
         
             // Get total count of records for pagination
             $count_query = "SELECT COUNT(*) AS total
-FROM request_tutors
-LEFT JOIN coresubjects ON coresubjects.name=request_tutors.subject
-LEFT JOIN streams ON streams.name=request_tutors.subject
-".$where;
-
+                            FROM request_tutors
+                            LEFT JOIN coresubjects ON coresubjects.name = request_tutors.subject
+                            LEFT JOIN streams ON streams.name = request_tutors.subject
+                            WHERE (coresubjects.id IN ($subjects_id3)) OR (streams.id IN ($find_search))";
             $count_result = $this->RequestTutor->query($count_query);
             $total_count = $count_result[0][0]['total'];
             $this->set('total_count', $total_count);
@@ -3277,42 +3201,16 @@ LEFT JOIN streams ON streams.name=request_tutors.subject
 			}
 			
             else {
-
-
-            $where = " WHERE 1 ";
-
-if($searchSubject!=''){
-    $where .= " AND subject='".addslashes($searchSubject)."'";
-}
-
-if($searchCity!=''){
-    $where .= " AND city_pro_id IN(
-        SELECT id
-        FROM city_provinces
-        WHERE province='".addslashes($searchCity)."'
-    )";
-}
-
-if($searchState!=''){
-    $where .= " AND city IN(
-        SELECT id
-        FROM cities
-        WHERE city='".addslashes($searchState)."'
-    )";
-}
-
 $query = "SELECT *
-FROM request_tutors
-".$where."
-ORDER BY id DESC
-LIMIT $limit OFFSET $offset";
+              FROM request_tutors
+              ORDER BY id DESC
+              LIMIT $limit OFFSET $offset";
 
     $request_tutors = $this->RequestTutor->query($query);
     $this->set('request_tutors', $request_tutors);
 
     $count_query = "SELECT COUNT(*) AS total
-FROM request_tutors
-".$where;
+                    FROM request_tutors";
 
     $count_result = $this->RequestTutor->query($count_query);
 
@@ -3335,6 +3233,7 @@ FROM request_tutors
 		    'fields' => ['Product.*'],    
 			));
 
+			//echo "<pre>"; print_r($tutor_products); die;
 			
 			$this->set("tutor_products",$tutor_products);
 			
@@ -3348,22 +3247,8 @@ FROM request_tutors
             
 			$this->set("tutor_orders",$tutor_orders);	
 			
-            $academicConditions = array();
-
-if (!empty($academicCategory)) {
-    $academicConditions['Job.job_category'] = $academicCategory;
-}
-
-if (!empty($academicCity)) {
-    $academicConditions['Job.city'] = (int)$academicCity;
-}
-
 	$this->Paginator->settings = array(
-
-    'conditions' => $academicConditions,
-
     "joins" => array(
-
         array(
             'table' => 'applied_tutor_job',
             'type' => 'LEFT',
@@ -3371,41 +3256,12 @@ if (!empty($academicCity)) {
                 'applied_tutor_job.job_id = Job.id',
                 'applied_tutor_job.tutor_id' => $tutorsData['Tutor']['id']
             )
-        ),
-
-        array(
-    'table' => 'city_provinces',
-    'alias' => 'CityProvince',
-    'type' => 'LEFT',
-    'conditions' => array(
-        'CityProvince.id = Job.city'
-    )
-),
-
-array(
-    'table' => 'cities',
-    'alias' => 'City',
-    'type' => 'LEFT',
-    'conditions' => array(
-        'City.id = CityProvince.city_id'
-    )
-)
-
+        )
     ),
-
     "order" => "Job.id DESC",
-
-    "fields"=>array(
-    "Job.*",
-    "applied_tutor_job.*",
-    "City.city",
-    "CityProvince.province"
-),
-
+    "fields" => array("Job.*", "applied_tutor_job.*"),
     'limit' => 10
-
 );
-
 $academic_jobs = $this->Paginator->paginate('Job');
             $this->set('academic_jobs', $academic_jobs);
             $total_count1 = count($academic_jobs);
@@ -3415,11 +3271,9 @@ $academic_jobs = $this->Paginator->paginate('Job');
             $total_pages1 = ceil($total_count1 / $limit);
             $this->set('total_pages1', $total_pages1);
             $this->set('current_page1', $page);
+           // echo "<pre>";print_r(count($academic_jobs));die;
 		}
-
-	 }
-
-//  Dashboard function start end here
+	 } //End of the function
 	
 	
 		public function testing($txt,$userEmail,$subject){
@@ -8384,7 +8238,7 @@ public function online(){
 				$streams = $this->Stream->find("first",array('conditions'=>array('name'=>$termsArray[2])));
 				$str=$streams["Stream"]["id"];
 				
-				$whereArr = array("TRIM(Tutor.tutor_city)"=>$city_value,'FIND_IN_SET('.$str.',stream_list)');
+				$whereArr = array("TRIM(Tutor.tutor_city)"=>$city_value,'FIND_IN_SET('.(int)$str.',stream_list)');
 			
 				$this->set('selectedSubjectStream',"stream-".$streams["Stream"]["id"]);
 				$this->set('subject',$termsArray[2]);
@@ -8449,6 +8303,11 @@ public function online(){
 		// end 
 		
 		$this->set('tutors',$tutors);
+		// SEO: a search page with fewer than 3 tutors is too thin for Google. Visitors still see it,
+		// Google is told not to index it (AppController::seoFixHtml). Same number as the sitemap.
+		if (count((array)$tutors) < self::MIN_TUTORS_FOR_INDEX) {
+			$this->set('seo_robots', 'noindex,follow');
+		}
 		//$this->set('grade',$grade);
 		$this->set('higestQualification',$higestQualification);
 		$course = $this->Course->find("list",array('fields'=>array('courseId','courseName')));
@@ -8616,8 +8475,8 @@ public function online(){
 				
 			$whereArr = [
 			    'Tutor.tutor_city' => $city_value,
-	"FIND_IN_SET(REPLACE('$locality_value', ' ', ''), REPLACE(Tutor.tutor_locality, ' ', ''))",
-    "FIND_IN_SET('$str', Tutor.stream_list)"
+	"FIND_IN_SET(REPLACE(" . $this->Tutor->getDataSource()->value((string)$locality_value, 'string') . ", ' ', ''), REPLACE(Tutor.tutor_locality, ' ', ''))",
+    "FIND_IN_SET('" . (int)$str . "', Tutor.stream_list)"
 ];
 			
 				$this->set('selectedSubjectStream',"stream-".$streams["Stream"]["id"]);
@@ -8683,6 +8542,11 @@ public function online(){
 		// end 
 		
 		$this->set('tutors',$tutors);
+		// SEO: a search page with fewer than 3 tutors is too thin for Google. Visitors still see it,
+		// Google is told not to index it (AppController::seoFixHtml). Same number as the sitemap.
+		if (count((array)$tutors) < self::MIN_TUTORS_FOR_INDEX) {
+			$this->set('seo_robots', 'noindex,follow');
+		}
 		//$this->set('grade',$grade);
 		$this->set('higestQualification',$higestQualification);
 		$course = $this->Course->find("list",array('fields'=>array('courseId','courseName')));
@@ -8721,4 +8585,4 @@ public function online(){
 }
 
 
-?>
+?>
