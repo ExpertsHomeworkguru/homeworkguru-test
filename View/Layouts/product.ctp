@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
-   <link rel="canonical" href="<?php echo Router::url(null, true);?>" />
+   <link rel="canonical" href="<?php echo h('https://homeworkguru.com' . (!empty($seo_canonical_path) ? $seo_canonical_path : strtok($this->request->here, '?'))); ?>" />
 <meta name="language" content="English" />
 <meta name="author" content="Homework Guru" />
 <meta name="Revisit-After" content="1 Days" />
