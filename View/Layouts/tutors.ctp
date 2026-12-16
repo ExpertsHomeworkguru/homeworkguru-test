@@ -38,7 +38,7 @@
     ?>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=8">
-    <link rel="canonical" href="<?php if($pageId =='About Us'){?>https://homeworkguru.com/pages/About+Us<?php }else{?>https://homeworkguru.com<?php echo !empty($seo_canonical_path) ? h($seo_canonical_path) : $url; }?>" />
+    <link rel="canonical" href="<?php if($pageId =='About Us'){?>https://homeworkguru.com/pages/About+Us<?php }else{?>https://homeworkguru.com<?php echo !empty($seo_canonical_path) ? h($seo_canonical_path) : h(strtok($url, '?')); }?>" />
     <meta name="language" content="English" />
     <meta name="author" content="Homework Guru" />
     <?php
