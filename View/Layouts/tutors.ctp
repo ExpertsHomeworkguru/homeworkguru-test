@@ -38,7 +38,7 @@
     ?>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=8">
-    <link rel="canonical" href="<?php if($pageId =='About Us'){?>https://www.homeworkguru.com/pages/About+Us<?php }else{?>https://www.homeworkguru.com<?php echo $url; }?>" />
+    <link rel="canonical" href="<?php if($pageId =='About Us'){?>https://homeworkguru.com/pages/About+Us<?php }else{?>https://homeworkguru.com<?php echo !empty($seo_canonical_path) ? h($seo_canonical_path) : $url; }?>" />
     <meta name="language" content="English" />
     <meta name="author" content="Homework Guru" />
     <?php
@@ -103,7 +103,7 @@
             $seoCount = !empty($tutors) ? count($tutors) : 0;
             $seoCountPrefix = $seoCount > 0 ? $seoCount . ' ' : '';
             $seoTitle = $seoCountPrefix . 'Online ' . $seoSubject . ' Tutors in ' . $seoCity . ' | Free Demo | Homework Guru';
-            $seoDescription = 'Compare ' . $seoCountPrefix . $seoSubject . ' tutors in ' . $seoCity . '. See qualifications and fees, then chat on WhatsApp, message or call a tutor and book a free demo class today.';
+            $seoDescription = 'Find an online ' . $seoSubject . ' tutor in ' . $seoCity . '. Compare ' . $seoCountPrefix . 'online ' . $seoSubject . ' tutors in ' . $seoCity . '. See qualifications and fees, then chat on WhatsApp, message or call a tutor and book a free demo class today.';
             $seoTitle = preg_replace('/\s+/', ' ', $seoTitle);
             $seoDescription = preg_replace('/\s+/', ' ', $seoDescription);
             ?>

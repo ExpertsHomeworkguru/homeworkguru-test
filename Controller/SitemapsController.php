@@ -9,6 +9,7 @@
  *   /sitemap-joblistings-1.xml   job search pages     (/teacher-jobs-in-delhi ...)
  *   /sitemap-tutorjobs-N.xml     open tutor jobs      (/tutor-jobs/ID)
  *   /sitemap-tutors-N.xml        tutor profiles       (/tutors/profile/tutor-ID)
+ *   /sitemap-tutorscity-N.xml    all tutors in a city   (/tutors/online/tutor-subject--in-City)
  *   /sitemap-tutorsonline-N.xml  tutors by subject + city (/tutors/online/...)
  *   /sitemap-tutorslocal-N.xml   tutors by subject + city + area (/tutors/locals/...)
  *   /sitemap-marketplace-N.xml   service/product categories and single products/services
@@ -94,6 +95,7 @@ class SitemapsController extends AppController {
 				'joblistings' => $this->files(count($this->jobListingUrls())),
 				'tutorjobs'   => $this->files(count($this->tutorJobUrls())),
 				'tutors'      => self::INCLUDE_TUTOR_PROFILES ? $this->files(count($this->tutorProfileUrls())) : 0,
+				'tutorscity'   => $this->files(count($this->tutorCityUrls())),
 				'tutorsonline' => $this->files(count($this->tutorOnlineUrls())),
 				'tutorslocal'  => $this->files(count($this->tutorLocalUrls())),
 				'marketplace'  => $this->files(count($this->marketplaceUrls())),
@@ -132,6 +134,7 @@ class SitemapsController extends AppController {
 			'joblistings' => 'jobListingUrls',
 			'tutorjobs'   => 'tutorJobUrls',
 			'tutors'      => 'tutorProfileUrls',
+			'tutorscity'   => 'tutorCityUrls',
 			'tutorsonline' => 'tutorOnlineUrls',
 			'tutorslocal'  => 'tutorLocalUrls',
 			'marketplace'  => 'marketplaceUrls',
@@ -329,7 +332,7 @@ class SitemapsController extends AppController {
 		foreach ($rows as $r) {
 			$f = $this->flat($r);
 			$rawCity = (string)$f['tutor_city'];
-			$city = trim($rawCity);
+			$city = $this->cityName($rawCity);
 			if (!$ok($city)) {
 				continue;
 			}
@@ -374,6 +377,68 @@ class SitemapsController extends AppController {
 			}
 		}
 		return $out;
+	}
+
+	/**
+	 * /tutors/online/tutor-subject--in-Delhi: all tutors in a city, any subject.
+	 * Counted the way TutorsController::online() lists them (tutor_city matches, city set).
+	 */
+	private function tutorCityUrls() {
+		$rows = $this->db()->fetchAll(
+			"SELECT tutors.tutor_city, COUNT(*) AS n FROM tutors
+			 WHERE tutors.tutor_city IS NOT NULL AND tutors.tutor_city != ''
+			   AND tutors.city IS NOT NULL AND tutors.city != ''
+			 GROUP BY tutors.tutor_city"
+		);
+		$counts = array();
+		foreach ($rows as $r) {
+			$f = $this->flat($r);
+			$raw = (string)$f['tutor_city'];
+			if ($raw !== ltrim($raw)) { // online() compares without TRIM
+				continue;
+			}
+			$city = $this->cityName($raw);
+			if ($city === '' || strpos($city, '-') !== false || strpos($city, '_') !== false
+				|| strpos($city, '/') !== false || strpos($city, '?') !== false || strpos($city, '#') !== false) {
+				continue;
+			}
+			$counts[$city] = (isset($counts[$city]) ? $counts[$city] : 0) + (int)$f['n'];
+		}
+		ksort($counts);
+		$out = array();
+		foreach ($counts as $city => $n) {
+			if ($n >= self::MIN_TUTORS_FOR_INDEX) {
+				$out[] = array('loc' => self::SITE . '/tutors/online/' . rawurlencode('tutor-subject--in-' . str_replace(' ', '_', $city)), 'lastmod' => null);
+			}
+		}
+		return $out;
+	}
+
+	private $cityNamesMemo = null;
+
+	/**
+	 * A city as spelled in the city list (city_provinces), so "ghaziabad" and "Ghaziabad"
+	 * become one address, the same one the page gives as its canonical address.
+	 */
+	private function cityName($raw) {
+		$city = trim((string)$raw);
+		if ($this->cityNamesMemo === null) {
+			$this->cityNamesMemo = array();
+			foreach ($this->db()->fetchAll("SELECT province FROM city_provinces") as $r) {
+				$f = $this->flat($r);
+				$name = trim((string)$f['province']);
+				if ($name !== '' && !isset($this->cityNamesMemo[strtolower($name)])) {
+					$this->cityNamesMemo[strtolower($name)] = $name;
+				}
+			}
+		}
+		$key = strtolower($city);
+		if (isset($this->cityNamesMemo[$key])) {
+			return $this->cityNamesMemo[$key];
+		}
+		// Not in the city list: still one spelling per city.
+		$this->cityNamesMemo[$key] = $city;
+		return $city;
 	}
 
 	/** /tutors/locals/tutor-stream-Maths-in-Delhi-in-Rohini pages with enough tutors. */
