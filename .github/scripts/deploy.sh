@@ -23,6 +23,8 @@ remote="${REMOTE_DIR%/}"
   echo "set net:timeout 30"
   echo "set sftp:auto-confirm yes"
   echo "set ftp:passive-mode true"
+  echo "set ftp:prefer-epsv no"
+  echo "set net:reconnect-interval-base 5"
   if [ "$proto" = "ftps" ]; then
     echo "set ftp:ssl-force true"
     echo "set ftp:ssl-protect-data true"
