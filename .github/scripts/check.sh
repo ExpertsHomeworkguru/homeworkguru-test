@@ -20,4 +20,10 @@ for pair in "test:$TEST_DIR" "live:$LIVE_DIR"; do
     ok=false
   fi
 done
+if ! $ok && [ "$proto" = "ftps" ]; then
+  echo "Certificate names offered by the server (use one of these as FTP_HOST):" | tee -a "$GITHUB_STEP_SUMMARY"
+  timeout 20 openssl s_client -connect "$FTP_HOST:$port" -starttls ftp </dev/null 2>/dev/null \
+    | openssl x509 -noout -subject -ext subjectAltName 2>/dev/null \
+    | sed 's/^/    /' | tee -a "$GITHUB_STEP_SUMMARY" || true
+fi
 $ok
