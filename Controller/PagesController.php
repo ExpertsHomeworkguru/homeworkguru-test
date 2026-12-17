@@ -963,11 +963,14 @@ function customQuery(){
 		  $data['Tutor']['status'] = 0;
 		}
 		else{
-		   $data['Tutor']['status'] = 1;
+		   // Keep institutes as institutes (status 2) when they are made active again.
+		   $tutor = $this->Tutor->find('first', array('conditions' => array('Tutor.id' => $id), 'fields' => array('Tutor.institute_name'), 'recursive' => -1));
+		   $data['Tutor']['status'] = (!empty($tutor) && trim((string)$tutor['Tutor']['institute_name']) !== '') ? 2 : 1;
 		}
 		$this->Tutor->id = $id;
 		$this->Tutor->save($data);
-		$this->redirect('/admin/pages/viewTutors');
+		// Go back to the list the admin clicked from (Tutors, Institutes or Inactive).
+		$this->redirect($this->referer('/admin/pages/viewTutors', true));
 	}
 
 

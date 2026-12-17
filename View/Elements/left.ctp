@@ -90,6 +90,8 @@
 						
 												<li><?php echo $this->html->link('Search Institutes ('.$instituteCount.')','/admin/pages/viewTutorsNew/2');?></li>
 													<li><?php echo $this->html->link('Premium Institutes','/admin/pages/viewPremiumTutors/2');?></li>
+						<li><?php echo $this->html->link('Inactive Tutors & Institutes','/admin/pages/viewTutors/0');?></li>
+						<li><?php echo $this->html->link('Register an Institute','/tutors/myAccount',array('target'=>'_blank'));?></li>
 			  </ul>	
 			</ul>
 			<ul>
