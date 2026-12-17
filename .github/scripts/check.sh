@@ -12,13 +12,13 @@ opts="set net:max-retries 2; set net:timeout 20; set net:reconnect-interval-base
 ok=true
 for pair in "test:$TEST_DIR" "live:$LIVE_DIR"; do
   name="${pair%%:*}"; dir="${pair#*:}"; dir="${dir%/}"
-  if out=$(lftp -u "$FTP_USERNAME" --env-password -p "$port" "$url" -e "debug -t 3; $opts cls -1 \"$dir/index.php\" \"$dir/View/Layouts/\" ; bye" 2>&1); then
+  if out=$(lftp -u "$FTP_USERNAME" --env-password -p "$port" "$url" -e "debug -t 9; $opts cls -1 \"$dir/index.php\" \"$dir/View/Layouts/\" ; bye" 2>&1); then
     echo "OK  $name: logged in and found $dir/index.php and $dir/View/Layouts" | tee -a "$GITHUB_STEP_SUMMARY"
   else
     echo "::error::$name: could not log in or find $dir/index.php and $dir/View/Layouts"
     echo "FAIL $name ($dir): $(echo "$out" | tail -1)" | tee -a "$GITHUB_STEP_SUMMARY"
     echo "--- connection log (passwords are not shown) ---"
-    echo "$out" | grep -v "PASS " | tail -40
+    echo "$out" | grep -v "PASS " | grep -v "^\s*$" | head -40
     ok=false
   fi
 done
@@ -27,5 +27,27 @@ if ! $ok && [ "$proto" = "ftps" ]; then
   timeout 20 openssl s_client -connect "$FTP_HOST:$port" -starttls ftp </dev/null 2>/dev/null \
     | openssl x509 -noout -subject -ext subjectAltName 2>/dev/null \
     | sed 's/^/    /' | tee -a "$GITHUB_STEP_SUMMARY" || true
+fi
+if ! $ok && [ "$proto" != "sftp" ]; then
+  echo "### Diagnostics (nothing is uploaded)" | tee -a "$GITHUB_STEP_SUMMARY"
+  dir="${TEST_DIR%/}"
+  try() {
+    label="$1"; shift
+    if timeout 60 lftp -u "$FTP_USERNAME" --env-password -p "$port" "$url" \
+        -e "set net:max-retries 1; set net:timeout 15; set ftp:prefer-epsv no; set ftp:passive-mode true; $*; cls -1 \"$dir/index.php\"; bye" >/dev/null 2>&1; then
+      echo "- $label: WORKS" | tee -a "$GITHUB_STEP_SUMMARY"
+    else
+      echo "- $label: fails" | tee -a "$GITHUB_STEP_SUMMARY"
+    fi
+  }
+  try "FTPS, encrypted login, unencrypted file data" "set ftp:ssl-force true; set ftp:ssl-protect-data false; set ftp:ssl-protect-list false"
+  try "FTPS, passive address taken from server reply" "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ftp:fix-pasv-address false"
+  for p in 22 2083; do
+    if timeout 8 bash -c "exec 3<>/dev/tcp/$FTP_HOST/$p" 2>/dev/null; then
+      echo "- port $p reachable" | tee -a "$GITHUB_STEP_SUMMARY"
+    else
+      echo "- port $p not reachable" | tee -a "$GITHUB_STEP_SUMMARY"
+    fi
+  done
 fi
 $ok
